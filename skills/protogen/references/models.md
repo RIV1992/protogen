@@ -1,84 +1,84 @@
-# Интерактивная модель
+# Interactive model
 
-Покажи изменение предсказаний конкретной модели при изменении условий.
+Show how the predictions of a specific model change when its conditions change.
 
-## Установи расчётную основу
+## Establish the computational basis
 
-1. Определи исследуемое поведение: динамику, чувствительность, устойчивость, порог или сравнение режимов.
-2. Запиши уравнения или правила расчёта.
-3. Определи переменные и единицы измерения.
-4. Укажи начальные и граничные условия.
-5. Для каждого параметра укажи источник и обоснованный диапазон.
-6. Различи заданные, оценённые, изменяемые и фиксированные параметры.
-7. Укажи область применимости модели.
+1. Identify the behavior to study: dynamics, sensitivity, stability, a threshold, or a comparison of regimes.
+2. Record the equations or calculation rules.
+3. Define variables and units.
+4. State initial and boundary conditions.
+5. Give the source and a justified range for each parameter.
+6. Distinguish specified, estimated, adjustable, and fixed parameters.
+7. State the model's domain of applicability.
 
-Если значений нет, проверь возможность символического или безразмерного представления.
-Не подменяй неизвестную калибровку произвольными числами.
-Если расчётная основа всё ещё недостаточна, перечисли недостающие основания.
-В этом случае создай качественную схему, если материал её обосновывает.
-Затем пропусти численное построение и численные проверки.
-Перейди к выдаче качественной схемы с её ограничениями.
+If values are absent, check whether a symbolic or dimensionless representation is possible.
+Do not replace unknown calibration with arbitrary numbers.
+If the computational basis is still insufficient, list what is missing.
+In that case, create a qualitative diagram if the material supports one.
+Then skip numerical construction and numerical checks.
+Proceed to deliver the qualitative diagram with its limitations.
 
-Если пользователь запросил учебный пример, явно обозначь условные значения.
-Не представляй учебный пример как модель или результат автора.
+If the user requests a teaching example, clearly mark illustrative values.
+Do not present a teaching example as the author's model or result.
 
-## Построй представление
+## Build the representation
 
-1. Выбери параметры, которые раскрывают исследовательский вопрос.
-2. Свяжи управление моделью с параметром или явно описанным допущением.
-3. Выбери основной вид: график, распределение, пространство состояний или изображение процесса.
-4. Покажи исходный сценарий.
-5. Покажи содержательно отличающийся сценарий.
-6. Если граница применимости известна, покажи её.
-7. Добавь доступное описание правил и допущений.
-8. Объясни, что меняется при управлении параметром.
-9. Укажи, какие условия остаются фиксированными.
+1. Select parameters that help investigate the research question.
+2. Link model controls to a parameter or an explicitly described assumption.
+3. Choose the main view: a plot, distribution, state space, or process representation.
+4. Show the initial scenario.
+5. Show a substantively different scenario.
+6. If the applicability boundary is known, show it.
+7. Add an accessible description of the rules and assumptions.
+8. Explain what changes when a parameter is adjusted.
+9. State which conditions remain fixed.
 
-Сделай исходное состояние понятным без обязательного взаимодействия.
-Добавляй второй вид только для отношений, которые основной вид не раскрывает.
-Различи управление моделью, отбор данных и смену способа отображения.
-Не представляй фильтрацию или смену вида как изменение моделируемого процесса.
-Для анимации и доступности управления используй справочник носителя из SKILL.md.
-Для печати создай сопоставимые статические состояния.
-Сохрани согласованные шкалы при сравнении сценариев.
+Make the initial state understandable without requiring interaction.
+Add a second view only for relations that the main view does not reveal.
+Distinguish model controls, data selection, and changes in how data are displayed.
+Do not present filtering or a view change as a change in the modeled process.
+For animation and control accessibility, use the media reference listed in SKILL.md.
+For print, create comparable static states.
+Keep scales consistent when comparing scenarios.
 
-## Покажи статус результатов
+## Show the status of results
 
-1. Отдели наблюдения от результатов расчёта.
-2. Отдели иллюстрацию от предсказания конкретной модели.
-3. Для численной неопределённости укажи метод расчёта.
-4. Покажи известные качественные ограничения отдельно.
-5. Для оценки параметров укажи использованные данные и процедуру.
+1. Separate observations from calculated results.
+2. Separate an illustration from a prediction by a specific model.
+3. For numerical uncertainty, state the calculation method.
+4. Show known qualitative limitations separately.
+5. For parameter estimation, state the data and procedure used.
 
-Не представляй симуляцию как независимое эмпирическое подтверждение.
-Не скрывай структурную неопределённость из-за отсутствия численного интервала.
-Не заменяй проверку на новых данных совпадением с данными калибровки.
-Для наблюдений, распределений и интервалов используй справочник количественных данных из SKILL.md.
-Для рядов дополнительно проверь временные данные.
+Do not present a simulation as independent empirical confirmation.
+Do not hide structural uncertainty because no numerical interval is available.
+Do not replace validation on new data with agreement on calibration data.
+For observations, distributions, and intervals, use the quantitative data reference listed in SKILL.md.
+For time series, also apply the temporal data checks.
 
-## Проверь численную реализацию
+## Check the numerical implementation
 
-Выполняй эти проверки только для созданной численной модели.
+Perform these checks only for a numerical model you have created.
 
-- Проверь размерности и допустимость значений.
-- Проверь содержательные граничные случаи.
-- Для численного метода проверь применимые критерии сходимости.
-- При наличии точного решения сравни с ним результат.
-- При наличии сохраняемых величин проверь их сохранение.
-- Для случайной модели зафиксируй начальное состояние генератора.
-- Проверь чувствительность случайного результата к смене этого состояния.
-- Проверь изменение результата при работе каждого элемента управления.
-- Проверь подписи осей, единицы и согласованность шкал.
+- Check dimensions and admissible values.
+- Check meaningful boundary cases.
+- For a numerical method, check applicable convergence criteria.
+- If an exact solution exists, compare the result with it.
+- If conserved quantities exist, check their conservation.
+- For a stochastic model, fix the random generator's initial state.
+- Check how sensitive the stochastic result is to a change in that state.
+- Check how the result changes when each control is used.
+- Check axis labels, units, and scale consistency.
 
-Отдели воспроизводимость одного запуска от устойчивости результата.
-Не заявляй выполненный запуск на основании чтения кода.
+Separate the reproducibility of one run from the robustness of the result.
+Do not claim execution based on reading the code.
 
-## Выдай
+## Deliver
 
-- Модель или соответствующие носителю статические графики.
-- Исходный файл с зависимостями и командой запуска.
-- Описание переменных, параметров и фиксированных условий.
-- Источники уравнений и значений.
-- Результаты выполненных проверок и ограничения.
+- The model or static plots suitable for the output medium.
+- The source file with dependencies and a run command.
+- A description of variables, parameters, and fixed conditions.
+- Sources for equations and values.
+- Results of completed checks and the limitations.
 
-Для качественной ветки выдай схему и перечень недостающих расчётных оснований.
+For the qualitative branch, deliver the diagram and a list of missing computational grounds.

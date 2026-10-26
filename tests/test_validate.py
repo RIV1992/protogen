@@ -66,6 +66,15 @@ class PackageValidationTests(unittest.TestCase):
         path.write_text(path.read_text(encoding="utf-8").replace("$protogen", "$another"), encoding="utf-8")
         self.assertIn("must invoke $protogen", self.errors())
 
+    def test_localized_display_name_keeps_the_skill_identity(self):
+        path = self.package / "agents/openai.yaml"
+        original = path.read_text(encoding="utf-8")
+        for name, valid in [("Protogen", True), ("Протоген", True), ("Another skill", False), ("", False)]:
+            with self.subTest(name=name):
+                path.write_text(original.replace('"Протоген"', f'"{name}"'), encoding="utf-8")
+                errors = self.errors()
+                self.assertEqual(valid, "display_name" not in errors, errors)
+
     def test_no_scaffold_or_private_identifiers(self):
         self.append("TODO: resolve libfile_0123456789abcdef.\n")
         errors = self.errors()

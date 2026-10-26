@@ -1,80 +1,80 @@
-# Выбор и размещение
+# Selection and placement
 
-## Определи режим
+## Determine the mode
 
-Если пользователь просит только выбор, выдай план размещения.
-Если пользователь просит изображения, создай выбранные представления после плана.
-Не запрашивай повторное согласование уже разрешённой работы.
-Сохрани заданный носитель и ограничения объёма.
-Если носитель не задан, выбери его по задаче.
-Не создавай сайт для запроса одной схемы.
+If the user requests selection only, deliver a placement plan.
+If the user requests visuals, create the selected representations after the plan.
+Do not request approval again for work that is already authorized.
+Retain the specified output medium and length limits.
+If the medium is unspecified, select it for the task.
+Do not create a website for a request for one diagram.
 
-## Прочитай документ
+## Read the document
 
-1. Определи центральное утверждение.
-2. Раздели документ на смысловые участки.
-3. Для каждого участка сформулируй вопрос читателя.
-4. Определи, какое отношение трудно понять из текста.
-5. Проверь, решает ли изображение эту трудность.
+1. Identify the central claim.
+2. Divide the document into sections by meaning.
+3. State the reader's question for each section.
+4. Identify a relation that is difficult to understand from the text.
+5. Check whether a visual resolves that difficulty.
 
-Различи объяснение заданного вывода и свободное исследование данных.
-Для объяснения свяжи каждый существенный вывод с видимым основанием и ограничением.
-Для исследования сохрани возможность проверить альтернативный выбор данных или вида.
+Distinguish explaining a stated conclusion from open exploration of data.
+For explanation, link each material conclusion to visible grounds and a limitation.
+For exploration, retain a way to check an alternative selection of data or view.
 
-| Вопрос | Представление | Необходимая основа |
+| Question | Representation | Required basis |
 | --- | --- | --- |
-| Через что возникает эффект? | Схема механизма | Сущности, процессы, основания связей |
-| Что изменится при других условиях? | Модель | Правила, параметры, условия расчёта |
-| Как связаны понятия? | Карта понятий | Определения и отношения |
-| Почему принимается утверждение? | Карта аргументов | Предпосылки, выводы, свидетельства |
+| What produces the effect? | Mechanism diagram | Entities, processes, and grounds for relations |
+| What changes under different conditions? | Model | Rules, parameters, and calculation conditions |
+| How are the concepts related? | Concept map | Definitions and relations |
+| Why is the claim accepted? | Argument map | Premises, conclusions, and evidence |
 
-Если текст, формула или таблица достаточны, оставь участок без изображения.
-Если ни один подход не подходит, выбери другой формат с кратким основанием.
-Не выдавай четыре подхода за исчерпывающую классификацию.
+If text, a formula, or a table is sufficient, leave the section without a visual.
+If none of the approaches fits, choose another format and briefly explain why.
+Do not present the four approaches as an exhaustive classification.
 
-После выбора функции проверь тип материала.
-Для численных свидетельств используй справочник количественных данных из SKILL.md.
-Для временных данных проверь временную семантику и преобразования.
-Если вопрос касается формы, глубины или положения, проверь пространственное представление по справочнику носителя.
-Эти расширения дополняют научную функцию изображения; они не заменяют её новым рейтингом методов.
+After selecting the function, check the type of material.
+For numerical evidence, use the quantitative data reference listed in SKILL.md.
+For temporal data, check the meaning of time and the transformations applied.
+If the question concerns shape, depth, or position, check spatial representation against the media reference.
+These extensions supplement the visual's scientific function; they do not replace it with a new ranking of methods.
 
-## Выбери состав
+## Select the set
 
-Выбери один ведущий подход для одного вопроса.
-Добавляй второй подход только для другого существенного вопроса.
-Не повторяй один вывод несколькими изображениями без новой функции.
-Если объём не ограничен, создай минимальный набор для основных вопросов.
-При ограничении объёма сначала включи изображения, необходимые для центрального утверждения.
-Не вводи произвольную норму числа рисунков или узлов.
+Choose one primary approach for one question.
+Add a second approach only for a different substantive question.
+Do not repeat one conclusion in several visuals without a new function.
+If length is unrestricted, create the smallest set that addresses the main questions.
+If length is restricted, first include visuals needed for the central claim.
+Do not impose an arbitrary number of figures or nodes.
 
-Перед добавлением вида, управления или подробности назови нерешённую задачу читателя.
-Проверь, не решает ли её уже существующий элемент.
-Если дополнительная функция не нужна, исключи добавление.
-Если преимущество неизвестно, сравни конкретные варианты или обозначь предположение.
+Before adding a view, control, or detail, name the reader's unresolved task.
+Check whether an existing element already resolves it.
+If the additional function is unnecessary, omit the addition.
+If its benefit is unknown, compare specific alternatives or state the assumption.
 
-Если оснований недостаточно, обозначь конкретный пробел.
-Создай более простое представление только при наличии основания в материале.
-Не создавай расчётную модель с выдуманными правилами.
-Для запрошенного учебного примера отдельно обозначь условные правила и значения.
+If the grounds are insufficient, identify the specific gap.
+Create a simpler representation only if the material supports it.
+Do not create a computational model with invented rules.
+For a requested teaching example, separately mark illustrative rules and values.
 
-## Назначь место
+## Assign placement
 
-Составь таблицу:
-«место → вопрос читателя → подход → содержание → основание выбора → недостающий материал».
+Create a table:
+“location → reader's question → approach → content → reason for selection → missing material.”
 
-Для места укажи раздел и короткую опорную цитату перед вставкой.
-Используй номер страницы только после проверки актуального документа.
-Включи участки без изображений и причины этого решения.
-Не переписывай исходный документ без запроса.
+For the location, name the section and quote a short text anchor immediately before the insertion point.
+Use a page number only after checking the current document.
+Include sections without visuals and the reasons for those decisions.
+Do not rewrite the source document without a request.
 
-В режиме выбора проверь пригодность подходов и достаточность оснований.
-Заверши режим выбора после выдачи полной таблицы.
+In selection mode, check that the approaches fit and that sufficient grounds exist.
+Finish selection mode after delivering the complete table.
 
-## Создай выбранное
+## Create the selected visuals
 
-Для каждого выбранного метода прочитай справочник, указанный в SKILL.md.
-Создай изображения в порядке аргументации документа.
-Сохрани общий словарь и обозначения.
-Для печати замени управление сопоставимыми статическими состояниями.
-Проверь расчёты и управление только для созданных моделей.
-Укажи фактически выполненные проверки.
+For each selected method, read the reference listed in SKILL.md.
+Create visuals in the order of the document's argument.
+Use a shared vocabulary and consistent notation.
+For print, replace controls with comparable static states.
+Check calculations and controls only for models you have created.
+State which checks you actually completed.

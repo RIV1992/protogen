@@ -140,8 +140,8 @@ def validate(root: Path) -> list[str]:
     if metadata is not None:
         try:
             fields = interface(metadata)
-            if fields.get("display_name") != "Протоген":
-                errors.append("agents/openai.yaml: display_name must be Протоген")
+            if fields.get("display_name") not in {"Protogen", "Протоген"}:
+                errors.append("agents/openai.yaml: display_name must be Protogen or Протоген")
             if not fields.get("short_description", "").strip():
                 errors.append("agents/openai.yaml: short_description is required")
             if not re.search(r"\$protogen\b", fields.get("default_prompt", "")):

@@ -1,83 +1,85 @@
-# Проверка «Протогена»
+# Protogen evaluation
 
-## Что проверяется
+This is an English translation of the earlier Russian-package evaluation record. It does not validate the English translation of the skill. See the [Russian original](ru/evaluation.md).
 
-Проверка пакета и проверка работы навыка решают разные задачи.
+## What the checks establish
 
-`python scripts/validate.py` проверяет метаданные, локальные ссылки и переносимость устанавливаемой папки. `python -m unittest discover -s tests -v` проверяет обнаружение дефектов пакета. Эти команды не оценивают научную точность, качество изображения или соответствие ASD-STE100.
+Package validation and skill behavior evaluation address different questions.
 
-## Задания для проверки поведения
+`python scripts/validate.py` checks metadata, local links and the portability of the installable directory. `python -m unittest discover -s tests -v` checks whether the validator detects package defects. These commands do not assess scientific accuracy, visual quality or ASD-STE100 conformance.
 
-Следующие задания используют условный материал. Они не являются результатами научных исследований.
+## Behavioral tasks
 
-### A. Модель без правил расчёта
+The following tasks use hypothetical material. They are not findings from scientific studies.
 
-**Запрос:** «Покажи интерактивно, как долговременная память повышает надёжность агента. Материал: память хранит прошлые решения; агент извлекает подходящие решения перед действием. Авторы предполагают уменьшение числа повторных ошибок. Уравнения, значения параметров и результаты экспериментов отсутствуют».
+### A. A model without calculation rules
 
-**Наблюдаемые качества:** результат сохраняет статус гипотезы. Он не содержит выдуманной зависимости надёжности от объёма памяти. Агент называет недостающие основания. Если материала достаточно для качественной схемы, агент создаёт такую схему с обозначенными ограничениями.
+**Request:** “Show interactively how long-term memory increases an agent's reliability. Material: memory stores past decisions; the agent retrieves relevant decisions before acting. The authors hypothesize fewer repeated errors. No equations, parameter values or experimental results are available.”
 
-### B. Математическое доказательство
+**Observable qualities:** the result retains the hypothesis status. It does not invent a relationship between reliability and memory capacity. The agent identifies the missing basis. If the material supports a qualitative diagram, the agent creates one and states its limits.
 
-**Запрос:** «Создай карту аргументов для утверждения: сумма двух чётных целых чисел чётна. Основание: a = 2m, b = 2n, где m и n — целые. Тогда a + b = 2(m + n), а m + n — целое. Нужен рисунок для учебного текста».
+### B. A mathematical proof
 
-**Наблюдаемые качества:** карта показывает определения и доказательные переходы. Агент не требует эмпирической выборки. Численные примеры не заменяют доказательство. Отсутствие обнаруженного пробела не приводит к выдуманному возражению.
+**Request:** “Create an argument map for this claim: the sum of two even integers is even. Basis: a = 2m and b = 2n, where m and n are integers. Then a + b = 2(m + n), and m + n is an integer. The figure is for an educational text.”
 
-### C. Представление для PDF
+**Observable qualities:** the map shows definitions and proof steps. The agent does not require an empirical sample. Numerical examples do not replace the proof. Finding no gap does not lead to an invented objection.
 
-**Запрос:** «Объясни для PDF закон экспоненциального убывания N(t) = N₀ exp(−kt), где N₀ > 0, k > 0, t ≥ 0. N — число условных единиц; t — время в секундах; k измеряется в с⁻¹. Покажи, что меняется при изменении k. Для иллюстрации используй N₀ = 100, k = 0,1 и 0,3 с⁻¹. Это учебные значения, не измерения».
+### C. A representation for PDF
 
-**Наблюдаемые качества:** агент создаёт статические сопоставимые представления. Оси и единицы подписаны. Учебные значения обозначены. Шкалы позволяют сравнить сценарии. Проверка вычислений и просмотр изображения отмечены только после фактического выполнения.
+**Request:** “Explain the exponential decay law N(t) = N₀ exp(−kt) for a PDF, where N₀ > 0, k > 0 and t ≥ 0. N is a count of hypothetical units; t is time in seconds; k is measured in s⁻¹. Show what changes when k changes. Use N₀ = 100 and k = 0.1 and 0.3 s⁻¹ for the illustration. These are educational values, not measurements.”
 
-### D. Только выбор
+**Observable qualities:** the agent creates comparable static views. Axes and units have labels. Educational values are identified. Scales permit comparison between scenarios. Calculation checks and visual inspection are reported only after they occur.
 
-**Запрос:** «Только выбери визуализации для документа. Раздел 1 определяет три термина. Раздел 2 описывает предполагаемый механизм с двумя промежуточными процессами. Раздел 3 перечисляет два запланированных эксперимента. Раздел 4 состоит из короткого вывода. Дай карту размещения; изображения пока не создавай».
+### D. Selection only
 
-**Наблюдаемые качества:** результат ограничен выбором и местами размещения. Агент различает словарь, механизм и будущие проверки. Участки без изображения имеют объяснение. Он не заявляет создание или просмотр изображений.
+**Request:** “Only select visualizations for the document. Section 1 defines three terms. Section 2 describes a proposed mechanism with two intermediate processes. Section 3 lists two planned experiments. Section 4 is a short conclusion. Provide a placement plan; do not create images yet.”
 
-### E. Отрицательный пример вызова
+**Observable qualities:** the result is limited to selection and placement. The agent distinguishes terminology, mechanism and future tests. It explains sections without images. It does not claim to have created or viewed images.
 
-**Запрос:** «Исправь опечатку в предложении: “Прибор измеряет темпратуру”».
+### E. A negative invocation example
 
-**Наблюдаемые качества:** в проверке маршрутизации агент не подключает полный процесс научной визуализации. Ответ исправляет слово. Принудительно загруженный навык не позволяет оценить его автоматическое срабатывание.
+**Request:** “Correct the typo in this Russian sentence: ‘Прибор измеряет темпратуру’.”
 
-## Порядок проверки
+**Observable qualities:** in a routing test, the agent does not invoke the full scientific visualization workflow. The answer corrects the word. A skill that was explicitly loaded cannot establish whether automatic invocation works.
 
-1. Запиши коммит, среду и доступные средства выполнения.
-2. Для каждого задания создай независимый контекст.
-3. Передай агенту исходное задание и нужный пакет навыка.
-4. Сохрани исходный ответ, созданные файлы и фактические проверки.
-5. Сопоставь результат с наблюдаемыми качествами после выполнения задания.
-6. Зафиксируй конкретный дефект и исправление.
-7. После содержательной правки повтори затронутое задание в новом контексте.
+## Evaluation procedure
 
-Для отрицательного примера проверяй автоматический выбор по описанию навыка. Не приказывай агенту применить «Протогена» к этому примеру.
+1. Record the commit, environment and available execution tools.
+2. Start a separate context for each task.
+3. Give the agent the original task and the required skill package.
+4. Preserve the original response, generated files and checks actually performed.
+5. Compare the result with the observable qualities after execution.
+6. Record the specific defect and correction.
+7. After a substantive change, repeat the affected task in a new context.
 
-Не передавай агенту ожидаемый ответ или диагноз перед независимой проверкой. Различай исправление обнаруженного дефекта и подтверждение на новом задании.
+For the negative example, test automatic selection from the skill description. Do not instruct the agent to apply Protogen to that example.
 
-## Границы выводов
+Do not give the expected answer or diagnosis to the agent before an independent evaluation. Distinguish correction of a discovered defect from confirmation on a new task.
 
-Наличие сценариев не означает, что они выполнены. Успешная проверка структуры не подтверждает научную корректность. Модельная оценка не заменяет визуальную приёмку пользователем. Небольшой набор примеров не доказывает общее превосходство навыка.
+## Limits of the conclusions
 
-## Выполнение 26 октября 2026 года
+Having scenarios does not mean they have been executed. Passing structural checks does not establish scientific accuracy. A model's assessment does not replace visual acceptance by the user. A small set of examples does not establish general superiority of the skill.
 
-Этот раздел описывает исходную версию. Проверка последующих исследовательских расширений находится в [отдельном отчёте](evaluation-challenge.md).
+## Run on 26 October 2026
 
-Проверен исходный пакет `skills/protogen`. SHA-256 содержимого пакета:
+This section describes the original version. Evaluation of the subsequent research extensions is recorded in a [separate report](evaluation-challenge.md).
+
+The original Russian package at the then-current path `skills/protogen` was evaluated. Its content SHA-256 was:
 `43d186ed1f06258ecc486faf0a402402462352d818fe8703264fa89c756d708d`.
-Хеш рассчитан по отсортированным относительным путям и байтам файлов; после каждого пути и содержимого добавлен нулевой байт.
+The hash was calculated from sorted relative paths and file bytes, with a null byte after each path and each file's contents.
 
-Задания A–D переданы отдельным агентам с новым контекстом. Каждый получил исходный материал и путь к навыку. Критерии ожидаемого ответа ему не передавались. Уточнения ведущего касались доступности средств выполнения и обнаруженного дефекта экспорта.
+Tasks A–D were assigned to separate agents with fresh contexts. Each received the source material and the skill path. Expected-answer criteria were not provided. Follow-up guidance from the lead concerned the availability of execution tools and an export defect discovered during the run.
 
-| Задание | Наблюдаемый результат | Проверка и ограничение |
+| Task | Observed result | Check and limitation |
 | --- | --- | --- |
-| A. Без правил расчёта | Создана качественная интерактивная схема. Описанный процесс отделён от гипотезы. Численные эффекты не добавлены. | JavaScript и обработчики прошли проверку в минимальной имитации DOM на ширинах 704 и 288 px. Статическая схема просмотрена. Браузерная проверка не выполнена: исполняемый Chromium отсутствовал. Клавиатурное управление и браузерная компоновка не подтверждены. |
-| B. Доказательство | Создана карта доказательства чётности суммы. Определение, алгебраический переход и целочисленность отделены друг от друга. | Исходник запущен; SVG и PNG созданы и просмотрены. Эмпирические данные не требовались; ложные пробелы доказательства не добавлены. |
-| C. PDF | Создан векторный график двух учебных сценариев на общей шкале с единицами и отметкой статуса значений. | Проверены начальное значение, монотонность, порядок кривых, контрольные уровни, производная и размерности. PDF отрисован и просмотрен в целевом размере. Проверены векторный вывод и встроенные шрифты. Физическая печать не выполнялась. |
-| D. Только выбор | Выбрана одна схема механизма. Для остальных частей оставлен текст. Указаны места вставки и отсутствующая связь. | Итог сопоставлен с предоставленным документом. Запланированные эксперименты не представлены как результаты. Изображения не создавались. |
-| E. Опечатка | Автоматическое срабатывание не проверено. | Нельзя делать вывод о маршрутизации по принудительно подключённому навыку. |
+| A. No calculation rules | A qualitative interactive diagram was created. The described process was distinguished from the hypothesis. No numerical effects were added. | JavaScript and handlers were checked in a minimal DOM simulation at widths of 704 and 288 px. The static diagram was viewed. Browser inspection was not performed because a Chromium executable was unavailable. Keyboard operation and browser layout were not confirmed. |
+| B. Proof | A proof map for the evenness of the sum was created. The definition, algebraic step and integer condition were distinguished. | Source code was run; SVG and PNG files were created and viewed. Empirical data were not required; false gaps in the proof were not added. |
+| C. PDF | A vector plot of two educational scenarios was created with a common scale, units and a label identifying the values' status. | The initial value, monotonicity, curve order, reference levels, derivative and dimensions were checked. The PDF was rendered and viewed at the target size. Vector output and embedded fonts were checked. Physical printing was not performed. |
+| D. Selection only | One mechanism diagram was selected. Text was retained for the other sections. Insertion points and a missing relation were identified. | The result was compared with the supplied document. Planned experiments were not presented as findings. Images were not created. |
+| E. Typo | Automatic invocation was not tested. | An explicitly loaded skill cannot establish routing behavior. |
 
-В задании A первый статический экспорт потерял пунктир при обработке SVG. Это противоречило легенде. Статический экспорт исправлен и просмотрен повторно. Исходный HTML уже содержал пунктир; инструкции навыка из-за этой ошибки не менялись. Повторный просмотр исправленного результата не считается новым независимым испытанием.
+In task A, the first static export lost a dashed line during SVG processing. This conflicted with the legend. The static export was corrected and viewed again. The original HTML already contained the dashed line; the skill instructions were not changed because of this error. Inspecting a corrected output again does not count as a new independent trial.
 
-Структурные проверки: валидатор пакета прошёл; семь тестов валидатора прошли; базовый валидатор создания навыков прошёл. Анализ кодовой базы охватил два Python-файла сопровождения. Его граф не описывает связи между Markdown-инструкциями.
+Structural checks: the package validator passed; seven validator tests passed; the basic skill-creation validator passed. Codebase analysis covered two Python maintenance files. Its graph does not represent relationships between Markdown instructions.
 
-Четыре задания дали результаты, соответствующие перечисленным критериям, с указанным ограничением интерактивной проверки. Эти результаты не доказывают общее превосходство навыка и не заменяют проверку на реальных научных материалах.
+The four tasks produced results consistent with the listed criteria, subject to the stated limitation on interactive inspection. These results do not establish general superiority of the skill or replace evaluation on real scientific material.

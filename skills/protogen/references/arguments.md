@@ -1,75 +1,75 @@
-# Карта аргументов и данных
+# Argument and evidence map
 
-Покажи основания утверждений, результаты проверок и открытые вопросы.
-Свидетельство — наблюдение или результат исследования, относящийся к конкретному утверждению.
+Show the grounds for claims, the results of checks, and open questions.
+Evidence is an observation or research result relevant to a specific claim.
 
-## Выбери ветку
+## Select the branch
 
-1. Определи, является ли аргумент эмпирическим, математическим или смешанным.
-2. Выдели центральное утверждение.
-3. Выдели утверждения, от которых оно зависит.
-4. Сохрани исходную степень уверенности.
-5. Различи определения, допущения, гипотезы, выводы, предсказания и результаты.
+1. Determine whether the argument is empirical, mathematical, or mixed.
+2. Identify the central claim.
+3. Identify the claims on which it depends.
+4. Retain the original degree of certainty.
+5. Distinguish definitions, assumptions, hypotheses, conclusions, predictions, and results.
 
-Для математического материала используй раздел «Математический аргумент».
-Если эмпирические требования неприменимы, пропусти их.
-Для смешанного материала явно обозначь переход между формальной и эмпирической частями.
+For mathematical material, use the “Mathematical argument” section.
+If empirical requirements do not apply, skip them.
+For mixed material, explicitly mark the transition between formal and empirical parts.
 
-## Эмпирический аргумент
+## Empirical argument
 
-1. Построй переходы от предпосылок к выводам.
-2. Свяжи предсказания с измеряемыми величинами.
-3. Свяжи измеряемые величины с выполненными проверками.
-4. Обозначь будущие проверки как запланированные.
-5. Для каждого свидетельства укажи конкретное утверждение.
-6. Укажи доступные сведения о методе, выборке и условиях.
-7. Укажи существенные ограничения измерений и анализа.
-8. Отметь публикации, использующие один набор данных.
-9. Сохрани отдельные выводы этих публикаций.
+1. Show the steps from premises to conclusions.
+2. Link predictions to measurable quantities.
+3. Link measurable quantities to completed checks.
+4. Mark future checks as planned.
+5. Identify the specific claim relevant to each piece of evidence.
+6. State available information about the method, sample, and conditions.
+7. State material limitations of measurement and analysis.
+8. Mark publications that use the same dataset.
+9. Retain the separate conclusions of those publications.
 
-Если основание содержит численные результаты, используй справочник количественных данных из SKILL.md.
-Свяжи утверждение с конкретной серией, панелью или оценкой.
-Для сравнения предсказаний с наблюдениями сохрани одинаковые единицы, условия и область сравнения.
+If the grounds include numerical results, use the quantitative data reference listed in SKILL.md.
+Link the claim to a specific series, panel, or estimate.
+When comparing predictions with observations, use the same units, conditions, and comparison domain.
 
-Различай прямую поддержку, косвенную совместимость, противоречие и отсутствие проверки.
-Не оценивай силу поддержки числом публикаций.
-Не считай зависимые результаты независимыми подтверждениями.
-Не представляй отсутствие проверки как опровержение.
-Не исключай альтернативу только из-за совместимости данных с выбранной моделью.
-При расхождении проверь условия, измерения и вспомогательные допущения.
-Не объявляй всю теорию опровергнутой без соответствующего основания.
+Distinguish direct support, indirect compatibility, contradiction, and lack of testing.
+Do not assess the strength of support by counting publications.
+Do not treat dependent results as independent confirmations.
+Do not present lack of testing as refutation.
+Do not rule out an alternative solely because the data are compatible with the selected model.
+If results disagree, check conditions, measurements, and auxiliary assumptions.
+Do not declare an entire theory refuted without sufficient grounds.
 
-## Математический аргумент
+## Mathematical argument
 
-1. Покажи определения и исходные предпосылки.
-2. Укажи утверждение, которое требуется доказать.
-3. Покажи зависимости между доказательными переходами.
-4. Отдели доказанные результаты от предполагаемых лемм.
-5. Отдели формальное доказательство от иллюстрации.
-6. Обозначь пропущенные или непроверенные переходы.
+1. Show definitions and initial premises.
+2. State the proposition to prove.
+3. Show dependencies between proof steps.
+4. Separate proven results from assumed lemmas.
+5. Separate formal proof from illustration.
+6. Mark omitted or unchecked steps.
 
-Не представляй численный пример как доказательство общего утверждения.
-Не требуй выборку или эксперимент для чисто формального вывода.
-Если карта сокращает доказательство, укажи место полного вывода.
+Do not present a numerical example as proof of a general proposition.
+Do not require a sample or experiment for a purely formal conclusion.
+If the map abbreviates the proof, point to the full derivation.
 
-## Покажи альтернативы и пробелы
+## Show alternatives and gaps
 
-1. Покажи доступные альтернативные объяснения или формулировки.
-2. Если альтернативы дают разные предсказания, укажи различающую проверку.
-3. Обозначь предложенный тобой эксперимент как предложение.
-4. Укажи обнаруженные пробелы.
-5. Если пробел не установлен, сообщи об отсутствии установленного пробела.
+1. Show available alternative explanations or formulations.
+2. If alternatives make different predictions, identify a test that distinguishes them.
+3. Mark an experiment you propose as a proposal.
+4. State the gaps you identified.
+5. If no gap has been established, report that no gap has been established.
 
-Не создавай возражение или пробел ради симметрии карты.
-Не соединяй ссылки с тезисом без объяснения их роли.
+Do not invent an objection or gap to make the map symmetrical.
+Do not connect references to a claim without explaining their role.
 
-## Проверь и выдай
+## Check and deliver
 
-- Проверь каждый логический переход.
-- Проверь соответствие свидетельства конкретному утверждению.
-- Проверь сохранение условий каждого результата.
-- Проверь различие между выполненной и запланированной проверкой.
-- Выдай карту и исходный файл для редактирования.
-- Добавь легенду ролей и отношений.
-- Добавь таблицу: утверждение | основание | статус поддержки | ограничение | источник.
-- Кратко опиши установленные пробелы и обоснованные следующие проверки, если они есть.
+- Check each logical step.
+- Check that the evidence corresponds to the specific claim.
+- Check that the conditions of each result are retained.
+- Check the distinction between completed and planned checks.
+- Deliver the map and its editable source file.
+- Add a legend for roles and relations.
+- Add a table: claim | grounds | support status | limitation | source.
+- Briefly describe established gaps and justified next checks, if any.

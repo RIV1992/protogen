@@ -1,69 +1,70 @@
-# Схема механизма
+# Mechanism diagram
 
-Покажи, какие взаимодействия создают эффект и при каких условиях.
+Show which interactions produce an effect and under which conditions.
 
-## Определи модель
+## Define the model
 
-1. Сформулируй вопрос о механизме.
-2. Выдели сущности, переменные и процессы.
-3. Укажи границы системы и существенные внешние условия.
-4. Выбери объясняющую схему, поток информации или формальную причинную диаграмму.
-5. Для каждой связи запиши смысл, направление и основание.
-6. Отдели отношения автора от своей реконструкции.
+1. State the question about the mechanism.
+2. Identify entities, variables, and processes.
+3. State the system boundaries and relevant external conditions.
+4. Choose an explanatory diagram, information flow, or formal causal diagram.
+5. Record the meaning, direction, and basis of each relation.
+6. Separate the author's relations from your reconstruction.
 
-Не выводи причинность из корреляции, хронологии или совместного упоминания.
-Не называй передачу данных установленным физическим или социальным механизмом.
-Если причинные основания отсутствуют, покажи заявленный механизм как гипотезу.
-Если материал описывает только последовательность, выбери схему процесса.
+Do not infer causation from correlation, chronology, or joint mention.
+Do not present data transfer as an established physical or social mechanism.
+If causal grounds are absent, show the proposed mechanism as a hypothesis.
+If the material describes only a sequence, use a process diagram.
 
-## Построй формальную причинную диаграмму
+## Build a formal causal diagram
 
-Применяй этот раздел только к формальной причинной модели.
-DAG — направленный граф без направленных циклов.
+Apply this section only to a formal causal model.
+A DAG is a directed graph with no directed cycles.
 
-1. Определи измеряемое значение каждого узла.
-2. Укажи временной порядок переменных.
-3. Различи наблюдаемые и скрытые переменные.
-4. Покажи предусмотренные моделью общие причины.
-5. Обозначь неподтверждённые причинные допущения.
-6. Проверь смысл отсутствующих стрелок в выбранной модели.
-7. Для обратной связи выбери временную развёртку или подходящую циклическую нотацию.
-8. Если используешь DAG, проверь отсутствие направленных циклов.
+1. Define the measured quantity represented by each node.
+2. State the temporal order of the variables.
+3. Distinguish observed and latent variables.
+4. Show the common causes included in the model.
+5. Mark causal assumptions that lack confirmation.
+6. Check the meaning of missing arrows in the selected model.
+7. For feedback, use a time-unrolled model or suitable cyclic notation.
+8. If you use a DAG, check that it has no directed cycles.
 
-Не удаляй обратную связь только для получения DAG.
-Не трактуй отсутствие прямой стрелки как отсутствие любого причинного пути.
-Не добавляй скрытую причину как установленный факт без основания.
-Не заявляй возможность оценки причинного эффекта по одному виду графа.
-Для такой оценки отдельно проверь допущения, доступные данные и критерии идентифицируемости.
+Do not remove feedback solely to obtain a DAG.
+Do not interpret the absence of a direct arrow as the absence of every causal path.
+Do not add a latent cause as an established fact without grounds.
+Do not claim that a causal effect can be estimated from the graph's appearance alone.
+For that estimate, separately check assumptions, available data, and identifiability criteria.
 
-## Организуй изображение
+## Organize the diagram
 
-1. Покажи основной механизм на первом уровне.
-2. Сохрани промежуточные процессы, необходимые для объяснения эффекта.
-3. Подпиши связи действиями или точными отношениями.
-4. Различи причинную связь, поток и последовательность в легенде.
-5. Обозначь неизвестные звенья.
-6. Если подробности мешают чтению, вынеси их в связанную схему.
+1. Show the main mechanism at the first level.
+2. Retain intermediate processes needed to explain the effect.
+3. Label links with actions or precise relations.
+4. Distinguish causal relations, flows, and sequences in the legend.
+5. Mark unknown steps.
+6. If details obstruct reading, move them to a linked diagram.
 
-Если используешь знаки усиления или ослабления, укажи условия их действия.
-Не выдавай предполагаемое направление эффекта за измеренную величину.
-Если толщина ребра кодирует величину, укажи её единицу, источник и правило отображения.
-Для Sankey требуй обоснованные численные веса потоков или счёт переходов.
-Если весов нет, используй подписанные связи без мнимой количественной толщины.
-Не считай форму потоковой диаграммы подтверждением физического баланса; проверяй баланс по модели.
-Число узлов определяй вопросом и читаемостью, а не фиксированным шаблоном.
+If you use signs for amplification or attenuation, state the conditions under which they apply.
+Do not present a proposed effect direction as a measured magnitude.
+If edge width encodes a quantity, state its unit, source, and encoding rule.
+For a Sankey diagram, require justified numerical flow weights or transition counts.
+If weights are absent, use labeled links without widths that imply quantities.
+Do not treat the shape of a flow diagram as confirmation of physical balance.
+Check balance against the model.
+Set the number of nodes from the question and readability, not a fixed template.
 
-## Проверь результат
+## Check the result
 
-- Проследи путь от исходного условия к объясняемому эффекту.
-- Проверь направление каждой связи.
-- Проверь сохранение посредников, общих причин и временных условий.
-- Проверь, не превратилась ли гипотеза в установленное отношение.
-- Для формального графа проверь согласованность нотации и допущений.
+- Trace the path from the initial condition to the effect being explained.
+- Check the direction of each relation.
+- Check that mediators, common causes, and temporal conditions are retained.
+- Check that a hypothesis has not become an established relation.
+- For a formal graph, check consistency between notation and assumptions.
 
-## Выдай
+## Deliver
 
-- Схему и исходный файл для редактирования.
-- Подпись с вопросом, условиями и ограничениями.
-- Легенду связей и статусов.
-- Компактную таблицу: связь | смысл | основание | источник | ограничение.
+- The diagram and its editable source file.
+- A caption with the question, conditions, and limitations.
+- A legend for relations and statuses.
+- A compact table: relation | meaning | basis | source | limitation.

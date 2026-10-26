@@ -1,50 +1,50 @@
-# Носитель и доступность
+# Medium and accessibility
 
-Подключай дополнительные средства только для конкретного вопроса или ограничения доступа.
-Сначала проверь, достаточно ли статической схемы, текста или таблицы.
+Add features only for a specific question or access requirement.
+First check whether a static diagram, text, or table is sufficient.
 
-## Покажи пространственную структуру
+## Show spatial structure
 
-Используй пространство изображения для геометрии объекта, если она существенна для объяснения.
-Отделяй измеренную геометрию от реконструкции и условного расположения.
-Назови основание реконструкции и существенные неопределённости.
-Укажи масштаб, проекцию, ориентацию и сечение, когда от них зависит чтение.
-Если масштаб условный или различается между частями, обозначь это.
-Объясни условный цвет и степень стилизации.
-Не приписывай абстрактной схеме физические размеры, форму или положение.
-Для важных скрытых структур проверь сечение, несколько видов или управляемый ракурс.
-Не добавляй перспективу и объём к числовому графику без задачи, требующей пространственного представления.
-Не принимай реалистичный вид за подтверждение научной точности.
+Use spatial layout to represent object geometry when geometry matters to the explanation.
+Distinguish measured geometry from reconstruction and schematic placement.
+State the basis of the reconstruction and relevant uncertainties.
+State scale, projection, orientation, and section when they affect interpretation.
+If scale is schematic or differs between parts, say so.
+Explain assigned colors and the degree of stylization.
+Do not assign physical dimensions, shape, or position to an abstract diagram.
+For important hidden structures, consider a section, multiple views, or an adjustable viewpoint.
+Do not add perspective or depth to a numerical chart without a task that needs spatial representation.
+Do not treat a realistic appearance as evidence of scientific accuracy.
 
-## Выбери движение или одновременное сравнение
+## Select motion or simultaneous comparison
 
-Рассмотри анимацию, если нужно проследить изменение или движение объекта.
-Если нужно точно сравнить состояния, сначала проверь статические панели на общей шкале.
-При необходимости совмести анимацию с неподвижными опорными состояниями.
-Сохрани идентичность объектов и смысл переходов.
-Не изображай неподтверждённый промежуточный механизм плавным переходом.
-Дай управление воспроизведением, скоростью или выбором состояния по задаче.
-Для существенного движения предусмотри статический вариант.
-Не требуй анимацию только потому, что в данных есть время.
+Consider animation when the reader needs to follow an object's change or motion.
+If precise state comparison is needed, first evaluate static panels on a common scale.
+When needed, combine animation with fixed reference states.
+Preserve object identity and the meaning of transitions.
+Do not depict an unconfirmed intermediate mechanism through a smooth transition.
+Provide playback, speed, or state controls as the task requires.
+When motion is essential, provide a static alternative.
+Do not require animation merely because the data contain time.
 
-## Обеспечь доступ к содержанию
+## Make the content accessible
 
-Повтори существенные отношения и ограничения в текстовом описании.
-Для сложного рисунка добавь краткую идентификацию и доступное подробное описание или таблицу.
-Используй соседний текст, если он уже передаёт существенное содержание.
-Не заменяй описание фразой «график результатов».
-Для интерактивного представления проверь доступность управления с клавиатуры.
-Обеспечь видимый фокус, понятные названия элементов и доступность существенных состояний.
-Не делай наведение указателя единственным способом получить важные сведения.
-Проверь контраст значимых обозначений на фактическом фоне и в целевом размере.
-Сохрани смысл без различения цветов.
-Применяй требования доступности выбранного носителя; не объявляй полное соответствие стандарту по одной проверке.
+Repeat important relationships and limitations in a text description.
+For a complex figure, provide a short identification and an accessible detailed description or table.
+Use adjacent text when it already conveys the essential content.
+Do not replace a description with "chart of results."
+For an interactive representation, check keyboard access to controls.
+Provide visible focus, clear control names, and access to essential states.
+Do not make pointer hover the only way to obtain important information.
+Check the contrast of meaningful marks against the actual background at the target size.
+Preserve meaning without relying on color discrimination.
+Apply the accessibility requirements of the selected medium. Do not claim full standards conformance from a single check.
 
-## Оцени дополнительные модальности
+## Evaluate additional modalities
 
-Для звука, тактильного представления или погружения назови конкретную задачу аудитории.
-Укажи правило соответствия данных звуку, форме или пространству.
-Для сонификации различи преобразование данных в звук и запись физического звука.
-Предоставь доступное пояснение и альтернативный способ получить существенное содержание.
-Не считай интерес, предпочтение или самооценку понимания доказательством точного чтения данных.
-Если польза расширения не установлена для задачи, оставь его как вариант с обозначенным ограничением.
+For sound, tactile representation, or immersion, name a specific audience task.
+State the mapping from data to sound, shape, or space.
+For sonification, distinguish data converted to sound from a recording of physical sound.
+Provide an accessible explanation and an alternative way to obtain the essential content.
+Do not treat interest, preference, or self-reported understanding as evidence of accurate data reading.
+If the extension's benefit is unestablished for the task, retain it as an option with an explicit limitation.

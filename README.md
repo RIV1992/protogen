@@ -1,59 +1,104 @@
-# Протоген
+# Protogen
 
-Навык для научного визуального объяснения. Техническое имя — `protogen`; вызов — `$protogen`.
+**Scientific content → clear visual explanation → traceable grounds.**
 
-«Протоген» выбирает представление по вопросу читателя. Он создаёт схемы механизмов, интерактивные модели, карты понятий и карты аргументов. Для документа навык определяет, где нужно изображение, а где достаточно текста, формулы или таблицы.
+[Русский](README.ru.md) · Version [0.1.0](VERSION) · [Changelog](CHANGELOG.md)
 
-Для численных свидетельств подключается справочник количественных данных. Для рядов и событий — справочник временных данных. Для пространственной структуры, движения и доступа к содержанию — справочник носителя. Каждый справочник применяется по необходимости.
+Protogen is an AI assistant skill for explaining scientific theories, models, and arguments visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
-Имя дано в честь античного художника Протогена, современника Апеллеса. Плиний описывает его тщательность и передаёт замечание Апеллеса о необходимости вовремя завершать картину: [«Естественная история», книга 35, §80](https://www.attalus.org/pliny/hn35a.html). Для навыка это внимание к детали и ясный критерий достаточности.
+Use it for a paper, review, thesis, research proposal, or teaching explanation. It can also produce a figure plan: what to show, where to place it, and which inputs are missing. If text, a formula, or a table is sufficient, it retains that format.
 
-## Использование
+The name honors the painter Protogenes. The skill combines attention to detail with a stopping rule: each further revision must solve an established problem.
 
-```text
-Используй $protogen. Выбери визуальные представления для этого исследовательского предложения и создай их для PDF.
-```
+## Four core approaches
 
-```text
-Используй $protogen. Создай карту аргументов для этого фрагмента. Отдели результаты исследований от запланированных проверок.
-```
+| Reader's question | Approach | What the representation should expose |
+| --- | --- | --- |
+| How does the effect occur? | **Mechanism diagram** | Objects, processes, intermediate steps, and grounds for connections |
+| What changes under different conditions? | **Model** | Rules, parameters, scenarios, predictions, and limits of application |
+| How are the concepts related? | **Concept map** | Definitions and precise relationships |
+| Why should the claim be accepted? | **Argument map** | Premises, conclusions, evidence, objections, and gaps |
 
-```text
-Используй $protogen. Только выбери изображения и места вставки. Изображения пока не создавай.
-```
+These are four starting approaches to explanation, not an exhaustive visualization catalog. A mathematical structure may need geometry; event order may need a timeline.
 
-Для шести циклов критики добавьте: «Выполни шесть последовательных циклов критики и исправления перед выдачей результата».
+## Three task-specific extensions
 
-## Установка
-
-Устанавливаемый пакет находится в [`skills/protogen`](skills/protogen). Скопируйте эту папку в каталог навыков вашей среды. После загрузки пакета используйте `$protogen` или название «Протоген».
-
-Пакет не требует установленных «Чтеца», «Зодчего» или инструмента анализа кодовой базы. Он может работать совместно с ними, когда задача этого требует. Доступность графики, выполнения кода и экспорта зависит от среды.
-
-## Устройство
-
-| Путь | Назначение |
+| Extension | What it adds |
 | --- | --- |
-| [`skills/protogen/SKILL.md`](skills/protogen/SKILL.md) | Короткое ядро и выбор справочника |
-| [`skills/protogen/agents/openai.yaml`](skills/protogen/agents/openai.yaml) | Имя и подсказка вызова |
-| [`skills/protogen/references/`](skills/protogen/references/) | Четыре метода, выбор, язык, проверка и источники |
-| [`scripts/validate.py`](scripts/validate.py) | Проверка переносимости и структуры пакета |
-| [`tests/`](tests/) | Проверки обнаружения дефектов пакета |
-| [`docs/evaluation.md`](docs/evaluation.md) | Задания и порядок проверки поведения |
-| [`docs/research-challenge.md`](docs/research-challenge.md) | Исследование расширений, основания и отклонённые добавления |
-| [`docs/evaluation-challenge.md`](docs/evaluation-challenge.md) | Четыре независимых задания для новых правил |
+| **Quantitative data** | Observation units, pairing, distributions, denominators, scales, color, transformations, and the meaning of uncertainty |
+| **Temporal data** | Actual time intervals, missing values versus zeros, peak preservation, smoothing, and aggregation rules |
+| **Media and accessibility** | Grounds for spatial reconstruction, motion versus static states, text descriptions, and access to controls |
 
-Структура следует разделению устанавливаемого пакета и сопровождения в [Чтеце](https://github.com/RIV1992/chtets) и [Зодчем](https://github.com/RIV1992/zodchiy). Пять исходных промптов преобразованы в одно ядро и независимые справочники. Общие правила не повторяются в каждом методе.
+Apply an extension after defining the scientific task. It does not require extra figures, animation, or 3D without a specific need.
 
-## Проверка
+## How it works
 
-Требуется Python 3.11 или новее. Дополнительные пакеты для этих команд не нужны.
+1. **Define the question.** Establish the audience, medium, and required result.
+2. **Check the grounds.** Distinguish the author's claim, observation, model, hypothesis, and planned test.
+3. **Select a representation.** Identify its function and check whether the inputs support it.
+4. **Create the result.** Preserve conditions, units, statuses, and the connection to the data.
+5. **Check and revise.** Check meaning, computation, the rendered figure, and controls separately when each is present.
+
+For each material conclusion, the skill asks for a source and the passage checked. It does not invent missing measurements, geometry, or model rules. If an input is missing, it identifies the gap and continues work that does not depend on it.
+
+## What you receive
+
+In **selection-only mode**, you receive a table of insertion points, reader questions, approaches, content, reasons, and missing inputs.
+
+In **creation mode**, you receive a representation, caption, limits, and sources. An editable source file is included when the format permits it. Program source includes dependencies and a run command. Print output includes the material static states.
+
+Available formats depend on the host environment. Earlier tasks produced SVG, PNG, a vector PDF, and an HTML prototype. The HTML check used a minimal DOM simulation; a full browser check was not performed in that run.
+
+If creation is unavailable, the skill provides a prepared source file or a precise specification. It explicitly identifies execution or visual checks that were not performed.
+
+## Example requests
+
+```text
+Use $protogen. Read this research proposal.
+Select figures and insertion points for a PDF. Explain each figure's
+function. Identify sections where text is sufficient. Do not create figures yet.
+```
+
+```text
+Use $protogen. Create a visual explanation of this mechanism.
+Distinguish observations from hypotheses. Preserve conditions and intermediate steps.
+Provide the figure, editable source, caption, limits, and sources.
+```
+
+For a detailed iteration, add: "Complete six successive critique cycles. Before each edit, explain which problem it solves." If no defect is found, the skill must record the check without an artificial rewrite.
+
+## Installation and languages
+
+| Instruction language | Package |
+| --- | --- |
+| English | [`skills/protogen`](skills/protogen) |
+| Russian | [`locales/ru/skills/protogen`](locales/ru/skills/protogen) |
+
+Choose one package and copy its `protogen` folder into your environment's skill directory. Both versions use the technical name `protogen` and the invocation `$protogen`; install one language version per skill directory. The user's request sets the output language.
+
+The skill can work with Chtets for meaning, Zodchiy for composition, and an available codebase analyzer for substantial code changes. These skills are optional dependencies.
+
+## Structure and validation status
+
+Each package contains `SKILL.md`, interface metadata, and **11 references**: selection, four approaches, three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
+
+- [Research and extension rationale](docs/research-challenge.md).
+- [Initial tasks and verification limits](docs/evaluation.md).
+- [Four extension tasks](docs/evaluation-challenge.md).
+- [Language and description review](docs/localization-review.md).
+
+Earlier trials apply to the Russian versions identified in their reports. They do not establish improved human understanding, complete accessibility conformance, or equivalent behavior across translations.
+
+The instructions apply selected ASD-STE100 principles: short commands, consistent terms, and explicit conditions. Full conformance with the standard is not claimed.
+
+## Validation and maintenance
+
+Package checks require Python 3.11 or newer. These commands need no additional packages.
 
 ```bash
 python3 scripts/validate.py
+python3 scripts/validate.py --root locales/ru
 python3 -m unittest discover -s tests -v
 ```
 
-Эти проверки оценивают структуру пакета. Научный смысл, вычисления и готовые изображения требуют отдельных проверок.
-
-Инструкции используют русскую адаптацию отдельных принципов ASD-STE100. Соответствие английскому словарю и грамматике стандарта не заявляется. Методические первоисточники находятся в [справочнике источников](skills/protogen/references/sources.md).
+When a rule changes, update both language versions. Check conditions, negations, limits, and links. Update the version and changelog, then repeat checks affected by the change.

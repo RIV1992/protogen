@@ -1,35 +1,36 @@
-# Язык инструкций
+# Instruction language
 
-Этот справочник переносит отдельные принципы ASD-STE100 на русские инструкции.
-Он не устанавливает соответствие английскому словарю и грамматике стандарта.
+This reference adapts selected ASD-STE100 principles for skill instructions.
+It does not establish conformance with the standard's English vocabulary or grammar.
 
-## Пиши последовательно
+## Write consistently
 
-Используй одно название для одного объекта.
-Дай определение неоднозначного термина при первом применении.
-Используй повелительную форму в инструкциях.
-Назови действие и объект действия.
-Разделяй последовательные действия на отдельные предложения.
-Ставь необходимое условие перед командой.
-Используй активный залог, когда известен исполнитель.
-Отделяй описание от инструкции.
-Не прячь обязательное действие в примечание.
+Use one term for one object.
+Define an ambiguous term when first used.
+Use imperative commands in instructions.
+Name the action and its object.
+Put sequential actions in separate sentences.
+Put a necessary condition before its command.
+Use active voice when the actor is known.
+Separate descriptions from instructions.
+Do not hide a required action in a note.
 
-Для русских команд используй ориентир до 20 слов в предложении.
-Это редакционный ориентир, а не формальная проверка ASD-STE100.
-Сохраняй смысл, условия и отрицания при сокращении.
-Не ломай цитаты, определения и формулы ради ограничения длины.
+The Russian source uses an editorial target of up to 20 words per command sentence.
+For English commands, also aim for no more than 20 words per sentence.
+This is an editorial target, not a formal ASD-STE100 conformance check.
+Preserve meaning, conditions, and negation when shortening.
+Do not damage quotations, definitions, or formulas to meet the length target.
 
-## Исправляй наблюдаемые дефекты
+## Correct observable defects
 
-| Неясно | Яснее |
+| Unclear | Clearer |
 | --- | --- |
-| Прочитай материал и выбери подход | Прочитай материал. Выбери подход. |
-| Проверь модель, если доступен запуск | Если запуск доступен, проверь модель. |
-| Отобрази взаимосвязи | Подпиши каждую связь точным отношением. |
-| Подготовь качественный результат | Проверь подписи в целевом размере. Исправь перекрытия. |
+| Read the material and choose an approach | Read the material. Choose an approach. |
+| Check the model if execution is available | If execution is available, check the model. |
+| Display the connections | Label each connection with a precise relationship. |
+| Produce a high-quality result | Check labels at the target size. Correct overlaps. |
 
-Проверяй смысл связи, а не только короткую форму подписи.
-Не превращай научный вывод в безусловный лозунг.
-Если статус отличается, измени обозначение статуса.
-Сохрани термин, если объект остаётся тем же.
+Check the meaning of a relationship, not only the brevity of its label.
+Do not turn a scientific conclusion into an unconditional slogan.
+If status differs, change the status marker.
+Keep the term when the object remains the same.

@@ -1,69 +1,69 @@
-# Критика и исправление
+# Critique and revision
 
-## Выбери глубину
+## Select the review depth
 
-Для простой схемы проверь смысл и готовое изображение.
-Для составного документа примени шесть направлений проверки ниже.
-Если пользователь запросил шесть циклов, выполни шесть последовательных циклов.
-Не заменяй последовательные циклы независимыми отзывами одной версии.
+For a simple diagram, check meaning and the finished image.
+For a document with multiple parts, use the six review areas below.
+If the user requests six cycles, complete six sequential cycles.
+Do not replace sequential cycles with independent reviews of one version.
 
-В каждом цикле проверь текущую версию.
-Назови конкретный дефект и его последствие.
-Исправь дефект в следующей версии.
-Перед правкой назови её необходимую функцию; проверь, не выполняет ли её существующий элемент.
-Проверь сохранение существенных условий.
-Если дефекта нет, зафиксируй результат проверки без искусственной правки.
+In each cycle, check the current version.
+Identify a specific defect and its consequence.
+Correct the defect in the next version.
+Before editing, name the required function. Check whether an existing element already performs it.
+Check that essential conditions remain intact.
+If no defect is found, record the result without making an artificial change.
 
-| Проход | Вопрос | Пример исправления |
+| Pass | Question | Example correction |
 | --- | --- | --- |
-| 1. Задача | Отвечает ли изображение на вопрос? | Убрать связи вне вопроса |
-| 2. Наука | Верны ли отношения, условия и статусы? | Отделить гипотезу от наблюдения |
-| 3. Язык | Однозначны ли команды и термины? | Разделить команды; уточнить подпись |
-| 4. Выполнение | Полны ли ветки и результаты? | Завершить ветку без расчётной основы |
-| 5. Композиция | Читается ли готовое изображение? | Переразместить подписи без потери отношений |
-| 6. Сценарии | Корректны ли трудные случаи? | Разделить доказательство и эксперимент |
+| 1. Task | Does the image answer the question? | Remove relationships outside the question |
+| 2. Science | Are relationships, conditions, and statuses correct? | Separate a hypothesis from an observation |
+| 3. Language | Are commands and terms unambiguous? | Split commands; clarify a label |
+| 4. Execution | Are branches and outputs complete? | Complete the workflow for missing calculation rules |
+| 5. Composition | Is the finished image readable? | Reposition labels without losing relationships |
+| 6. Scenarios | Are difficult cases handled correctly? | Distinguish a proof from an experiment |
 
-Используй таблицу как порядок внимания, а не как шкалу научного качества.
-Не присваивай произвольные баллы достоверности.
+Use the table to direct attention, not to score scientific quality.
+Do not assign arbitrary credibility scores.
 
-## Проверь трудные случаи
+## Check difficult cases
 
-- Если данных нет, проверь отсутствие выдуманных измерений.
-- Если правил расчёта нет, проверь переход к обоснованной качественной схеме.
-- Если выбран только план, проверь отсутствие ненужного создания изображений.
-- Для математической теории проверь сохранение доказательных переходов.
-- Для PDF проверь доступность содержания без управления.
-- При длинных подписях проверь читаемость в целевом размере.
-- При недоступном запуске проверь честное обозначение состояния кода.
-- Для данных проверь единицу наблюдения, парность, знаменатель и смысл интервала.
-- Для рядов проверь пропуски, временную шкалу и потерю особенностей при агрегации.
-- Для пространственного рисунка проверь масштаб, скрытые части и статус реконструкции.
-- Для интерактивности проверь различие изменения модели, фильтра и вида.
-- Для доступности проверь описание, клавиатуру и существенные состояния в выбранном носителе.
+- If data are absent, check that measurements were not invented.
+- If calculation rules are absent, check the transition to a justified qualitative diagram.
+- If only a plan is requested, check that unnecessary images were not created.
+- For a mathematical theory, check that proof steps are preserved.
+- For PDF, check that content is available without interaction.
+- For long labels, check readability at the target size.
+- If execution is unavailable, check that the code's status is stated honestly.
+- For data, check the unit of observation, pairing, denominator, and interval meaning.
+- For series, check missing values, the time scale, and features lost through aggregation.
+- For spatial figures, check scale, hidden parts, and reconstruction status.
+- For interaction, check the distinction between changing the model, filters, and views.
+- For accessibility, check descriptions, keyboard access, and essential states in the selected medium.
 
-Выбирай случаи, способные изменить результат этой задачи.
-Не требуй все случаи для каждого небольшого изображения.
+Select cases that could change the result of this task.
+Do not require every case for each small image.
 
-## Различи проверки
+## Distinguish checks
 
-Отделяй проверку инструкций от выполнения модели.
-Отделяй синтаксическую проверку от запуска.
-Отделяй запуск от визуальной проверки.
-Отделяй модельную проверку от эмпирической валидации.
-Не называй собственную оценку приёмкой пользователя.
-Проверяй вопрос, выбранные данные, визуальное обозначение и выполнение раздельно.
-Исправный код не подтверждает правильный выбор данных или понятность результата.
-Предпочтение читателя не подтверждает точность его ответа.
+Distinguish instruction review from model execution.
+Distinguish syntax checking from execution.
+Distinguish execution from visual inspection.
+Distinguish model verification from empirical validation.
+Do not call your own assessment user acceptance.
+Check the question, selected data, visual encoding, and execution separately.
+Working code does not establish that data selection is correct or that the result is understandable.
+A reader's preference does not establish answer accuracy.
 
-При независимой проверке передай задачу и исходные материалы.
-Не подсказывай ожидаемый ответ.
-Сохрани существенные ограничения теста.
-Не делай вывод об универсальном улучшении по нескольким примерам.
+For an independent check, provide the task and source materials.
+Do not reveal the expected answer.
+Preserve important test limitations.
+Do not infer universal improvement from a few examples.
 
-## Заверши работу
+## Finish the work
 
-Исправь ошибки смысла до косметических изменений.
-Повторяй затронутые проверки после исправления.
-После достаточного результата прекрати правки без установленной причины.
-В ответе показывай результат и существенные ограничения.
-Журнал циклов предоставляй по запросу или для объяснения существенных изменений.
+Correct meaning before making cosmetic changes.
+Repeat affected checks after corrections.
+After an adequate result, stop edits that have no identified purpose.
+In the response, show the result and relevant limitations.
+Provide the cycle log when requested or when it explains important changes.

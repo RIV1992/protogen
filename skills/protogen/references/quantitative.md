@@ -1,91 +1,91 @@
-# Количественные данные
+# Quantitative data
 
-Используй этот справочник для данных, которые объясняют или проверяют научное утверждение.
-Свяжи график с конкретным вопросом и научным утверждением.
-Если карта аргументов уже нужна задаче, укажи соответствующее основание на ней.
+Use this reference for data that explain or test a scientific claim.
+Connect the chart to a specific question and scientific claim.
+If the task already needs an argument map, identify the corresponding evidence on that map.
 
-## Определи изображаемую величину
+## Define the quantity
 
-1. Назови единицу наблюдения: участника, образец, событие или другой объект.
-2. Укажи величину, единицы, группы и условия отбора.
-3. Различи отдельные наблюдения, сводные показатели и результаты модели.
-4. Сохрани парность, повторные измерения и существенные подгруппы.
-5. Укажи доступный объём выборки и правила исключения.
-6. Определи вопрос: сравнение значений, распределений, связей или изменений.
+1. Name the unit of observation: participant, sample, event, or another object.
+2. State the quantity, units, groups, and selection conditions.
+3. Distinguish individual observations, summary statistics, and model results.
+4. Preserve pairing, repeated measurements, and relevant subgroups.
+5. State the available sample size and exclusion rules.
+6. Define the question: compare values, distributions, relationships, or changes.
 
-Не считай повторные измерения одного объекта независимыми объектами.
-Не восстанавливай отдельные наблюдения из среднего и интервала.
-Не восстанавливай форму распределения по двум границам без обоснованной модели.
-Если оснований для обобщения нет, ограничь вывод представленными объектами.
+Do not treat repeated measurements of one object as independent objects.
+Do not reconstruct individual observations from a mean and an interval.
+Do not reconstruct a distribution from two bounds without a justified model.
+If generalization is not justified, limit the conclusion to the objects shown.
 
-## Выбери представление
+## Select a representation
 
-| Задача | Начальный вариант | Что проверить |
+| Task | Initial option | Check |
 | --- | --- | --- |
-| Точно сравнить значения или оценки | Точки на общей шкале; при необходимости интервалы | Смысл шкалы и интервалов |
-| Сравнить распределения | Точки, эмпирическая функция распределения, гистограмма или сводка распределения | Объём данных, выбросы, форма и настройки сводки |
-| Сравнить изменения одних объектов | Парные точки или распределение индивидуальных разностей | Сохранение пар и пропуски |
-| Исследовать связь величин | Диаграмма рассеяния; при плотных данных обоснованная агрегация | Наложения, группы и ограничение причинного вывода |
-| Сравнить состав | Согласованные доли и явные знаменатели | Полнота частей, общий итог и изменение знаменателя |
+| Compare values or estimates precisely | Points on a common scale; intervals when needed | Meaning of the scale and intervals |
+| Compare distributions | Points, an empirical cumulative distribution function, a histogram, or a distribution summary | Data volume, outliers, shape, and summary settings |
+| Compare changes in the same objects | Paired points or a distribution of individual differences | Preserved pairs and missing values |
+| Explore relationships between quantities | A scatterplot; justified aggregation for dense data | Overlap, groups, and limits on causal inference |
+| Compare composition | Comparable proportions and explicit denominators | Complete parts, total, and changes in the denominator |
 
-Используй таблицу как начальный выбор, а не универсальный рейтинг графиков.
-Для точного сравнения величин начни с положения на общей шкале.
-Проверяй площадь, объём или цвет, если они нужны для другой существенной задачи.
-Если задача требует другого обозначения, проверь его на нужной операции чтения.
-Не заменяй распределение одним средним, если разброс существенен для вывода.
-Для box plot определи квартили и правило усов.
-Для гистограммы укажи существенные границы интервалов.
-Для оценки плотности проверь влияние сглаживания, особенно при малой выборке.
+Use the table as a starting point, not a universal ranking of charts.
+For precise quantity comparisons, start with position on a common scale.
+Evaluate area, volume, or color when another important task needs them.
+If the task needs another encoding, test it on the required reading operation.
+Do not replace a distribution with one mean when variation matters to the conclusion.
+For a box plot, define the quartiles and whisker rule.
+For a histogram, state relevant bin boundaries.
+For a density estimate, check the effect of smoothing, especially with a small sample.
 
-## Сохрани смысл шкал и преобразований
+## Preserve scales and transformations
 
-- Для столбцов, сравнивающих величины относительно нуля, используй нулевую исходную линию.
-- Для интервального или плавающего столбца явно назови смысл обеих границ.
-- Для точек и линий выбирай диапазон по вопросу; явно показывай пределы и разрывы шкалы.
-- Для логарифмической шкалы объясни отношения величин и обработку нулевых или отрицательных значений.
-- Для сравнимых панелей сохраняй одинаковые шкалы.
-- Если отдельные шкалы нужны для сравнения формы, обозначь различие и ограничь сравнение абсолютных величин.
-- Укажи нормализацию, знаменатель, базовый период и способ агрегации, когда они влияют на вывод.
-- Покажи пропуски отдельно от нуля.
-- Объясни фильтрацию и исключения; не удаляй неудобные значения ради чистого рисунка.
+- For bars that compare quantities relative to zero, use a zero baseline.
+- For an interval or floating bar, state the meaning of both bounds.
+- For points and lines, select the range for the question. Show scale limits and breaks explicitly.
+- For a logarithmic scale, explain quantity ratios and the treatment of zero or negative values.
+- Use the same scales for comparable panels.
+- If separate scales are needed to compare shapes, identify the difference. State the resulting limits on absolute-value comparisons.
+- State normalization, denominator, baseline period, and aggregation method when they affect the conclusion.
+- Show missing values separately from zero.
+- Explain filtering and exclusions. Do not remove inconvenient values to make the figure cleaner.
 
-Проверь исходные и преобразованные значения в нескольких контрольных точках.
-Не приписывай усреднению или сглаживанию новые наблюдения.
+Check original and transformed values at several control points.
+Do not present averaging or smoothing as new observations.
 
-## Покажи неопределённость
+## Show uncertainty
 
-1. Назови объект неопределённости: наблюдение, оценку параметра, прогноз или другое утверждение.
-2. Назови изображённую статистику и смысл интервала.
-3. Укажи уровень и метод построения, если они известны.
-4. Различи разброс наблюдений, стандартную ошибку, доверительный и прогнозный интервалы.
-5. Для байесовского интервала сохрани его условность относительно модели и данных.
-6. Если тип интервала неизвестен, обозначь его как неизвестный; не назначай ему смысл по внешнему виду.
+1. Name the object of uncertainty: observation, parameter estimate, prediction, or another claim.
+2. Name the statistic shown and explain the interval.
+3. State the level and construction method when known.
+4. Distinguish observation spread, standard error, confidence intervals, and prediction intervals.
+5. For a Bayesian interval, preserve its dependence on the model and data.
+6. If the interval type is unknown, label it as unknown. Do not infer its meaning from its appearance.
 
-Не толкуй доверительный интервал среднего как диапазон заданной доли наблюдений.
-Не приписывай частотному интервалу байесовское вероятностное толкование.
+Do not interpret a confidence interval for a mean as a range containing a specified fraction of observations.
+Do not give a frequentist interval a Bayesian probability interpretation.
 
-Не считай перекрытие отдельных интервалов готовым тестом различия.
-Если вопрос касается разности, покажи оценку разности и её обоснованную неопределённость, когда они доступны.
-Не вычисляй такую неопределённость без необходимых данных, зависимостей и метода.
-Если неопределённость качественная, опиши её словами вместо выдуманного диапазона.
-Для альтернативных моделей сохраняй отдельные сценарии, если усреднение скрывает существенное расхождение.
-Не приписывай диапазону сценариев вероятностное покрытие без соответствующей модели.
+Do not treat overlap between separate intervals as a test of a difference.
+If the question concerns a difference, show its estimate and justified uncertainty when available.
+Do not calculate that uncertainty without the necessary data, dependence structure, and method.
+If uncertainty is qualitative, describe it in words instead of inventing a range.
+Keep alternative model scenarios separate when averaging hides an important disagreement.
+Do not assign probability coverage to a scenario range without an appropriate model.
 
-## Выбери цвет
+## Select color
 
-Используй различимые цвета для категорий без числового порядка.
-Для упорядоченной величины используй последовательную шкалу с понятным изменением светлоты.
-Для отклонения от содержательного центра используй расходящуюся шкалу; назови центр.
-Для циклической величины согласуй начало и конец цветовой шкалы.
-Покажи легенду, пределы, единицы и отдельное обозначение пропусков.
-Сохрани одинаковый смысл цвета во всех сравниваемых панелях.
-Проверь, не создаёт ли палитра ложные границы или скрытые различия.
-Не используй название палитры как подтверждение её пригодности.
+Use distinguishable colors for categories with no numerical order.
+For an ordered quantity, use a sequential scale with a clear change in lightness.
+For deviations from a meaningful center, use a diverging scale. Name the center.
+For a cyclic quantity, align the start and end of the color scale.
+Show the legend, limits, units, and a separate encoding for missing values.
+Keep color meanings consistent across compared panels.
+Check whether the palette creates false boundaries or hides differences.
+Do not treat a palette name as proof of suitability.
 
-## Проверь и выдай
+## Check and deliver
 
-Проверь знаменатели, единицы, шкалы, порядок и соответствие исходным значениям.
-Если вывод может зависеть от агрегации или шкалы, проверь обоснованный альтернативный вариант.
-Если выбор представления меняет вывод, покажи эту зависимость.
-Выдай рисунок, подпись, источник данных и существенные преобразования.
-Сохрани данные или ссылку на их версию и исходный код, когда они доступны для передачи.
+Check denominators, units, scales, order, and agreement with the original values.
+If the conclusion can depend on aggregation or scale, test a justified alternative.
+If the representation changes the conclusion, show that dependence.
+Deliver the figure, caption, data source, and relevant transformations.
+Provide the data or a reference to their version and the source code when they can be shared.
