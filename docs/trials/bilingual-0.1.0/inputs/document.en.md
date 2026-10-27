@@ -1,0 +1,3 @@
+# Research proposal page
+
+Use the supplied Protogen edition together with Chtets and Zodchiy. Using section D and the W3C source in `source.json`, create one portrait A4 research-proposal page for a reader new to agent memory. Explain the candidate mechanism, the relation between provenance and verification, and the rationale for the future experiment. Let visuals carry the explanation. Choose appropriate representations; do not force every approach onto the page. Deliver an editable SVG, matching PDF, runnable source and dependencies. Render and inspect at the intended reading size. Keep a separate short record of sources, representations chosen, checks actually performed, and exactly how the three skills contributed. Do not read other task outputs.

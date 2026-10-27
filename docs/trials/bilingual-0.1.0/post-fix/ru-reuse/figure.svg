@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="841.889764pt" height="595.275591pt" viewBox="0 0 841.889764 595.275591" xmlns="http://www.w3.org/2000/svg" version="1.1" role="img" aria-labelledby="fig-title fig-desc"><title id="fig-title">Как k меняет концентрацию</title><desc id="fig-desc">Условный расчёт C(t)=80 exp(-kt). Общие оси: время от 0 до 4 часов и концентрация от 0 до 90 мг/л. Пунктирная линия k=0 остаётся на уровне 80 мг/л. Сплошная линия k=1 убывает от 80 до 1,465 мг/л. Это результаты модели, не измерения. k постоянно; система хорошо перемешана, без дополнительных источников и стоков. Неопределённость не задана; эмпирическая валидация не проводилась.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-27T18:13:29.185884</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 595.275591 
+L 841.889764 595.275591 
+L 841.889764 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 71.56063 428.598425 
+L 564.066142 428.598425 
+L 564.066142 136.913386 
+L 71.56063 136.913386 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="md72d350c32" d="M 0 0 
+L 0 3.5 
+" style="stroke: #334653; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md72d350c32" x="71.56063" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334653" x="71.56063" y="443.956706" transform="rotate(-0 71.56063 443.956706)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#md72d350c32" x="194.687008" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334653" x="194.687008" y="443.956706" transform="rotate(-0 194.687008 443.956706)">1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#md72d350c32" x="317.813386" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334653" x="317.813386" y="443.956706" transform="rotate(-0 317.813386 443.956706)">2</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#md72d350c32" x="440.939764" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334653" x="440.939764" y="443.956706" transform="rotate(-0 440.939764 443.956706)">3</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#md72d350c32" x="564.066142" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334653" x="564.066142" y="443.956706" transform="rotate(-0 564.066142 443.956706)">4</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="317.813386" y="458.602644" transform="rotate(-0 317.813386 458.602644)">Время t, ч</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 71.56063 428.598425 
+L 564.066142 428.598425 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #dee4e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <defs>
+       <path id="m559829a4d8" d="M 0 0 
+L -3.5 0 
+" style="stroke: #334653; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m559829a4d8" x="71.56063" y="428.598425" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #334653" x="64.56063" y="432.777566" transform="rotate(-0 64.56063 432.777566)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 71.56063 363.779528 
+L 564.066142 363.779528 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #dee4e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m559829a4d8" x="71.56063" y="363.779528" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #334653" x="64.56063" y="367.958668" transform="rotate(-0 64.56063 367.958668)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 71.56063 298.96063 
+L 564.066142 298.96063 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #dee4e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m559829a4d8" x="71.56063" y="298.96063" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #334653" x="64.56063" y="303.139771" transform="rotate(-0 64.56063 303.139771)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 71.56063 234.141732 
+L 564.066142 234.141732 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #dee4e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m559829a4d8" x="71.56063" y="234.141732" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #334653" x="64.56063" y="238.320873" transform="rotate(-0 64.56063 238.320873)">60</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 71.56063 169.322835 
+L 564.066142 169.322835 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #dee4e8; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m559829a4d8" x="71.56063" y="169.322835" style="fill: #334653; stroke: #334653; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #334653" x="64.56063" y="173.501975" transform="rotate(-0 64.56063 173.501975)">80</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle" x="44.275474" y="282.755906" transform="rotate(-90 44.275474 282.755906)">Концентрация C, мг/л</text>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 71.56063 169.322835 
+L 564.066142 169.322835 
+L 564.066142 169.322835 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke-dasharray: 15.6,7.8; stroke-dashoffset: 0; stroke: #31485c; stroke-width: 2.6"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 71.56063 169.322835 
+L 77.716949 181.967854 
+L 83.873268 193.996169 
+L 90.029587 205.437856 
+L 96.185906 216.321526 
+L 102.342224 226.674392 
+L 108.498543 236.522344 
+L 114.654862 245.890005 
+L 120.811181 254.800799 
+L 126.9675 263.27701 
+L 133.123819 271.33983 
+L 139.280138 279.009422 
+L 145.436457 286.304964 
+L 151.592776 293.244698 
+L 157.749094 299.845977 
+L 163.905413 306.125308 
+L 170.061732 312.098393 
+L 176.218051 317.780166 
+L 182.37437 323.184837 
+L 188.530689 328.325918 
+L 194.687008 333.216266 
+L 202.074591 338.77089 
+L 209.462173 344.002039 
+L 216.849756 348.928549 
+L 224.237339 353.568161 
+L 231.624921 357.937584 
+L 239.012504 362.052551 
+L 246.400087 365.927881 
+L 253.787669 369.577529 
+L 262.406516 373.567706 
+L 271.025362 377.288123 
+L 279.644209 380.757017 
+L 288.263055 383.991392 
+L 296.881902 387.007103 
+L 306.732012 390.204796 
+L 316.582122 393.156638 
+L 326.432232 395.881532 
+L 337.513606 398.697436 
+L 348.59498 401.270979 
+L 359.676354 403.62302 
+L 371.988992 405.999744 
+L 384.30163 408.150293 
+L 397.845531 410.28029 
+L 411.389433 412.188415 
+L 426.164598 414.044051 
+L 442.171028 415.818296 
+L 459.40872 417.487915 
+L 477.877677 419.03552 
+L 497.577898 420.449455 
+L 518.509382 421.723426 
+L 541.903394 422.913082 
+L 564.066142 423.849627 
+L 564.066142 423.849627 
+" clip-path="url(#p2e72012762)" style="fill: none; stroke: #007f83; stroke-width: 2.6; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 71.56063 428.598425 
+L 71.56063 136.913386 
+" style="fill: none; stroke: #73808a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 71.56063 428.598425 
+L 564.066142 428.598425 
+" style="fill: none; stroke: #73808a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #31485c" x="556.066142" y="160.322835" transform="rotate(-0 556.066142 160.322835)">80 мг/л</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #007f83" x="556.066142" y="410.849627" transform="rotate(-0 556.066142 410.849627)">1,47 мг/л</text>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_18">
+     <path d="M 460.426087 187.633716 
+L 472.426087 187.633716 
+L 484.426087 187.633716 
+" style="fill: none; stroke-dasharray: 15.6,7.8; stroke-dashoffset: 0; stroke: #31485c; stroke-width: 2.6"/>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="494.026087" y="191.833716" transform="rotate(-0 494.026087 191.833716)">k = 0 ч⁻¹</text>
+    </g>
+    <g id="line2d_19">
+     <path d="M 460.426087 205.247466 
+L 472.426087 205.247466 
+L 484.426087 205.247466 
+" style="fill: none; stroke: #007f83; stroke-width: 2.6; stroke-linecap: square"/>
+    </g>
+    <g id="text_16">
+     <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start" x="494.026087" y="209.447466" transform="rotate(-0 494.026087 209.447466)">k = 1 ч⁻¹</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162939" x="58.932283" y="53.574803" transform="rotate(-0 58.932283 53.574803)">Как k меняет концентрацию</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #435260" x="58.932283" y="80.362205" transform="rotate(-0 58.932283 80.362205)">Условный расчёт на интервале 0-4 ч  ·  C₀ = 80 мг/л</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162939" x="610.370079" y="150.009449" transform="rotate(-0 610.370079 150.009449)">Модель</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162939" x="610.370079" y="176.79685" transform="rotate(-0 610.370079 176.79685)">dC/dt = −kC</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162939" x="610.370079" y="203.584252" transform="rotate(-0 610.370079 203.584252)">C(t) = 80 exp(−kt)</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #162939" x="610.370079" y="242.277165" transform="rotate(-0 610.370079 242.277165)">При t = 4 ч</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #31485c" x="610.370079" y="268.469291" transform="rotate(-0 610.370079 268.469291)">k = 0: 80 мг/л</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #007f83" x="610.370079" y="294.066142" transform="rotate(-0 610.370079 294.066142)">k = 1: 1,47 мг/л</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #334653" transform="translate(610.370079 332.783478)">При k = 0 концентрация</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #334653" transform="translate(610.370079 347.190642)">остаётся постоянной.</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #334653" transform="translate(610.370079 361.869455)">При k = 1 она убывает</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #334653" transform="translate(610.370079 376.276619)">по экспоненте.</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #334653" x="58.932283" y="485.149606" transform="rotate(-0 58.932283 485.149606)">Условия: постоянное k ≥ 0; хорошо перемешанная система;</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #334653" x="58.932283" y="503.60315" transform="rotate(-0 58.932283 503.60315)">без дополнительных источников и стоков. k задано, а не оценено по данным.</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #435260" x="58.932283" y="531.581102" transform="rotate(-0 58.932283 531.581102)">Линии показывают расчёт. Эмпирическая валидация не проводилась; неопределённость не задана.</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #435260" x="58.932283" y="550.629921" transform="rotate(-0 58.932283 550.629921)">Источник: source.json, раздел M. Реализация: отдельное исправление supplied_model.py (параметр k).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2e72012762">
+   <rect x="71.56063" y="136.913386" width="492.505512" height="291.685039"/>
+  </clipPath>
+ </defs>
+</svg>

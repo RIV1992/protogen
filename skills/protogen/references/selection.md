@@ -76,5 +76,6 @@ For each selected method, read the reference listed in SKILL.md.
 Create visuals in the order of the document's argument.
 Use a shared vocabulary and consistent notation.
 For print, replace controls with comparable static states.
-Check calculations and controls only for models you have created.
+Check calculations and controls for numerical models you create, modify, or reuse in the deliverable, including those supplied by the user.
+These checks do not apply to a plan or a qualitative diagram without a numerical implementation.
 State which checks you actually completed.

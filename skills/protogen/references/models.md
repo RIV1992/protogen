@@ -58,7 +58,8 @@ For time series, also apply the temporal data checks.
 
 ## Check the numerical implementation
 
-Perform these checks only for a numerical model you have created.
+Perform these checks for a numerical implementation you create, modify, or reuse in the deliverable, including one supplied by the user.
+These checks do not apply to a plan or a qualitative diagram without a numerical implementation.
 
 - Check dimensions and admissible values.
 - Check meaningful boundary cases.

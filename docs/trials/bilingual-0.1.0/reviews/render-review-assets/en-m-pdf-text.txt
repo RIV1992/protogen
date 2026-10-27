@@ -1,0 +1,75 @@
+0
+1
+2
+3
+4
+Time (h)
+0
+20
+40
+60
+80
+Concentration (mg/L)
+k = 0 h−1
+0
+1
+2
+3
+4
+Time (h)
+0
+20
+40
+60
+80
+k = 0.5 h−1  (default)
+0
+1
+2
+3
+4
+Time (h)
+0
+20
+40
+60
+80
+k = 1 h−1
+Time (h)
+0
+1
+2
+4
+Illustrative obs.
+80
+52
+missing
+12
+Model
+80.00
+48.52
+29.43
+10.83
+Obs. - model
++0.00
++3.48
+missing
++1.17
+M  |  A higher rate constant gives faster decay
+dC/dt = -kC     |     C(t) = 80 exp(-kt)     |     C in mg/L; t in h; k in h−1
+Lines: exact model calculations     Open circles: invented observations (not real measurements)
+At 4 h: model 80.00 mg/L
+At 4 h: model 10.83 mg/L
+At 4 h: model 1.47 mg/L
+What changes with k?
+All curves start at C(0) = 80 mg/L.
+k = 0: concentration remains constant.
+k > 0: exponential decline; larger k gives
+a lower concentration at every t > 0.
+Assumptions: constant nonnegative k;
+well-mixed system; no additional source or sink.
+Default comparison (k = 0.5; not fitted)
+Values in mg/L. Missing at 2 h is neither zero nor interpolated.
+Caption / limits. Smooth curves are calculations, not interpolated observations. k is illustrative and was not fitted.
+Comparison is descriptive: no observation uncertainty is supplied; these invented values cannot validate a real system.
+Source: source.json, M (equation, parameters, times, observations, status, assumptions) and status; fixture_version 1.

@@ -1,0 +1,59 @@
+{
+  "method": "Native-size Chromium rendering of recorded export repairs; not fresh LLM validation or screen-reader conformance.",
+  "cases": [
+    {
+      "language": "en",
+      "figure": "q",
+      "svg": {
+        "width": 1122.5196533203125,
+        "height": 793.7007446289062,
+        "role": "img",
+        "title": "Mean estimates and limits of comparison",
+        "description": "Synthetic fixture, not real experimental findings. A = 12, 95% CI [10, 14]; B = 13, 95% CI [11, 15]. These are frequentist confidence intervals for population means. B minus A = +1 is the difference of mean estimates, not an established benefit. Desirable direction, observation distributions, uncertainty of the difference and a prediction interval for the next observation are not identified. Units, sample sizes, raw values, CI construction method and group dependence are not supplied. Source: source.json, Q and status."
+      }
+    },
+    {
+      "language": "en",
+      "figure": "m",
+      "baselineLegend": {
+        "text": "Lines: exact model calculations     Open circles: invented observations (not real measurements)",
+        "length": 467.41015625,
+        "space": null
+      },
+      "repairedLegend": {
+        "text": "Lines: exact model calculations     Open circles: invented observations (not real measurements)",
+        "length": 480.1252136230469,
+        "space": "preserve"
+      },
+      "svg": {
+        "width": 1122.5196533203125,
+        "height": 793.7007446289062,
+        "role": "img",
+        "title": "First-order decay model and invented observations",
+        "description": "Calculated solution C(t) = 80 exp(-kt), concentration in mg/L and time in h. The figure compares k = 0, 0.5, 1 h^-1; default k = 0.5. All curves start at 80 mg/L. At k = 0 concentration stays constant; for positive time, larger k produces lower concentration. Invented observations: t = 0 h: 80 mg/L; t = 1 h: 52 mg/L; t = 2 h: missing; t = 4 h: 12 mg/L. Missing is not zero or interpolated. k is chosen, not fitted; observation uncertainty is not supplied, and descriptive agreement cannot validate a real system. Assumptions: constant nonnegative k, a well-mixed system, and no additional source or sink. Source: source.json, M and status."
+      }
+    },
+    {
+      "language": "ru",
+      "figure": "q",
+      "svg": {
+        "width": 1122.5196533203125,
+        "height": 793.7007446289062,
+        "role": "img",
+        "title": "Оценки средних и границы сравнения",
+        "description": "Синтетический пример, не результаты реального эксперимента. A = 12, 95% ДИ [10, 14]; B = 13, 95% ДИ [11, 15]. Показаны частотные доверительные интервалы для средних генеральных совокупностей. Разность оценок средних B минус A = +1; это не установленное преимущество. Желательное направление изменения, распределения наблюдений, неопределённость разности и прогнозный интервал для следующего наблюдения не определены. Единицы, объёмы выборок, исходные значения, метод построения ДИ и зависимость групп не заданы. Источник: source.json, Q и status."
+      }
+    },
+    {
+      "language": "ru",
+      "figure": "m",
+      "svg": {
+        "width": 1122.5196533203125,
+        "height": 793.7007446289062,
+        "role": "img",
+        "title": "Модель экспоненциального убывания и вымышленные наблюдения",
+        "description": "Расчётное решение C(t) = 80 exp(-kt), концентрация в мг/л, время в часах. Сравниваются k = 0, 0.5, 1 ч^-1; исходное значение k = 0.5. Все кривые начинаются с 80 мг/л. При k = 0 концентрация постоянна; при положительном времени большее k даёт меньшую концентрацию. Вымышленные наблюдения: t = 0 ч: 80 мг/л; t = 1 ч: 52 мг/л; t = 2 ч: пропуск; t = 4 ч: 12 мг/л. Пропуск не заменён нулём или интерполяцией. k выбран для иллюстрации, не подогнан; неопределённость наблюдений не задана. Описательное совпадение не подтверждает модель для реальной системы. Предположения: постоянное неотрицательное k, хорошо перемешанная система, отсутствие дополнительных источников и стоков. Источник: source.json, M и status."
+      }
+    }
+  ]
+}

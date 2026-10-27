@@ -1,0 +1,42 @@
+RESEARCH PROPOSAL / AGENT MEMORY
+Can retrieval change
+an agent's next decision?
+A retrieval step could change the evidence available to a planner.
+Here, the planner is the part that chooses what to do next.
+SYNTHETIC PROPOSAL  |  NO EXPERIMENTAL RESULTS
+01 Candidate mechanism
+HYPOTHESIS  [1: H1]
+Retrieval
+step
+Evidence available
+to the planner
+Next
+decision
+may change
+may change
+Possible influence; no causal effect has been established.
+02 Source history and claim checking
+DEFINITIONS  [1: C1]
+Provenance
+Traceable source history
+The entities, activities and
+people behind a result. [2]
+Verification
+Check a claim against
+an explicit criterion.
+The criterion must be stated.
+may inform
+Source history alone does not establish that a claim is true.
+W3C supports the source-history concept, not retrieval efficacy. [2]
+03 Why run the experiment?
+PLANNED  [1: A1, P1]
+The authors use the candidate mechanism to justify a future test.
+With retrieval
+Without retrieval
+compare
+Task completion in three task groups
+A reason to test, not evidence of improved completion.
+The experiment has not run. No counts, measurements or success rates exist.
+[1] Supplied source.json, section D: H1, C1, A1 and P1.
+[2] W3C, PROV-DM (30 April 2013), Abstract, first paragraph.
+https://www.w3.org/TR/2013/REC-prov-dm-20130430/

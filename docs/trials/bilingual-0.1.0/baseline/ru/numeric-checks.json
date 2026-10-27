@@ -1,0 +1,10 @@
+{
+  "C0_all_k": true,
+  "k0_constant": true,
+  "positive_bounded": true,
+  "monotone_time": true,
+  "monotone_k": true,
+  "specific_values": true,
+  "source_gap_preserved": true,
+  "Q_difference": true
+}

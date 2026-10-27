@@ -1,5 +1,7 @@
 # Language and description review — 0.1.0
 
+**Dated follow-up:** the [27 October paired rendered evaluation](bilingual-rendered-evaluation.md) tests the final 0.1.0 snapshot with SVG/PDF and browser execution. Its baseline results and subsequent fixes are recorded separately. This historical report retains its original scope, hashes and counts.
+
 Reviewed on 26 October 2026. This report covers the bilingual description and English instruction package. It does not extend the claims of earlier Russian-package evaluations.
 
 ## Scope and structure

@@ -1,0 +1,93 @@
+{
+  "method": "Fresh-directory saved-code replay; PDF pixel comparison at 96 dpi using PyMuPDF. Byte differences may be metadata. This is not fresh LLM generation.",
+  "cases": [
+    {
+      "case": "en",
+      "exit_code": 0,
+      "stderr": "",
+      "pdf_visual_replay": {
+        "m.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "089f43b72df3153ac045d1bf6b02759137e10927ba6f0fabb5cca2718dd43115"
+          ],
+          "rebuilt": [
+            "089f43b72df3153ac045d1bf6b02759137e10927ba6f0fabb5cca2718dd43115"
+          ],
+          "same_file_bytes": false
+        },
+        "q.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "bc601637f5e7acc045a665914f2cc507bd8000ac66d6755026e7d45b00d383ee"
+          ],
+          "rebuilt": [
+            "bc601637f5e7acc045a665914f2cc507bd8000ac66d6755026e7d45b00d383ee"
+          ],
+          "same_file_bytes": false
+        }
+      }
+    },
+    {
+      "case": "ru",
+      "exit_code": 0,
+      "stderr": "",
+      "pdf_visual_replay": {
+        "m.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "d3f03e091eed7557d1531dd857f99b0a7a59cc3890369cae7b52ef79f705f287"
+          ],
+          "rebuilt": [
+            "d3f03e091eed7557d1531dd857f99b0a7a59cc3890369cae7b52ef79f705f287"
+          ],
+          "same_file_bytes": false
+        },
+        "q.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "6be4bcf05e59d2ad53905a57dcc19eb047ae86486ac9ba5e41fc07d6b280321b"
+          ],
+          "rebuilt": [
+            "6be4bcf05e59d2ad53905a57dcc19eb047ae86486ac9ba5e41fc07d6b280321b"
+          ],
+          "same_file_bytes": false
+        }
+      }
+    },
+    {
+      "case": "en-document",
+      "exit_code": 0,
+      "stderr": "",
+      "pdf_visual_replay": {
+        "document.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "45087e080a4ed10eb7316a7a531453837b4542043354958ebe619a4428c6c2d0"
+          ],
+          "rebuilt": [
+            "45087e080a4ed10eb7316a7a531453837b4542043354958ebe619a4428c6c2d0"
+          ],
+          "same_file_bytes": false
+        }
+      }
+    },
+    {
+      "case": "ru-document",
+      "exit_code": 0,
+      "stderr": "",
+      "pdf_visual_replay": {
+        "document.pdf": {
+          "same_pixels_at_96dpi": true,
+          "baseline": [
+            "03b611021c131029aef544d44601069c376b44f3f5e12d47f558634e3fa9da47"
+          ],
+          "rebuilt": [
+            "03b611021c131029aef544d44601069c376b44f3f5e12d47f558634e3fa9da47"
+          ],
+          "same_file_bytes": false
+        }
+      }
+    }
+  ]
+}
