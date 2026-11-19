@@ -1,0 +1,6 @@
+# Exact versions used for saved-code replay. Python 3.12.14 on Linux.
+matplotlib==3.10.8
+numpy==2.3.5
+reportlab==4.4.9
+PyMuPDF==1.26.6
+# DejaVu Sans normal and bold must be installed for document builders.

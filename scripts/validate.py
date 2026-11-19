@@ -11,12 +11,13 @@ import argparse
 import json
 from pathlib import Path
 import re
+import string
 from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = Path("skills/protogen")
-LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>\n]+>|[^)\n]+)\s*\)")
+LINK = re.compile(r"!?\[[^\]\n]*\]\(")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)", re.M)
 PRIVATE = re.compile(
     r"sandbox:/|/(?:workspace|Users)/|/root/\.codex/|"
@@ -39,7 +40,10 @@ def scalar(value: str) -> str:
         return value[1:-1].replace("''", "'")
     if value.startswith(("[", "{", "&", "*", "!")):
         raise ValueError("only scalar text metadata is supported")
-    return value.split(" #", 1)[0].rstrip()
+    value = value.split(" #", 1)[0].rstrip()
+    if value.lower() in {"null", "~", "true", "false"}:
+        raise ValueError("metadata values must be text; quote null and boolean words")
+    return value
 
 
 def mapping(lines: list[str]) -> dict[str, str]:
@@ -109,17 +113,66 @@ def without_fences(text: str) -> str:
     return "\n".join(result)
 
 
+def link_targets(text: str):
+    """Read inline destinations and reference definitions, not full Markdown.
+
+    Inline destinations may use angle brackets, escaped punctuation, and balanced
+    parentheses. Titles after a destination are not part of the file path.
+    """
+    for match in LINK.finditer(text):
+        start = match.end()
+        while start < len(text) and text[start] in " \t":
+            start += 1
+        if start == len(text):
+            continue
+        if text[start] == "<":
+            end = start + 1
+            while end < len(text) and text[end] not in ">\n":
+                end += 2 if text[end] == "\\" else 1
+            if end < len(text) and text[end] == ">":
+                yield text[start + 1:end]
+            continue
+        end, depth = start, 0
+        while end < len(text):
+            char = text[end]
+            if char == "\\" and end + 1 < len(text):
+                end += 2
+                continue
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            elif char.isspace():
+                break
+            end += 1
+        if end < len(text) and depth == 0:
+            yield text[start:end]
+    for target in DEFINITION.findall(text):
+        yield target[1:-1] if target.startswith("<") else target
+
+
 def validate(root: Path) -> list[str]:
-    package = (root / SKILL).resolve()
+    try:
+        root = root.resolve()
+        package = (root / SKILL).resolve()
+    except (OSError, RuntimeError) as error:
+        return [f"{SKILL}: invalid package directory: {error}"]
     errors: list[str] = []
+    if not package.is_relative_to(root):
+        return [f"{SKILL}: package directory escapes the validation root"]
 
     def read(relative: str) -> str | None:
         try:
-            text = (package / relative).read_text(encoding="utf-8")
+            path = package / relative
+            if not path.resolve().is_relative_to(package):
+                raise ValueError("file escapes the installed package")
+            text = path.read_text(encoding="utf-8")
             if not text.strip():
                 raise ValueError("file is empty")
             return text
-        except (OSError, UnicodeError, ValueError) as error:
+        except (OSError, UnicodeError, ValueError, RuntimeError) as error:
             errors.append(f"{relative}: {error}")
             return None
 
@@ -150,11 +203,19 @@ def validate(root: Path) -> list[str]:
             errors.append(f"agents/openai.yaml: {error}")
 
     for path in sorted(package.rglob("*")):
-        if not path.is_file():
-            continue
         relative = path.relative_to(package)
-        if not path.resolve().is_relative_to(package):
-            errors.append(f"{relative}: package file escapes the installed package")
+        try:
+            resolved = path.resolve(strict=path.is_symlink())
+        except (OSError, RuntimeError) as error:
+            errors.append(f"{relative}: invalid package symlink: {error}")
+            continue
+        if not resolved.is_relative_to(package):
+            errors.append(f"{relative}: package entry escapes the installed package")
+            continue
+        if path.is_symlink() and path.readlink().is_absolute():
+            errors.append(f"{relative}: nonportable absolute symlink")
+            continue
+        if not path.is_file():
             continue
         if path.suffix not in {".md", ".yaml", ".yml", ".json", ".txt", ".py"}:
             continue
@@ -170,13 +231,23 @@ def validate(root: Path) -> list[str]:
         if path.suffix != ".md":
             continue
         prose = without_fences(text)
-        for raw in LINK.findall(prose) + DEFINITION.findall(prose):
-            target = raw.strip()
-            target = target[1:target.index(">")] if target.startswith("<") else re.split(r"\s+[\"']", target, 1)[0]
-            parsed = urlsplit(target)
+        for raw in link_targets(prose):
+            target = re.sub(r"\\([" + re.escape(string.punctuation) + r"])", r"\1", raw)
+            try:
+                parsed = urlsplit(target)
+            except ValueError as error:
+                errors.append(f"{relative}: invalid link target {target!r}: {error}")
+                continue
+            if parsed.scheme.lower() == "file" or re.match(r"^[A-Za-z]:[\\/]", target):
+                errors.append(f"{relative}: nonportable local link: {target}")
+                continue
             if parsed.scheme or parsed.netloc or not parsed.path:
                 continue
-            resolved = (path.parent / unquote(parsed.path)).resolve()
+            try:
+                resolved = (path.parent / unquote(parsed.path)).resolve()
+            except (OSError, RuntimeError, ValueError) as error:
+                errors.append(f"{relative}: invalid local link {target!r}: {error}")
+                continue
             if not resolved.is_relative_to(package):
                 errors.append(f"{relative}: link escapes installed package: {target}")
             elif not resolved.exists():

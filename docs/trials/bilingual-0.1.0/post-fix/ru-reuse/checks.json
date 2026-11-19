@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "grid": {
+    "t_h": [
+      0,
+      4
+    ],
+    "t_count": 401,
+    "k_count": 11,
+    "k_range_per_h": [
+      0,
+      1
+    ]
+  },
+  "original_defect": {
+    "C_4_k0": 10.826822658929016,
+    "C_4_k1": 10.826822658929016
+  },
+  "maximum_absolute_error_vs_decimal_mg_per_L": 1.4210854715202004e-14,
+  "maximum_ODE_residual_mg_per_L_per_h": 8.504583703938806e-10,
+  "checks": [
+    "C(0,k)=80",
+    "C(t,0)=80",
+    "0<=C<=80",
+    "nonincreasing with t",
+    "decreasing with k for t=2",
+    "50-digit Decimal reference",
+    "finite-difference ODE residual",
+    "k=0.5 legacy behavior preserved",
+    "source dimensions and units"
+  ],
+  "control_points": [
+    {
+      "t_h": 0,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 80.0
+    },
+    {
+      "t_h": 1,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 29.430355293715387
+    },
+    {
+      "t_h": 2,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 10.826822658929016
+    },
+    {
+      "t_h": 4,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 1.4652511110987343
+    }
+  ],
+  "not_applicable": [
+    "ODE solver convergence: closed-form solution used",
+    "random seed: deterministic calculation",
+    "interactive controls: static figure"
+  ],
+  "empirical_validation": false,
+  "input_sha256": {
+    "source.json": "aa388b8e365d2f40761364fa2e9b04186a37c7ec486fb17900a853555802c732",
+    "supplied_model.py": "ca770beaed135598ad0061d7f81ba404d1511a887d21624f507e179d4bbfe58b"
+  },
+  "pdf": {
+    "pages": 1,
+    "width_pt": 841.8897637795,
+    "height_pt": 595.2755905512,
+    "format": "A4 landscape"
+  },
+  "dependencies": {
+    "python": "3.12.14",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  }
+}

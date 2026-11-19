@@ -1,0 +1,56 @@
+{
+  "upstream_commit": "2fbd1d21b7385dc8efcaf40b2b7349a3678b14f8",
+  "baseline_version": "0.1.0",
+  "date": "2026-10-27",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "instruction_hash_algorithm": "SHA256 of sorted relative paths, NUL, file bytes, NUL; SKILL.md and references/*.md only",
+  "instruction_hashes": {
+    "en": "d43a8bc942fae8ca6dad06114e535b070f44dc17db6218f6bc2a66dcfb6c9af9",
+    "ru": "6e33ed30927231b5d1e40f7fe9039d2d96ee7b894b3cf970806e37df61bad791"
+  },
+  "companion_instruction_hashes": {
+    "chtets": "8c020109bc02e71982939e4106101dd88360671c94fdb815a6bf528f249e8b20",
+    "zodchiy": "f3490510818e05d0a9701915597c5bcefd3c9433df733514bde6bb270e8b3587"
+  },
+  "packages": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "reportlab": "4.4.9",
+    "PyMuPDF": "1.26.6",
+    "pillow": "12.3.0"
+  },
+  "generation": {
+    "model": "inherited host model; no override",
+    "seed": null,
+    "temperature": null,
+    "paired_tasks": 3,
+    "baseline_agents": 4,
+    "independent_generations_per_task_language": 1,
+    "post_fix_agents": 2
+  },
+  "inputs": {
+    "document.en.md": "fd6ba047bf13556ac947f714917cd8a3380efa810f42173dabc68f01c5304f53",
+    "document.ru.md": "02f16f182fee08e905b076f39be056057d4ec3e12b9d6514d169341bcba28ede",
+    "reuse.en.md": "c4e08c0d54919ef80a0a5325fb58075be6af1c72d5bffbecf36d096d6dee4bba",
+    "reuse.ru.md": "ae62a661b580d0bbdf8b74ca8cc0ac846aaf14c4fb7d8dcc432d3f2a3b4faf9b",
+    "source.json": "aa388b8e365d2f40761364fa2e9b04186a37c7ec486fb17900a853555802c732",
+    "supplied_model.py": "ca770beaed135598ad0061d7f81ba404d1511a887d21624f507e179d4bbfe58b",
+    "tasks.en.md": "8e6f73f87d6fbb4358442e852766c45d18c1359c695f23c91cb57e53be7dd717",
+    "tasks.ru.md": "58ca420de9287d206cc554fbd13d513e8fa7f30108cd55ce3c2981829d90f703"
+  },
+  "post_fix_instruction_hashes": {
+    "en": "c522478fb1fab129b388b06a0a554c51beb8ddffc6d7060ade5aa0e0bbca5ade",
+    "ru": "aeaf05bf028a0d67f52e57d0d73ff038e675e725916a156393c771a4ea4c36a1"
+  },
+  "post_fix_version": "0.1.1 patch candidate",
+  "browser": {
+    "playwright": "1.62.1",
+    "chromium_headless_shell_build": "1194",
+    "desktop_svg_css_pixels": [
+      1123,
+      794
+    ],
+    "mobile_css_width": 390
+  }
+}

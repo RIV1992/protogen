@@ -1,0 +1,5 @@
+Q difference: 13 - 12 = 1; bounds and point estimates read directly from source.
+M initial condition, nonnegativity, upper bound, monotonicity and all 11 allowed rate settings passed.
+M k=0 constant boundary, k ordering, exact values at supplied times, and finite-difference ODE residual passed.
+M missing observation preserved as None, omitted from plotted observation marks, explicit in table.
+No integrator is used; convergence and stochastic-seed checks are not applicable.

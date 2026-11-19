@@ -1,0 +1,27 @@
+[
+  {
+    "case": "en/q",
+    "difference_bbox": null,
+    "pixels_identical": true
+  },
+  {
+    "case": "en/m",
+    "difference_bbox": [
+      286,
+      136,
+      713,
+      150
+    ],
+    "pixels_identical": false
+  },
+  {
+    "case": "ru/q",
+    "difference_bbox": null,
+    "pixels_identical": true
+  },
+  {
+    "case": "ru/m",
+    "difference_bbox": null,
+    "pixels_identical": true
+  }
+]

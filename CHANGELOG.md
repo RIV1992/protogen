@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-10-27 (patch candidate)
+
+- Clarify numerical checks in both editions to include user-supplied implementations that are modified or reused; remove the English-only creator restriction. Keep plans and qualitative outputs outside that numerical check gate.
+- Fix validator portability/link/metadata defects, with positive and negative regressions.
+- Add a pinned 0.1.0 three-pair SVG/PDF evaluation, real browser interaction checks, source replay, raw artifacts, independent review and a separate post-fix reuse task.
+- Add geometry regressions against actual SVG marks and deterministic export repairs without rewriting baseline outputs.
+- Preserve historical report counts and limits. This patch candidate has not been tagged as a release. [Evaluation and limits](docs/bilingual-rendered-evaluation.md).
+
 ## 0.1.0 — 2026-10-26
 
 This is the first explicitly numbered package version. Earlier work was tracked by commits, without package version numbers.

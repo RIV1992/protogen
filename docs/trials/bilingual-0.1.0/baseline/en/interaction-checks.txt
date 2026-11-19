@@ -1,0 +1,1 @@
+PASS: Chromium keyboard Tab, visible focus, ArrowRight, ArrowLeft, Home, End, bounds, reset by Enter, all 11 parameter states; numeric table updates, SVG path updates, three fixed observation marks, missing values preserved, no page errors; mobile width 390px has no horizontal overflow. Screenshots saved for separate visual inspection.

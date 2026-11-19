@@ -1,0 +1,45 @@
+{
+  "status": "passed; computational verification, not experimental validation",
+  "original_sha256": "ca770beaed135598ad0061d7f81ba404d1511a887d21624f507e179d4bbfe58b",
+  "source_sha256": "aa388b8e365d2f40761364fa2e9b04186a37c7ec486fb17900a853555802c732",
+  "original_outputs_t1_k0_k1": [
+    48.52245277701067,
+    48.52245277701067
+  ],
+  "original_defect": "k is ignored; 0.5 is hard-coded in the exponent",
+  "checks": [
+    "source equation, units and parameter range",
+    "initial condition",
+    "k=0 boundary conservation",
+    "k=1 numerical anchors",
+    "positive, nonincreasing concentration for all 11 source k values",
+    "strict parameter sensitivity at t=4",
+    "default k=0.5 preserved",
+    "finite-difference ODE residual",
+    "supplied source hash unchanged"
+  ],
+  "max_absolute_ode_residual_mg_per_L_per_h": 5.222986487751768e-10,
+  "line_segment_interpolation_error_bound_mg_per_L": 0.006250000000000001,
+  "rows": [
+    {
+      "t_h": 0,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 80.0
+    },
+    {
+      "t_h": 1,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 29.430355293715387
+    },
+    {
+      "t_h": 2,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 10.826822658929016
+    },
+    {
+      "t_h": 4,
+      "k0_mg_per_L": 80.0,
+      "k1_mg_per_L": 1.4652511110987343
+    }
+  ]
+}

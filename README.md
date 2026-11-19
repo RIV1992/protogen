@@ -2,7 +2,7 @@
 
 **Scientific content → clear visual explanation → traceable grounds.**
 
-[Русский](README.ru.md) · Version [0.1.0](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.1.1](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, and arguments visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
@@ -49,6 +49,8 @@ In **creation mode**, you receive a representation, caption, limits, and sources
 
 Available formats depend on the host environment. Earlier tasks produced SVG, PNG, a vector PDF, and an HTML prototype. The HTML check used a minimal DOM simulation; a full browser check was not performed in that run.
 
+The [27 October paired evaluation](docs/bilingual-rendered-evaluation.md) created six SVG/PDF figures from the final 0.1.0 packages and tested both HTML controls in Chromium. It also records export limitations, repairs, and a post-fix existing-model task; it does not establish full language equivalence or complete accessibility conformance.
+
 If creation is unavailable, the skill provides a prepared source file or a precise specification. It explicitly identifies execution or visual checks that were not performed.
 
 ## Example requests
@@ -86,6 +88,7 @@ Each package contains `SKILL.md`, interface metadata, and **11 references**: sel
 - [Initial tasks and verification limits](docs/evaluation.md).
 - [Four extension tasks](docs/evaluation-challenge.md).
 - [Language and description review](docs/localization-review.md).
+- [Paired SVG/PDF and browser evaluation](docs/bilingual-rendered-evaluation.md).
 
 Earlier trials apply to the Russian versions identified in their reports. They do not establish improved human understanding, complete accessibility conformance, or equivalent behavior across translations.
 

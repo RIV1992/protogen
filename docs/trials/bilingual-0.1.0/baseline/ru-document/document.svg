@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 595.2756 841.8898" role="img" aria-labelledby="title desc">
+<title id="title">Память агента: что стоит проверить</title>
+<desc id="desc">Синтетическое исследовательское предложение. Гипотеза H1: извлечение сведений может изменить доступные планировщику основания, а те могут изменить следующее решение. Происхождение означает прослеживаемую историю источника. Проверка сопоставляет утверждение с явным критерием и может использовать происхождение; одна история источника не устанавливает истинность. Авторы считают H1 основанием для будущего сравнения завершения задач с извлечением и без него в трёх группах. Эксперимент не проведён, результатов нет. W3C подтверждает только описание происхождения.</desc>
+<rect x="0" y="0" width="595.2756" height="841.8898" rx="0" fill="white" stroke="none" stroke-width=".8"/>
+<rect x="42" y="33" width="4" height="26" rx="0" fill="#1E5A74" stroke="none" stroke-width=".8"/>
+<text x="57" y="44" font-family="DejaVu Sans" font-size="9" font-weight="700" fill="#1E5A74" text-anchor="start">ИССЛЕДОВАТЕЛЬСКОЕ ПРЕДЛОЖЕНИЕ</text>
+<text x="57" y="58" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#465D67" text-anchor="start">Синтетический материал. Эксперимент ещё не проведён.</text>
+<text x="42" y="94" font-family="DejaVu Sans" font-size="25" font-weight="700" fill="#192F38" text-anchor="start">Память агента:</text>
+<text x="42" y="124" font-family="DejaVu Sans" font-size="25" font-weight="700" fill="#192F38" text-anchor="start">что стоит проверить</text>
+<text x="42" y="150" font-family="DejaVu Sans" font-size="11" font-weight="400" fill="#192F38" text-anchor="start">Может ли извлечение сохранённых сведений изменить</text>
+<text x="42" y="166" font-family="DejaVu Sans" font-size="11" font-weight="400" fill="#192F38" text-anchor="start">следующее решение агента?</text>
+<line x1="42" y1="183" x2="553" y2="183" stroke="#BCCAD0" stroke-width="1"/>
+<text x="42" y="204" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#1E5A74" text-anchor="start">01</text>
+<text x="66" y="204" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#192F38" text-anchor="start">ПРЕДПОЛАГАЕМЫЙ МЕХАНИЗМ</text>
+<text x="553" y="204" font-family="DejaVu Sans" font-size="8.5" font-weight="400" fill="#465D67" text-anchor="end">H1 · [1]</text>
+<rect x="42" y="228" width="128" height="72" rx="6" fill="#F0F6F8" stroke="#1E5A74" stroke-width=".8" stroke-dasharray="4 3"/>
+<rect x="232" y="228" width="131" height="72" rx="6" fill="#F0F6F8" stroke="#1E5A74" stroke-width=".8" stroke-dasharray="4 3"/>
+<rect x="425" y="228" width="128" height="72" rx="6" fill="#F0F6F8" stroke="#1E5A74" stroke-width=".8" stroke-dasharray="4 3"/>
+<text x="106" y="251" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">Извлечение</text>
+<text x="106" y="268" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">сведений</text>
+<text x="106" y="286" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#465D67" text-anchor="middle">из памяти</text>
+<text x="297.5" y="251" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">Доступные</text>
+<text x="297.5" y="268" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">основания</text>
+<text x="297.5" y="286" font-family="DejaVu Sans" font-size="8.8" font-weight="400" fill="#465D67" text-anchor="middle">для планировщика</text>
+<text x="489" y="251" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">Следующее</text>
+<text x="489" y="268" font-family="DejaVu Sans" font-size="12" font-weight="700" fill="#192F38" text-anchor="middle">решение</text>
+<text x="489" y="286" font-family="DejaVu Sans" font-size="8.8" font-weight="400" fill="#465D67" text-anchor="middle">какой шаг выбрать</text>
+<line x1="176" y1="267" x2="222" y2="267" stroke="#1E5A74" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="221,264 226,267 221,270" fill="#1E5A74"/>
+<text x="201.0" y="240" font-family="DejaVu Sans" font-size="7.6" font-weight="400" fill="#1E5A74" text-anchor="middle">может</text>
+<text x="201.0" y="250" font-family="DejaVu Sans" font-size="7.6" font-weight="400" fill="#1E5A74" text-anchor="middle">изменить</text>
+<line x1="369" y1="267" x2="415" y2="267" stroke="#1E5A74" stroke-width="1.2" stroke-dasharray="4 3"/>
+<polygon points="414,264 419,267 414,270" fill="#1E5A74"/>
+<text x="394.0" y="240" font-family="DejaVu Sans" font-size="7.6" font-weight="400" fill="#1E5A74" text-anchor="middle">может</text>
+<text x="394.0" y="250" font-family="DejaVu Sans" font-size="7.6" font-weight="400" fill="#1E5A74" text-anchor="middle">изменить</text>
+<line x1="43" y1="317" x2="68" y2="317" stroke="#1E5A74" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="77" y="320" font-family="DejaVu Sans" font-size="9.5" font-weight="400" fill="#465D67" text-anchor="start">Пунктир: гипотеза, причинный эффект не установлен.</text>
+<text x="42" y="353" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#1E5A74" text-anchor="start">02</text>
+<text x="66" y="353" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#192F38" text-anchor="start">ОТКУДА СВЕДЕНИЯ И ВЕРНО ЛИ УТВЕРЖДЕНИЕ</text>
+<text x="553" y="353" font-family="DejaVu Sans" font-size="8.5" font-weight="400" fill="#465D67" text-anchor="end">C1 · [1, 2]</text>
+<rect x="42" y="371" width="216" height="115" rx="6" fill="#F4F6F7" stroke="none" stroke-width=".8"/>
+<rect x="337" y="371" width="216" height="115" rx="6" fill="#F4F6F7" stroke="none" stroke-width=".8"/>
+<text x="55" y="392" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#192F38" text-anchor="start">ПРОИСХОЖДЕНИЕ</text>
+<text x="55" y="411" font-family="DejaVu Sans" font-size="10.5" font-weight="400" fill="#192F38" text-anchor="start">Прослеживаемая история</text>
+<text x="55" y="425" font-family="DejaVu Sans" font-size="10.5" font-weight="400" fill="#192F38" text-anchor="start">источника</text>
+<text x="55" y="447" font-family="DejaVu Sans" font-size="8.7" font-weight="400" fill="#465D67" text-anchor="start">Что участвовало в получении?</text>
+<text x="55" y="467" font-family="DejaVu Sans" font-size="9.2" font-weight="700" fill="#192F38" text-anchor="start">Объекты • действия • люди</text>
+<text x="350" y="392" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#192F38" text-anchor="start">ПРОВЕРКА</text>
+<text x="350" y="411" font-family="DejaVu Sans" font-size="10.5" font-weight="400" fill="#192F38" text-anchor="start">Утверждение сопоставляют</text>
+<text x="350" y="425" font-family="DejaVu Sans" font-size="10.5" font-weight="400" fill="#192F38" text-anchor="start">с явным критерием</text>
+<text x="350" y="447" font-family="DejaVu Sans" font-size="8.7" font-weight="400" fill="#465D67" text-anchor="start">Соответствует ли утверждение</text>
+<text x="350" y="460" font-family="DejaVu Sans" font-size="8.7" font-weight="400" fill="#465D67" text-anchor="start">этому критерию?</text>
+<line x1="265" y1="436" x2="326" y2="436" stroke="#1E5A74" stroke-width="1.2"/>
+<polygon points="325,433 330,436 325,439" fill="#1E5A74"/>
+<text x="297.5" y="396" font-family="DejaVu Sans" font-size="7.5" font-weight="400" fill="#1E5A74" text-anchor="middle">может быть</text>
+<text x="297.5" y="406" font-family="DejaVu Sans" font-size="7.5" font-weight="400" fill="#1E5A74" text-anchor="middle">использована</text>
+<text x="297.5" y="416" font-family="DejaVu Sans" font-size="7.5" font-weight="400" fill="#1E5A74" text-anchor="middle">в проверке</text>
+<text x="42" y="505" font-family="DejaVu Sans" font-size="9.3" font-weight="400" fill="#192F38" text-anchor="start">История источника сама по себе не устанавливает истинность.</text>
+<text x="42" y="519" font-family="DejaVu Sans" font-size="9.3" font-weight="400" fill="#192F38" text-anchor="start">W3C поддерживает описание происхождения, но не гипотезу H1.</text>
+<text x="42" y="551" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#1E5A74" text-anchor="start">03</text>
+<text x="66" y="551" font-family="DejaVu Sans" font-size="10" font-weight="700" fill="#192F38" text-anchor="start">ОСНОВАНИЕ ДЛЯ БУДУЩЕГО ЭКСПЕРИМЕНТА</text>
+<text x="553" y="551" font-family="DejaVu Sans" font-size="8.5" font-weight="400" fill="#465D67" text-anchor="end">A1, P1 · [1]</text>
+<text x="42" y="572" font-family="DejaVu Sans" font-size="9.7" font-weight="400" fill="#192F38" text-anchor="start">Авторы считают H1 основанием для проверки завершения задач.</text>
+<text x="42" y="586" font-family="DejaVu Sans" font-size="9.7" font-weight="400" fill="#192F38" text-anchor="start">Это обоснование исследования; улучшение ещё не показано.</text>
+<rect x="42" y="600" width="511" height="116" rx="6" fill="#FCF6EA" stroke="#85561C" stroke-width=".8"/>
+<text x="55" y="620" font-family="DejaVu Sans" font-size="9.5" font-weight="700" fill="#85561C" text-anchor="start">P1  /  ПЛАН СРАВНЕНИЯ</text>
+<text x="55" y="640" font-family="DejaVu Sans" font-size="9.2" font-weight="400" fill="#192F38" text-anchor="start">В каждой из трёх групп</text>
+<text x="55" y="654" font-family="DejaVu Sans" font-size="9.2" font-weight="400" fill="#192F38" text-anchor="start">сравнить завершение задач</text>
+<text x="337" y="620" font-family="DejaVu Sans" font-size="9.2" font-weight="700" fill="#192F38" text-anchor="middle">С извлечением</text>
+<text x="478" y="620" font-family="DejaVu Sans" font-size="9.2" font-weight="700" fill="#192F38" text-anchor="middle">Без извлечения</text>
+<rect x="278" y="627" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<rect x="419" y="627" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<text x="337" y="640" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 1</text>
+<text x="478" y="640" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 1</text>
+<line x1="400" y1="637" x2="415" y2="637" stroke="#85561C" stroke-width="1"/>
+<rect x="278" y="653" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<rect x="419" y="653" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<text x="337" y="666" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 2</text>
+<text x="478" y="666" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 2</text>
+<line x1="400" y1="663" x2="415" y2="663" stroke="#85561C" stroke-width="1"/>
+<rect x="278" y="679" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<rect x="419" y="679" width="118" height="20" rx="3" fill="white" stroke="#85561C" stroke-width=".8"/>
+<text x="337" y="692" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 3</text>
+<text x="478" y="692" font-family="DejaVu Sans" font-size="9" font-weight="400" fill="#192F38" text-anchor="middle">Группа 3</text>
+<line x1="400" y1="689" x2="415" y2="689" stroke="#85561C" stroke-width="1"/>
+<text x="55" y="696" font-family="DejaVu Sans" font-size="8" font-weight="400" fill="#85561C" text-anchor="start">Таблица показывает условия,</text>
+<text x="55" y="708" font-family="DejaVu Sans" font-size="8" font-weight="400" fill="#85561C" text-anchor="start">результатов пока нет.</text>
+<text x="42" y="736" font-family="DejaVu Sans" font-size="8.8" font-weight="700" fill="#192F38" text-anchor="start">Нет измерений, размеров групп и долей успеха. Эксперимент не запущен.</text>
+<line x1="42" y1="751" x2="553" y2="751" stroke="#BCCAD0" stroke-width="1"/>
+<text x="42" y="768" font-family="DejaVu Sans" font-size="7.7" font-weight="400" fill="#465D67" text-anchor="start">[1] source.json, раздел D: H1, C1, A1, P1. Синтетический исходный материал.</text>
+<text x="42" y="782" font-family="DejaVu Sans" font-size="7.7" font-weight="400" fill="#465D67" text-anchor="start">[2] W3C, PROV-DM, Recommendation 30.04.2013, Abstract, первый абзац.</text>
+<text x="42" y="795" font-family="DejaVu Sans" font-size="7.7" font-weight="400" fill="#465D67" text-anchor="start">www.w3.org/TR/2013/REC-prov-dm-20130430/  •  проверено 27.10.2026</text>
+</svg>

@@ -26,3 +26,10 @@ jobs:
         run: python scripts/validate.py --root locales/ru
       - name: Test validator failure cases
         run: python -m unittest discover -s tests -v
+      - name: Install saved-figure replay dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core fontconfig
+          python -m pip install -r docs/trials/bilingual-0.1.0/requirements.txt
+      - name: Replay saved baseline figures
+        run: python scripts/replay_trials.py

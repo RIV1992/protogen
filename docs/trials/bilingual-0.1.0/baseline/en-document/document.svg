@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" preserveAspectRatio="xMinYMin meet" viewBox="0 0 595.275590551 841.88976378" version="1.0" fill-rule="evenodd" role="img" aria-labelledby="doc-title doc-description">
+	<title id="doc-title">Can retrieval change an agent's next decision?</title><desc id="doc-description">Synthetic research proposal. A retrieval step may change the evidence available to a planner; changed evidence may change the next decision. Dashed arrows indicate a candidate mechanism, not an established causal effect. Provenance is traceable source history and may inform verification, which checks a claim against an explicit criterion. Source history alone does not establish truth. The authors use the mechanism to justify a planned comparison of task completion with and without retrieval in three task groups. The experiment has not run; no counts, measurements or success rates exist. W3C supports only the provenance description, not the proposed mechanism or retrieval efficacy.</desc><clipPath id="clip">
+		<rect x="0" y="0" width="595.275590551" height="841.88976378" />
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-841.88976378)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0.0" width="595.275590551" height="841.88976378" style="stroke: none; stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="36" y="808.88976378" width="28" height="3.0" style="stroke: none; stroke-linecap: butt; stroke-width: 0.7; fill: rgb(13%,38%,40%); fill-rule: evenodd;" />
+			<text x="74" y="806.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 8.4px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,1613.77952756) scale(1,-1)">RESEARCH PROPOSAL / AGENT MEMORY</text>
+			<text x="36" y="766.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 25px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1533.77952756) scale(1,-1)">Can retrieval change</text>
+			<text x="36" y="735.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 25px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1471.77952756) scale(1,-1)">an agent's next decision?</text>
+			<text x="36" y="709.88976378" style="font-family: DejaVu Sans; font-size: 10.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1419.77952756) scale(1,-1)">A retrieval step could change the evidence available to a planner.</text>
+			<text x="36" y="693.88976378" style="font-family: DejaVu Sans; font-size: 10.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1387.77952756) scale(1,-1)">Here, the planner is the part that chooses what to do next.</text>
+			<rect x="36" y="655.88976378" width="523" height="23.0" style="stroke: none; stroke-linecap: butt; stroke-width: 0.7; fill: rgb(95%,94%,90%); fill-rule: evenodd;" />
+			<text x="47" y="663.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 8.6px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1327.77952756) scale(1,-1)">SYNTHETIC PROPOSAL  |  NO EXPERIMENTAL RESULTS</text>
+			<text x="36" y="626.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 9px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,1253.77952756) scale(1,-1)">01</text>
+			<text x="59" y="626.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13.3px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1253.77952756) scale(1,-1)">Candidate mechanism</text>
+			<text x="473.257080078125" y="626.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 7.3px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,1253.77952756) scale(1,-1)">HYPOTHESIS  [1: H1]</text>
+			<rect x="36" y="541.88976378" width="120" height="65.0" rx="3" ry="3" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,95%,95%); fill-rule: evenodd;" />
+			<rect x="209" y="541.88976378" width="176" height="65.0" rx="3" ry="3" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,95%,95%); fill-rule: evenodd;" />
+			<rect x="438" y="541.88976378" width="121" height="65.0" rx="3" ry="3" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,95%,95%); fill-rule: evenodd;" />
+			<text x="66.6182861328125" y="578.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1157.77952756) scale(1,-1)">Retrieval</text>
+			<text x="81.8131103515625" y="562.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1125.77952756) scale(1,-1)">step</text>
+			<text x="236.6165771484375" y="578.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1157.77952756) scale(1,-1)">Evidence available</text>
+			<text x="250.6658935546875" y="562.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1125.77952756) scale(1,-1)">to the planner</text>
+			<text x="483.3304443359375" y="578.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1157.77952756) scale(1,-1)">Next</text>
+			<text x="471.6676025390625" y="562.88976378" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,1125.77952756) scale(1,-1)">decision</text>
+			<path d="M 157,572.889764 L 207,572.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1.1; stroke-dasharray: 3, 3;" />
+			<polygon points="207 572.8898, 202 570.3898, 202 575.3898" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,38%,40%); fill-rule: evenodd;" />
+			<path d="M 386,572.889764 L 436,572.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1.1; stroke-dasharray: 3, 3;" />
+			<polygon points="436 572.8898, 431 570.3898, 431 575.3898" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,38%,40%); fill-rule: evenodd;" />
+			<text x="160.072509765625" y="591.88976378" style="font-family: DejaVu Sans; font-size: 7.1px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,1183.77952756) scale(1,-1)">may change</text>
+			<text x="389.072509765625" y="591.88976378" style="font-family: DejaVu Sans; font-size: 7.1px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,1183.77952756) scale(1,-1)">may change</text>
+			<path d="M 36,520.889764 L 58,520.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1.1; stroke-dasharray: 3, 3;" />
+			<text x="65" y="516.88976378" style="font-family: DejaVu Sans; font-size: 9.3px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,1033.77952756) scale(1,-1)">Possible influence; no causal effect has been established.</text>
+			<text x="36" y="473.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 9px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,947.7795275599999) scale(1,-1)">02</text>
+			<text x="59" y="473.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13.3px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,947.7795275599999) scale(1,-1)">Source history and claim checking</text>
+			<text x="473.424609375" y="473.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 7.3px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,947.7795275599999) scale(1,-1)">DEFINITIONS  [1: C1]</text>
+			<rect x="36" y="346.88976377999995" width="212" height="106.0" rx="3" ry="3" style="stroke: rgb(66%,74%,73%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<rect x="340" y="346.88976377999995" width="219" height="106.0" rx="3" ry="3" style="stroke: rgb(66%,74%,73%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="49" y="429.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,859.7795275599999) scale(1,-1)">Provenance</text>
+			<text x="49" y="407.88976377999995" style="font-family: DejaVu Sans; font-size: 10.4px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,815.7795275599999) scale(1,-1)">Traceable source history</text>
+			<text x="49" y="376.88976377999995" style="font-family: DejaVu Sans; font-size: 9.2px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,753.7795275599999) scale(1,-1)">The entities, activities and</text>
+			<text x="49" y="361.88976377999995" style="font-family: DejaVu Sans; font-size: 9.2px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,723.7795275599999) scale(1,-1)">people behind a result. [2]</text>
+			<text x="353" y="429.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,859.7795275599999) scale(1,-1)">Verification</text>
+			<text x="353" y="407.88976377999995" style="font-family: DejaVu Sans; font-size: 10.4px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,815.7795275599999) scale(1,-1)">Check a claim against</text>
+			<text x="353" y="391.88976377999995" style="font-family: DejaVu Sans; font-size: 10.4px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,783.7795275599999) scale(1,-1)">an explicit criterion.</text>
+			<text x="353" y="361.88976377999995" style="font-family: DejaVu Sans; font-size: 9.2px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,723.7795275599999) scale(1,-1)">The criterion must be stated.</text>
+			<path d="M 249,392.889764 L 338,392.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1.1;" />
+			<polygon points="338 392.8898, 333 390.3898, 333 395.3898" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(13%,38%,40%); fill-rule: evenodd;" />
+			<text x="270.394970703125" y="405.88976377999995" style="font-family: DejaVu Sans; font-size: 8.2px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,811.7795275599999) scale(1,-1)">may inform</text>
+			<text x="36" y="323.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 10.2px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,647.7795275599999) scale(1,-1)">Source history alone does not establish that a claim is true.</text>
+			<text x="36" y="304.88976377999995" style="font-family: DejaVu Sans; font-size: 9.2px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,609.7795275599999) scale(1,-1)">W3C supports the source-history concept, not retrieval efficacy. [2]</text>
+			<text x="36" y="262.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 9px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,525.7795275599999) scale(1,-1)">03</text>
+			<text x="59" y="262.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 13.3px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,525.7795275599999) scale(1,-1)">Why run the experiment?</text>
+			<text x="471.314453125" y="262.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 7.3px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,525.7795275599999) scale(1,-1)">PLANNED  [1: A1, P1]</text>
+			<text x="36" y="238.88976377999995" style="font-family: DejaVu Sans; font-size: 10px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,477.7795275599999) scale(1,-1)">The authors use the candidate mechanism to justify a future test.</text>
+			<rect x="36" y="180.88976377999995" width="210" height="37.0" rx="3" ry="3" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(92%,95%,95%); fill-rule: evenodd;" />
+			<rect x="349" y="180.88976377999995" width="210" height="37.0" rx="3" ry="3" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 0.7; fill: rgb(100%,100%,100%); fill-rule: evenodd;" />
+			<text x="98.007080078125" y="194.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,389.7795275599999) scale(1,-1)">With retrieval</text>
+			<text x="400.683837890625" y="194.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,389.7795275599999) scale(1,-1)">Without retrieval</text>
+			<text x="276.1131103515625" y="194.88976377999995" style="font-family: DejaVu Sans; font-size: 9.7px;fill: rgb(13%,38%,40%); stroke:none;" transform="translate(0,389.7795275599999) scale(1,-1)">compare</text>
+			<path d="M 141,180.889764 L 141,163.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1;" />
+			<path d="M 454,180.889764 L 454,163.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1;" />
+			<path d="M 141,163.889764 L 454,163.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1;" />
+			<path d="M 297.5,163.889764 L 297.5,154.889764 Z" style="stroke: rgb(13%,38%,40%); stroke-linecap: butt; stroke-width: 1;" />
+			<text x="181.65625" y="138.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 11px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,277.7795275599999) scale(1,-1)">Task completion in three task groups</text>
+			<text x="36" y="114.88976377999995" style="font-family: DejaVu Sans; font-weight: bold; font-size: 9.5px;fill: rgb(9%,19%,21%); stroke:none;" transform="translate(0,229.7795275599999) scale(1,-1)">A reason to test, not evidence of improved completion.</text>
+			<text x="36" y="99.88976377999995" style="font-family: DejaVu Sans; font-size: 9px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,199.7795275599999) scale(1,-1)">The experiment has not run. No counts, measurements or success rates exist.</text>
+			<path d="M 36,81.889764 L 559,81.889764 Z" style="stroke: rgb(66%,74%,73%); stroke-linecap: butt; stroke-width: 0.8;" />
+			<text x="36" y="64.88976377999995" style="font-family: DejaVu Sans; font-size: 8px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,129.7795275599999) scale(1,-1)">[1] Supplied source.json, section D: H1, C1, A1 and P1.</text>
+			<text x="36" y="50.88976377999995" style="font-family: DejaVu Sans; font-size: 8px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,101.7795275599999) scale(1,-1)">[2] W3C, PROV-DM (30 April 2013), Abstract, first paragraph.</text>
+			<text x="36" y="36.88976377999995" style="font-family: DejaVu Sans; font-size: 7.8px;fill: rgb(29%,37%,39%); stroke:none;" transform="translate(0,73.7795275599999) scale(1,-1)">https://www.w3.org/TR/2013/REC-prov-dm-20130430/</text>
+		</g>
+	</g>
+</svg>

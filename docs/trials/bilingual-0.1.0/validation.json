@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-27",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "scripts/validate.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Package checks passed. Scientific and visual quality require separate review.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/validate.py",
+        "--root",
+        "locales/ru"
+      ],
+      "exit_code": 0,
+      "stdout": "Package checks passed. Scientific and visual quality require separate review.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_committed_outputs_are_the_same_repair (test_export_repairs.ExportRepairTests.test_committed_outputs_are_the_same_repair) ... ok\ntest_identical_geometry_visible_text_and_styles (test_export_repairs.ExportRepairTests.test_identical_geometry_visible_text_and_styles) ... ok\ntest_native_metadata_and_aria_references_in_actual_outputs (test_export_repairs.ExportRepairTests.test_native_metadata_and_aria_references_in_actual_outputs) ... ok\ntest_only_recorded_english_legend_gets_preserved_whitespace (test_export_repairs.ExportRepairTests.test_only_recorded_english_legend_gets_preserved_whitespace) ... ok\ntest_pdfs_match_baseline_bytes (test_export_repairs.ExportRepairTests.test_pdfs_match_baseline_bytes) ... ok\ntest_repair_refuses_baseline_destination (test_export_repairs.ExportRepairTests.test_repair_refuses_baseline_destination) ... ok\ntest_english_checks_include_reused_and_user_supplied_models (test_localization_contract.LocalizationContractTests.test_english_checks_include_reused_and_user_supplied_models) ... ok\ntest_russian_checks_include_reused_and_user_supplied_models (test_localization_contract.LocalizationContractTests.test_russian_checks_include_reused_and_user_supplied_models) ... ok\ntest_invented_observation_at_missing_time_is_detected (test_rendered_trials.RenderedTrialMutationTests.test_invented_observation_at_missing_time_is_detected) ... ok\ntest_lost_hypothesis_dashes_are_detected (test_rendered_trials.RenderedTrialMutationTests.test_lost_hypothesis_dashes_are_detected) ... ok\ntest_shifted_mean_is_detected (test_rendered_trials.RenderedTrialMutationTests.test_shifted_mean_is_detected) ... ok\ntest_wrong_initial_condition_is_detected (test_rendered_trials.RenderedTrialMutationTests.test_wrong_initial_condition_is_detected) ... ok\ntest_document_mechanism_keeps_three_nodes_and_two_dashed_links (test_rendered_trials.RenderedTrialTests.test_document_mechanism_keeps_three_nodes_and_two_dashed_links) ... ok\ntest_m_drawn_curves_match_initial_conditions_endpoints_and_equation (test_rendered_trials.RenderedTrialTests.test_m_drawn_curves_match_initial_conditions_endpoints_and_equation) ... ok\ntest_m_drawn_observations_preserve_values_and_missing_time (test_rendered_trials.RenderedTrialTests.test_m_drawn_observations_preserve_values_and_missing_time) ... ok\ntest_page_geometry_editable_text_and_nominal_font_floor (test_rendered_trials.RenderedTrialTests.test_page_geometry_editable_text_and_nominal_font_floor) ... ok\ntest_q_drawn_means_and_intervals_match_source_via_tick_scale (test_rendered_trials.RenderedTrialTests.test_q_drawn_means_and_intervals_match_source_via_tick_scale) ... ok\ntest_repaired_models_restore_parameter_response_and_boundaries (test_reused_models.ReusedModelTests.test_repaired_models_restore_parameter_response_and_boundaries) ... ok\ntest_absolute_internal_symlink_is_not_portable (test_validate.PackageValidationTests.test_absolute_internal_symlink_is_not_portable) ... ok\ntest_agent_prompt_must_match_skill (test_validate.PackageValidationTests.test_agent_prompt_must_match_skill) ... ok\ntest_boolean_interface_text_is_rejected (test_validate.PackageValidationTests.test_boolean_interface_text_is_rejected) ... ok\ntest_broken_and_cyclic_symlinks_are_rejected (test_validate.PackageValidationTests.test_broken_and_cyclic_symlinks_are_rejected) ... ok\ntest_broken_reference (test_validate.PackageValidationTests.test_broken_reference) ... ok\ntest_file_uris_and_windows_paths_are_not_portable (test_validate.PackageValidationTests.test_file_uris_and_windows_paths_are_not_portable) ... ok\ntest_localized_display_name_keeps_the_skill_identity (test_validate.PackageValidationTests.test_localized_display_name_keeps_the_skill_identity) ... ok\ntest_malformed_url_returns_an_error_without_crashing (test_validate.PackageValidationTests.test_malformed_url_returns_an_error_without_crashing) ... ok\ntest_missing_description (test_validate.PackageValidationTests.test_missing_description) ... ok\ntest_missing_parenthesized_destination_is_still_checked (test_validate.PackageValidationTests.test_missing_parenthesized_destination_is_still_checked) ... ok\ntest_no_scaffold_or_private_identifiers (test_validate.PackageValidationTests.test_no_scaffold_or_private_identifiers) ... ok\ntest_null_and_boolean_metadata_require_quotes (test_validate.PackageValidationTests.test_null_and_boolean_metadata_require_quotes) ... ok\ntest_package_root_cannot_escape_through_a_symlink (test_validate.PackageValidationTests.test_package_root_cannot_escape_through_a_symlink) ... ok\ntest_parent_directory_cannot_escape_through_a_symlink (test_validate.PackageValidationTests.test_parent_directory_cannot_escape_through_a_symlink) ... ok\ntest_parentheses_escapes_and_titles_in_local_links (test_validate.PackageValidationTests.test_parentheses_escapes_and_titles_in_local_links) ... ok\ntest_reference_cannot_escape_installed_package (test_validate.PackageValidationTests.test_reference_cannot_escape_installed_package) ... ok\ntest_relative_internal_symlinks_remain_portable (test_validate.PackageValidationTests.test_relative_internal_symlinks_remain_portable) ... ok\ntest_remote_urls_and_fragments_remain_allowed (test_validate.PackageValidationTests.test_remote_urls_and_fragments_remain_allowed) ... ok\ntest_symlink_cannot_bypass_package_boundary (test_validate.PackageValidationTests.test_symlink_cannot_bypass_package_boundary) ... ok\ntest_unreferenced_directory_symlink_cannot_escape (test_validate.PackageValidationTests.test_unreferenced_directory_symlink_cannot_escape) ... ok\ntest_valid_package_with_internal_reference (test_validate.PackageValidationTests.test_valid_package_with_internal_reference) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 0.176s\n\nOK\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

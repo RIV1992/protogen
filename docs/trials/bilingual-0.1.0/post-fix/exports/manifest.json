@@ -1,0 +1,22 @@
+{
+  "method": "Repair of recorded SVG exports; not fresh LLM validation or screen-reader conformance.",
+  "source_sha256": "aa388b8e365d2f40761364fa2e9b04186a37c7ec486fb17900a853555802c732",
+  "pdf_byte_matches": {
+    "en/q.pdf": {
+      "identical": true,
+      "sha256": "79d71edfd6a30147769af6f5c807c6fa908dc9b3a3baff8470ba9099454a33ad"
+    },
+    "en/m.pdf": {
+      "identical": true,
+      "sha256": "b9729f6be02973044eba402911d54ba6e29df4ef85cc22db324755e8fd885a4d"
+    },
+    "ru/q.pdf": {
+      "identical": true,
+      "sha256": "ac22405edbe801cde5e9b5d97ddb0aaae87684374edc669dc8536a25ac953736"
+    },
+    "ru/m.pdf": {
+      "identical": true,
+      "sha256": "f4921ad979ed3b9ae77f13b64a1561a5040606d97a573c186d3f40b3ddde5cc4"
+    }
+  }
+}
