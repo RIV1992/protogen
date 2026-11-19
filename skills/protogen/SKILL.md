@@ -1,11 +1,11 @@
 ---
 name: protogen
-description: "Explain scientific theories, models, and arguments visually. Use for mechanism diagrams, models, concept maps, argument maps, and figure selection for scientific documents. Apply quantitative and temporal data, spatial representations, and accessibility guidance when relevant. Create visuals with traceable grounds and explicit limits. Do not use for routine copyediting, decorative illustration, general UI design, or a simple chart without a theory-explanation task."
+description: "Explain scientific theories, models, arguments, and operational workflows visually. Use for mechanism diagrams, concept and argument maps, figure selection for scientific documents, and workflow diagrams showing decisions and handoffs. Apply quantitative, temporal, spatial, and accessibility guidance where relevant. Preserve traceable sources and limits. Exclude routine copyediting, decorative illustration, general UI design, and simple charts without an explanatory task."
 ---
 
 # Protogen
 
-Connect the reader's question, scientific content, and visual representation.
+Choose a representation that answers the reader's question from the source material.
 Keep claims, models, observations, and checks distinct.
 
 ## Define the task
@@ -34,6 +34,7 @@ Read the reference for the selected method.
 | --- | --- |
 | Select figures and insertion points | [Selection](references/selection.md) |
 | Explain how an effect occurs | [Mechanisms](references/mechanisms.md) |
+| Trace or compare workflows, decisions, and handoffs | [Workflows](references/workflows.md) |
 | Explore predictions under changed conditions | [Models](references/models.md) |
 | Show relationships between concepts | [Concepts](references/concepts.md) |
 | Connect claims to their grounds | [Arguments](references/arguments.md) |
@@ -47,7 +48,7 @@ Read the reference for the selected method.
 Select the method from the reader's question.
 Do not assign a method from a section heading alone.
 Use text, a formula, or a table when it is sufficient.
-Do not apply all four methods without a reason.
+Select only the methods the question requires.
 Allow geometric representations for mathematical structures.
 Allow timelines for temporal order.
 
@@ -94,7 +95,7 @@ When creating a PDF, document, or website, use the relevant medium-specific skil
 
 ## Check and deliver
 
-First, check the scientific meaning.
+First, check the meaning of the figure against the source material.
 Then inspect the rendered figure at its target size.
 For a numerical model, check the applicable computational properties.
 For an interactive model, check that the controls work.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="660" viewBox="0 0 640 660"
+     lang="ru" xml:lang="ru" role="img" aria-labelledby="title description">
+  <title id="title">Ответ архива на запрос о скане дела</title>
+  <desc id="description">По памятке архива 4.2 запрос читателя поступает архивисту, который проверяет доступность дела. Если дело доступно, архивист готовит скан и отправляет читателю ссылку на него. Если дело на реставрации, архивист сообщает читателю ожидаемую дату возврата дела. Памятка описывает порядок действий. Сведений о выполнении конкретного запроса нет.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10"
+            markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#52675f" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="640" height="660" fill="#fbf9f4"/>
+  <g fill="#192f28" font-family="Noto Sans, DejaVu Sans, sans-serif">
+    <text x="32" y="66" font-family="Noto Serif, DejaVu Serif, serif" font-size="45">Ответ на запрос о скане</text>
+    <path d="M32 88H608" stroke="#aab5aa" stroke-width="1.4"/>
+
+    <g fill="none" stroke="#52675f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M62 168V193" marker-end="url(#arrow)"/>
+      <path d="M62 255V497H89" marker-end="url(#arrow)"/>
+      <path d="M62 345H89" marker-end="url(#arrow)"/>
+    </g>
+    <circle cx="62" cy="345" r="3.4" fill="#52675f"/>
+
+    <g font-size="25">
+      <rect x="32" y="108" width="576" height="60" rx="8" fill="#ffffff" stroke="#9ca99f" stroke-width="1.4"/>
+      <text x="52" y="147">Запрос читателя поступает архивисту</text>
+      <rect x="32" y="196" width="576" height="60" rx="8" fill="#ffffff" stroke="#9ca99f" stroke-width="1.4"/>
+      <text x="52" y="235">Архивист проверяет доступность дела</text>
+    </g>
+
+    <g>
+      <rect x="92" y="283" width="516" height="124" rx="8" fill="#e7efe5"/>
+      <text x="112" y="319" font-size="27" font-weight="700" fill="#204e3d">Если дело доступно</text>
+      <text x="112" y="355" font-size="25">
+        <tspan x="112">Архивист готовит скан и отправляет</tspan>
+        <tspan x="112" dy="31">читателю ссылку на него.</tspan>
+      </text>
+    </g>
+    <g>
+      <rect x="92" y="435" width="516" height="124" rx="8" fill="#f2e9da"/>
+      <text x="112" y="471" font-size="27" font-weight="700" fill="#684725">Если дело на реставрации</text>
+      <text x="112" y="507" font-size="25">
+        <tspan x="112">Архивист сообщает читателю</tspan>
+        <tspan x="112" dy="31">ожидаемую дату возврата дела.</tspan>
+      </text>
+    </g>
+
+    <path d="M32 585H608" stroke="#aab5aa" stroke-width="1.4"/>
+    <g fill="#43544c" font-size="19.5">
+      <text x="32" y="615">Памятка архива 4.2 описывает порядок действий.</text>
+      <text x="32" y="641">Сведений о выполнении конкретного запроса нет.</text>
+    </g>
+  </g>
+</svg>

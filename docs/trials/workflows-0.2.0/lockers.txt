@@ -1,0 +1,3 @@
+Return desk handbook H, section 4. A reading from the returned key tag causes the locker service to mark the matching locker available and refresh the lobby board. An unreadable tag leaves the locker status unchanged.
+Service record H-19. 14:03: tag C7 scanned. 14:04: C7 status set to available.
+Desk observation card H-19. “At 14:05 I saw C7 marked available on the lobby board.” — desk clerk
