@@ -1,0 +1,19 @@
+# Workflow diagrams
+
+Use this method when readers need to trace work from a triggering event to an outcome or compare two ways of completing a task.
+
+## Trace the handoff
+
+- Identify the trigger and the item that changes. When the version matters, show its initial and revised states.
+- Name the actor for each known action, including automated actions. For a human decision, show the decision-maker and the documented outcomes.
+- For a return, show which item needs revision. Draw the loop to a step or actor only when the source identifies the destination. If the source says only “return for revision,” end the branch there and mark the recipient as unspecified. Authorship of a draft alone does not establish who revises it.
+- Follow the work to the outcome that matters to the recipient. Distinguish sending, delivery, and use. If the record ends at dispatch, mark it as the last evidenced event. Label any later steps that the procedure describes.
+- When comparing workflows, use the same starting task and outcome question. Preserve differences in actors, paths, and evidence. Omit an approval step where the material provides no basis for one.
+
+## Show what was checked
+
+Distinguish a documented procedure, a proposed configuration, and a particular run. When a description is the only source, say that no record of a run is available. State what the available record or observation establishes. Evidence for one step applies to that step. A completed run supports the path taken in that case.
+
+On each diagram intended to travel on its own, add a short, visible caption giving the basis and the extent of verification. For example, “Based on procedure §3. The trial reached the draft” or “Log 8 and the recipient's acknowledgment confirm delivery of this version.” If the evidence differs by branch, label it there. Keep the caption in the exported image.
+
+Open the finished image on its own. Trace what triggered the work, who made any required decision, what the recipient should receive, and how far the evidence reaches.

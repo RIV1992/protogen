@@ -14,7 +14,7 @@ Show which interactions produce an effect and under which conditions.
 Do not infer causation from correlation, chronology, or joint mention.
 Do not present data transfer as an established physical or social mechanism.
 If causal grounds are absent, show the proposed mechanism as a hypothesis.
-If the material describes only a sequence, use a process diagram.
+If the material describes handoffs between people or systems, use a [workflow diagram](workflows.md). For an event sequence alone, show the order.
 
 ## Build a formal causal diagram
 

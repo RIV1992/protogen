@@ -1,4 +1,4 @@
 interface:
   display_name: "Protogen"
-  short_description: "Scientific explanations: diagrams, models and evidence"
-  default_prompt: "Use $protogen to select and create visual explanations for this material, with traceable sources and explicit limits."
+  short_description: "Visual explanations of science and workflows"
+  default_prompt: "Use $protogen to diagram a model or workflow and show what the sources establish."

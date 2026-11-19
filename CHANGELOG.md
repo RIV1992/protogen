@@ -1,12 +1,19 @@
 # Changelog
 
-## 0.1.1 — 2026-10-27 (patch candidate)
+## 0.2.0 — 2026-11-19
+
+- Add an optional workflow-diagram guide in English and Russian. Trace the trigger, changed item, decisions, and handoff to the recipient.
+- Put the source and extent of verification on each standalone export. When evidence differs by branch, identify the last evidenced step on that branch.
+- On returns for revision, draw a loop only if the source identifies where the item goes. The [workflow trials](docs/trials/workflows-0.2.0/README.md) record the example that exposed this ambiguity.
+- Retain the scientific methods and the numerical checks introduced in 0.1.1.
+
+## 0.1.1 — 2026-10-27 (integrated 2026-11-19)
 
 - Clarify numerical checks in both editions to include user-supplied implementations that are modified or reused; remove the English-only creator restriction. Keep plans and qualitative outputs outside that numerical check gate.
 - Fix validator portability/link/metadata defects, with positive and negative regressions.
 - Add a pinned 0.1.0 three-pair SVG/PDF evaluation, real browser interaction checks, source replay, raw artifacts, independent review and a separate post-fix reuse task.
 - Add geometry regressions against actual SVG marks and deterministic export repairs without rewriting baseline outputs.
-- Preserve historical report counts and limits. This patch candidate has not been tagged as a release. [Evaluation and limits](docs/bilingual-rendered-evaluation.md).
+- Preserve historical report counts and limits. The patch was integrated in [PR #1](https://github.com/RIV1992/protogen/pull/1). [Evaluation and limits](docs/bilingual-rendered-evaluation.md).
 
 ## 0.1.0 — 2026-10-26
 

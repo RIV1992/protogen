@@ -27,10 +27,10 @@ For exploration, retain a way to check an alternative selection of data or view.
 | What changes under different conditions? | Model | Rules, parameters, and calculation conditions |
 | How are the concepts related? | Concept map | Definitions and relations |
 | Why is the claim accepted? | Argument map | Premises, conclusions, and evidence |
+| Who hands the result to its recipient, and how? | [Workflow diagram](workflows.md) | Trigger, actors, handoff, and available evidence |
 
 If text, a formula, or a table is sufficient, leave the section without a visual.
 If none of the approaches fits, choose another format and briefly explain why.
-Do not present the four approaches as an exhaustive classification.
 
 After selecting the function, check the type of material.
 For numerical evidence, use the quantitative data reference listed in SKILL.md.

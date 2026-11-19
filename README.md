@@ -1,10 +1,10 @@
 # Protogen
 
-**Scientific content → clear visual explanation → traceable grounds.**
+**Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.1.1](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.2.0](VERSION) · [Changelog](CHANGELOG.md)
 
-Protogen is an AI assistant skill for explaining scientific theories, models, and arguments visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
+Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
 Use it for a paper, review, thesis, research proposal, or teaching explanation. It can also produce a figure plan: what to show, where to place it, and which inputs are missing. If text, a formula, or a table is sufficient, it retains that format.
 
@@ -20,6 +20,10 @@ The name honors the painter Protogenes. The skill combines attention to detail w
 | Why should the claim be accepted? | **Argument map** | Premises, conclusions, evidence, objections, and gaps |
 
 These are four starting approaches to explanation, not an exhaustive visualization catalog. A mathematical structure may need geometry; event order may need a timeline.
+
+## Operational workflows
+
+Use the [workflow guide](skills/protogen/references/workflows.md) to trace a handoff or compare processes on the same task. Follow a trigger through any decisions to the recipient. Each diagram that will circulate on its own carries its source and the point reached in any recorded run.
 
 ## Three task-specific extensions
 
@@ -82,13 +86,14 @@ The skill can work with Chtets for meaning, Zodchiy for composition, and an avai
 
 ## Structure and validation status
 
-Each package contains `SKILL.md`, interface metadata, and **11 references**: selection, four approaches, three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
+Each package contains `SKILL.md`, interface metadata, and **12 references** covering selection, the four scientific approaches, workflows, the three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
 
 - [Research and extension rationale](docs/research-challenge.md).
 - [Initial tasks and verification limits](docs/evaluation.md).
 - [Four extension tasks](docs/evaluation-challenge.md).
 - [Language and description review](docs/localization-review.md).
 - [Paired SVG/PDF and browser evaluation](docs/bilingual-rendered-evaluation.md).
+- [Standalone workflow examples and paired trial](docs/trials/workflows-0.2.0/README.md).
 
 Earlier trials apply to the Russian versions identified in their reports. They do not establish improved human understanding, complete accessibility conformance, or equivalent behavior across translations.
 
