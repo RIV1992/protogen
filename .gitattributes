@@ -1,0 +1,6 @@
+# The recorded inputs and outputs are compared byte for byte on every platform.
+docs/trials/bilingual-0.1.0/inputs/source.json -text
+docs/trials/bilingual-0.1.0/baseline/*/*.svg -text
+docs/trials/bilingual-0.1.0/baseline/*/*.pdf binary
+docs/trials/bilingual-0.1.0/post-fix/exports/*/*.svg -text
+docs/trials/bilingual-0.1.0/post-fix/exports/*/*.pdf binary

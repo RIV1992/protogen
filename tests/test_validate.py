@@ -2,6 +2,7 @@
 
 import importlib.util
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -10,6 +11,28 @@ SCRIPT = Path(__file__).resolve().parents[1] / "scripts/validate.py"
 SPEC = importlib.util.spec_from_file_location("protogen_validate", SCRIPT)
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
+
+
+class InstalledEditionTests(unittest.TestCase):
+    def test_isolated_editions_have_the_same_complete_guide_set(self):
+        names = {
+            "arguments", "concepts", "mechanisms", "media", "models", "quality",
+            "quantitative", "selection", "sources", "time-series", "workflows", "writing",
+        }
+        guides = {f"references/{name}.md" for name in names}
+        expected = guides | {"SKILL.md", "agents/openai.yaml"}
+        for locale, display in [(".", "Protogen"), ("locales/ru", "Протоген")]:
+            with self.subTest(locale=locale), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                package = shutil.copytree(SCRIPT.parents[1] / locale / VALIDATOR.SKILL,
+                                          root / VALIDATOR.SKILL, symlinks=True)
+                self.assertEqual([], VALIDATOR.validate(root))
+                self.assertEqual(expected, {p.relative_to(package).as_posix()
+                                            for p in package.rglob("*") if p.is_file()})
+                core = (package / "SKILL.md").read_text(encoding="utf-8")
+                self.assertEqual(guides, set(VALIDATOR.link_targets(core)))
+                interface = (package / "agents/openai.yaml").read_text(encoding="utf-8")
+                self.assertEqual(display, VALIDATOR.interface(interface)["display_name"])
 
 
 class PackageValidationTests(unittest.TestCase):
@@ -45,6 +68,19 @@ class PackageValidationTests(unittest.TestCase):
     def test_missing_description(self):
         self.core.write_text("---\nname: protogen\n---\n# Протоген\n", encoding="utf-8")
         self.assertIn("description is required", self.errors())
+
+    def test_description_limit_counts_characters_in_both_languages(self):
+        for char in ("A", "Я"):
+            for count in (1024, 1025):
+                with self.subTest(char=char, count=count):
+                    self.core.write_text(
+                        f'---\nname: protogen\ndescription: "{char * count}"\n---\n# Protogen\n',
+                        encoding="utf-8",
+                    )
+                    if count == 1024:
+                        self.assertEqual("", self.errors())
+                    else:
+                        self.assertIn("1024 characters", self.errors())
 
     def test_null_and_boolean_metadata_require_quotes(self):
         for value in ["null", "Null", "NULL", "~", "true", "false", "True", "False"]:
@@ -156,8 +192,11 @@ class PackageValidationTests(unittest.TestCase):
 
     def test_agent_prompt_must_match_skill(self):
         path = self.package / "agents/openai.yaml"
-        path.write_text(path.read_text(encoding="utf-8").replace("$protogen", "$another"), encoding="utf-8")
-        self.assertIn("must invoke $protogen", self.errors())
+        original = path.read_text(encoding="utf-8")
+        for invocation in ("$another", "$protogen-preview", "$protogen2", "my$protogen", "$$protogen"):
+            with self.subTest(invocation=invocation):
+                path.write_text(original.replace("$protogen", invocation), encoding="utf-8")
+                self.assertIn("must invoke $protogen", self.errors())
 
     def test_localized_display_name_keeps_the_skill_identity(self):
         path = self.package / "agents/openai.yaml"

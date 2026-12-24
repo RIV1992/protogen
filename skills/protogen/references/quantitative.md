@@ -13,6 +13,9 @@ If the task already needs an argument map, identify the corresponding evidence o
 5. State the available sample size and exclusion rules.
 6. Define the question: compare values, distributions, relationships, or changes.
 
+Check the data dictionary for zero, blank, unknown, and inapplicable entries.
+If a code has no definition, preserve it and ask when its meaning affects the comparison.
+Flag a value outside the stated domain. Resolve it before using it in a calculation.
 Do not treat repeated measurements of one object as independent objects.
 Do not reconstruct individual observations from a mean and an interval.
 Do not reconstruct a distribution from two bounds without a justified model.

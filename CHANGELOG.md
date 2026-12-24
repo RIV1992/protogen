@@ -3,6 +3,9 @@
 ## 0.2.1 — 2026-12-24
 
 - Clarify in both model guides when a bound settles a threshold question and when to show a counterexample or limit the conclusion to the scenarios checked.
+- Make each edition self-contained. Respect selection-only requests and explicit formats. Check permissions, conflicting sources and the final versions of figures and captions.
+- Check both isolated packages, the 1024-character description limit and the exact invocation. Reject changed inputs before repairing the recorded bilingual exports.
+- Record [candidate checks and remaining release work](docs/candidate-checks.md).
 
 ## 0.2.0 — 2026-11-19
 

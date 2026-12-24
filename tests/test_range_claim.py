@@ -43,6 +43,12 @@ class ThresholdTask(unittest.TestCase):
         self.assertEqual(tuple(a + b for a, b in zip(f, square, strict=True)), (1, 0, 0))
         self.assertEqual(value(Fraction(1, 2)), 1)
 
+    def test_same_bound_does_not_prove_a_strict_threshold(self):
+        at_maximum = value(Fraction(1, 2))
+        self.assertLessEqual(at_maximum, 1)
+        self.assertFalse(at_maximum < 1)
+        self.assertLess(value(0), 1)
+
     def test_unknown_input_does_not_determine_the_exact_value(self):
         self.assertNotEqual(value(0), value(Fraction(1, 2)))
 

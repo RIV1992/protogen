@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Repair recorded SVG exports without regenerating figures or changing the baseline.
 
+Checks the exact recorded inputs against repair_inputs.json before writing.
 Adds source-based native SVG descriptions and ARIA references. Preserves the EN M
 legend's spaces with xml:space. Matching PDFs are copied byte-for-byte.
 Python standard library only. Run: python scripts/repair_trial_exports.py
@@ -11,7 +12,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
@@ -48,7 +48,7 @@ def summaries(source, language):
             "m": ("First-order decay model and invented observations",
                   f"Calculated solution C(t) = {m['C0']:g} exp(-kt), concentration in mg/L and time in h. "
                   f"The figure compares k = {rates} h^-1; default k = {m['default_k']:g}. "
-                  "All curves start at 80 mg/L. At k = 0 concentration stays constant; for positive time, "
+                  f"All curves start at {m['C0']:g} mg/L. At k = 0 concentration stays constant; for positive time, "
                   "larger k produces lower concentration. Invented observations: " + observations + ". "
                   "Missing is not zero or interpolated. k is chosen, not fitted; observation uncertainty "
                   "is not supplied, and descriptive agreement cannot validate a real system. Assumptions: "
@@ -69,7 +69,7 @@ def summaries(source, language):
             "m": ("Модель экспоненциального убывания и вымышленные наблюдения",
                   f"Расчётное решение C(t) = {m['C0']:g} exp(-kt), концентрация в мг/л, время в часах. "
                   f"Сравниваются k = {rates} ч^-1; исходное значение k = {m['default_k']:g}. "
-                  "Все кривые начинаются с 80 мг/л. При k = 0 концентрация постоянна; при положительном "
+                  f"Все кривые начинаются с {m['C0']:g} мг/л. При k = 0 концентрация постоянна; при положительном "
                   "времени большее k даёт меньшую концентрацию. Вымышленные наблюдения: " +
                   observations.replace(" h:", " ч:").replace("mg/L", "мг/л").replace("missing", "пропуск") +
                   ". Пропуск не заменён нулём или интерполяцией. k выбран для иллюстрации, не подогнан; "
@@ -114,36 +114,53 @@ def repair_svg(raw, language, figure, title, description):
 def repair_exports(trial=TRIAL, output=None):
     trial = Path(trial).resolve()
     baseline = trial / "baseline"
-    output = Path(output).resolve() if output is not None else trial / "post-fix/exports"
+    output = (Path(output) if output is not None else trial / "post-fix/exports").resolve()
     if output == baseline or baseline in output.parents:
         raise ValueError("Output must not overwrite the immutable baseline")
-    source_path = trial / "inputs/source.json"
-    source = json.loads(source_path.read_text(encoding="utf-8"))
-    prepared = []
-    for language in ["en", "ru"]:
-        for figure, (title, description) in summaries(source, language).items():
-            original = baseline / language / f"{figure}.svg"
-            repaired = repair_svg(original.read_text(encoding="utf-8"), language, figure, title, description)
-            prepared.append((language, figure, repaired))
+
+    # The descriptions are specific to these drawings. Read each input once
+    # and keep the checked bytes, including the PDFs, until the repair is ready.
+    pins = json.loads(Path(__file__).with_name("repair_inputs.json").read_text(encoding="utf-8"))
+
+    def checked(relative):
+        path = trial / relative
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f"{relative}: refusing a missing or linked input")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != pins[relative]:
+            raise ValueError(f"{relative}: differs from the recorded trial. Review the changed inputs.")
+        return raw
+
+    source = json.loads(checked("inputs/source.json"))
     manifest = {
         "method": "Repair of recorded SVG exports; not fresh LLM validation or screen-reader conformance.",
-        "source_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "source_sha256": pins["inputs/source.json"],
         "pdf_byte_matches": {},
     }
-    for language, figure, repaired in prepared:
-        destination = output / language
-        destination.mkdir(parents=True, exist_ok=True)
-        (destination / f"{figure}.svg").write_text(repaired, encoding="utf-8")
-        original_pdf = baseline / language / f"{figure}.pdf"
-        copied_pdf = destination / f"{figure}.pdf"
-        shutil.copyfile(original_pdf, copied_pdf)
-        if copied_pdf.read_bytes() != original_pdf.read_bytes():
-            raise ValueError(f"PDF byte mismatch: {language}/{figure}.pdf")
-        manifest["pdf_byte_matches"][f"{language}/{figure}.pdf"] = {
-            "identical": True,
-            "sha256": hashlib.sha256(copied_pdf.read_bytes()).hexdigest(),
-        }
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    prepared = {}
+    for language in ["en", "ru"]:
+        for figure, (title, description) in summaries(source, language).items():
+            svg = f"{language}/{figure}.svg"
+            raw = checked(f"baseline/{svg}").decode("utf-8")
+            prepared[svg] = repair_svg(raw, language, figure, title, description).encode("utf-8")
+            pdf = f"{language}/{figure}.pdf"
+            prepared[pdf] = checked(f"baseline/{pdf}")
+            manifest["pdf_byte_matches"][pdf] = {
+                "identical": True,
+                "sha256": pins[f"baseline/{pdf}"],
+            }
+    prepared["manifest.json"] = (json.dumps(manifest, indent=2) + "\n").encode("utf-8")
+
+    for relative in prepared:
+        target = output / relative
+        if target.resolve() != target or (target.exists() and target.stat().st_nlink > 1):
+            raise ValueError(f"{relative}: refusing to overwrite a linked destination")
+    for relative, data in prepared.items():
+        target = output / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        if target.read_bytes() != data:
+            raise ValueError(f"Export byte mismatch: {relative}")
     return output
 
 

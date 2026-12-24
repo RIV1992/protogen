@@ -26,6 +26,8 @@ Do not present a teaching example as the author's model or result.
 
 If the question asks whether a condition always holds, identify all admissible combinations of parameters.
 A bound can settle a threshold question even when the exact value is unknown.
+Check whether equality counts.
+If the answer depends on a missing input, show the alternatives or ask for that input.
 Justify the claim over the full range, for example by proving a bound or checking every case in a finite set.
 If one admissible case refutes the claim, show that case in the figure or caption.
 If the evidence covers only selected scenarios, limit the conclusion to them. Agreement at the endpoints alone does not establish what happens in between.

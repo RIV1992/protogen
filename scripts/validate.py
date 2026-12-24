@@ -182,8 +182,11 @@ def validate(root: Path) -> list[str]:
             fields = frontmatter(core)
             if fields.get("name") != "protogen":
                 errors.append("SKILL.md: name must be protogen")
-            if not fields.get("description", "").strip():
+            description = fields.get("description", "")
+            if not description.strip():
                 errors.append("SKILL.md: description is required")
+            elif len(description) > 1024:
+                errors.append("SKILL.md: description exceeds 1024 characters")
             if set(fields) - {"name", "description"}:
                 errors.append("SKILL.md: unexpected frontmatter fields")
         except ValueError as error:
@@ -197,7 +200,7 @@ def validate(root: Path) -> list[str]:
                 errors.append("agents/openai.yaml: display_name must be Protogen or Протоген")
             if not fields.get("short_description", "").strip():
                 errors.append("agents/openai.yaml: short_description is required")
-            if not re.search(r"\$protogen\b", fields.get("default_prompt", "")):
+            if not re.search(r"(?<![\w$-])\$protogen(?![\w$-])", fields.get("default_prompt", "")):
                 errors.append("agents/openai.yaml: default_prompt must invoke $protogen")
         except ValueError as error:
             errors.append(f"agents/openai.yaml: {error}")
