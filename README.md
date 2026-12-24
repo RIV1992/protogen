@@ -2,7 +2,7 @@
 
 **Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.2.0](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.2.1](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-24
+
+- Clarify in both model guides when a bound settles a threshold question and when to show a counterexample or limit the conclusion to the scenarios checked.
+
 ## 0.2.0 — 2026-11-19
 
 - Add an optional workflow-diagram guide in English and Russian. Trace the trigger, changed item, decisions, and handoff to the recipient.

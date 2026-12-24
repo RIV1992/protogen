@@ -22,6 +22,14 @@ Proceed to deliver the qualitative diagram with its limitations.
 If the user requests a teaching example, clearly mark illustrative values.
 Do not present a teaching example as the author's model or result.
 
+## Check a claim about the full range
+
+If the question asks whether a condition always holds, identify all admissible combinations of parameters.
+A bound can settle a threshold question even when the exact value is unknown.
+Justify the claim over the full range, for example by proving a bound or checking every case in a finite set.
+If one admissible case refutes the claim, show that case in the figure or caption.
+If the evidence covers only selected scenarios, limit the conclusion to them. Agreement at the endpoints alone does not establish what happens in between.
+
 ## Build the representation
 
 1. Select parameters that help investigate the research question.
