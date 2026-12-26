@@ -56,6 +56,11 @@ class Packages(unittest.TestCase):
                     self.assertEqual(proc.returncode, code, proc.stderr)
                     result = json.loads(proc.stdout)
                     self.assertEqual(result["holds"], code == 0)
+                    if code == 0:
+                        expected = re.search(r"`--expect ([^`]+)`", text)[1].split()
+                        self.assertEqual(expected, graph["edges"][0])
+                        example = cli(package, "check_paths", file, "--expect", *expected)
+                        self.assertEqual(example.returncode, 0, example.stderr)
                     if code:
                         self.assertEqual(result["counterexample"]["path"], graph["edges"])
                     else:
@@ -133,6 +138,73 @@ class Reachability(unittest.TestCase):
             self.assertEqual(proc.returncode, 2)
             self.assertIn("duplicate field", proc.stderr)
             self.assertFalse(proc.stdout)
+
+
+    def test_goal_reachable_by_bypass_is_not_the_named_transition(self):
+        graph = dict(states=["start", "review", "resume", "done"], start="start",
+                     require=["resume"], forbid=[],
+                     edges=[["start", "fast", "resume"], ["start", "check", "review"],
+                            ["review", "different", "done"], ["review", "same", "resume"]])
+        original = self.paths.check(graph)
+        self.assertTrue(original["holds"])
+        self.assertNotIn("failed_transitions", original)
+        expected = ["review", "different", "resume"]
+        checked = self.paths.check(graph, [expected])
+        self.assertFalse(checked["holds"])
+        self.assertEqual(checked["missing_required"], [])
+        self.assertEqual(checked["failed_transitions"],
+                         [{"edge": expected, "reason": "missing_transition"}])
+        graph["edges"].append(expected)
+        self.assertTrue(self.paths.check(graph, [expected])["holds"])
+
+    def test_unreachable_branch_and_forbidden_witness_survive_together(self):
+        expected = ["review", "accept", "done"]
+        graph = dict(states=["start", "review", "done"], start="start",
+                     require=[], forbid=["done"], edges=[expected, ["start", "skip", "done"]])
+        got = self.paths.check(graph, [expected])
+        self.assertEqual(got["failed_transitions"],
+                         [{"edge": expected, "reason": "unreachable_source"}])
+        self.assertEqual(got["counterexample"]["path"], [graph["edges"][1]])
+        self.assertFalse(got["holds"])
+
+    def test_transition_cli_both_languages_and_both_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "graph.json"
+            graph = dict(states=["начало", "правка", "готово"], start="начало",
+                         edges=[["начало", "вернуть", "правка"],
+                                ["правка", "снова", "начало"],
+                                ["начало", "принять", "готово"]], require=[], forbid=[])
+            file.write_text(json.dumps(graph), encoding="utf-8")
+            for package in EDITIONS:
+                args = [file, "--expect", "начало", "вернуть", "правка",
+                        "--expect", "правка", "снова", "начало"]
+                proc = cli(package, "check_paths", *args)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(json.loads(proc.stdout)["failed_transitions"], [])
+                proc = cli(package, "check_paths", *args, "--expect", "начало", "отказ", "готово")
+                self.assertEqual(proc.returncode, 1, proc.stderr)
+                self.assertEqual(len(json.loads(proc.stdout)["failed_transitions"]), 1)
+                for extra in (("x", "принять", "готово"), ("начало", "", "готово"),
+                              ("начало", "принять", "x"), ("начало", "принять")):
+                    proc = cli(package, "check_paths", *args, "--expect", *extra)
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertFalse(proc.stdout)
+
+    def test_every_transition_on_three_states_against_two_step_prefixes(self):
+        states = ["a", "b", "c"]
+        triples = [(a, "take", b) for a, b in product(states, repeat=2)]
+        for mask in range(1 << len(triples)):
+            edges = [list(e) for j, e in enumerate(triples) if mask & (1 << j)]
+            graph = dict(states=states, start="a", require=[], forbid=[], edges=edges)
+            # Any reachable vertex here has a prefix of at most two steps.
+            direct = {b for a, _, b in edges if a == "a"}
+            reached = {"a"} | direct | {b for a, _, b in edges if a in direct}
+            rejected = [{"edge": list(e), "reason": "unreachable_source" if e[0] not in reached
+                         else "missing_transition"} for e in triples
+                        if e[0] not in reached or list(e) not in edges]
+            got = self.paths.check(graph, triples)
+            self.assertEqual(got["failed_transitions"], rejected, mask)
+            self.assertEqual(got["holds"], not rejected, mask)
 
 
 class Readback(unittest.TestCase):

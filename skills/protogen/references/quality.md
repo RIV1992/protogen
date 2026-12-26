@@ -19,8 +19,8 @@ If no defect is found, record the result without making an artificial change.
 | 1. Task | Does the image answer the question? | Remove relationships outside the question |
 | 2. Science | Are relationships, conditions, and statuses correct? | Separate a hypothesis from an observation |
 | 3. Language | Are commands and terms unambiguous? | Split commands; clarify a label |
-| 4. Execution | Are branches and outputs complete? | Complete the workflow for missing calculation rules |
-| 5. Composition | Is the finished image readable? | Reposition labels without losing relationships |
+| 4. Execution | What can the reader do after each decision? | Show when to return or stop |
+| 5. Composition | Which object does each label appear to describe? | Move a value from a neighboring column to its own object |
 | 6. Scenarios | Are difficult cases handled correctly? | Distinguish a proof from an experiment |
 
 Use the table to direct attention, not to score scientific quality.
@@ -50,7 +50,8 @@ When a result spans pages, files, or states, list essential conclusions and cond
 Identify what a reader of each medium must find without the original.
 Open each final file separately. Locate each item and read it together with its labels and qualification. A page count alone misses a duplicate that replaces another page.
 For raster output inspect the image itself. Identify any unavailable part and leave its check open.
-After revision check the changed values across affected outputs and a related example that should stay unchanged.
+After revision trace the change through to the conclusion in each affected output. Check a related example that should stay unchanged.
+When an item changes, mark old quotations or snapshots as initial. Distinguish the prior state, the new state, and what the observer could see at each point. Tie each value to its object and event. Check grouping with explanatory prose hidden. Regroup if proximity suggests another reading.
 
 ## Distinguish checks
 

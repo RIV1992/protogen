@@ -2,6 +2,10 @@
 
 ## 0.3.0 — candidate · 2026-12-26
 
+- Trace each documented decision to a next action, stop or return. Check an exact transition from a reachable state with the optional repeatable `--expect FROM EVENT TO` flag. Keep the original JSON format and default output.
+- Explain a changed result beside its inputs. Show the values around a threshold. Check which item each label appears to describe and separate earlier quotations from current state and observable evidence.
+- Test bypasses, unreachable branches, loops and invalid expectations in both packages, including an independent check of 4,608 transitions across all directed graphs on three states.
+
 - Keep both entry points and the 12-guide routing unchanged. Add optional, standalone Python checks only to the workflow and quantitative methods.
 - Find a shortest path to a prohibited state and report missing required targets in a supplied finite graph. Compare independently read positions on a linear scale with reference values and exact numeric labels.
 - Trace arrows in the rendered diagram, check the selected scenario and its restoration, and verify conclusions across standalone exports, including negative outcomes.

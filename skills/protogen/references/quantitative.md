@@ -88,6 +88,9 @@ Do not treat a palette name as proof of suitability.
 
 ## Check and deliver
 
+When a condition changes, show how it changes the calculation and conclusion next to the affected result. For a first threshold crossing, state how equality counts and show the values just before and at the crossing. Check earlier steps if the quantity can rise and fall. If there is no crossing, specify the range checked.
+Place each calculation by the relevant row or region. Check whether a small difference remains visible where the figure meets its caption.
+
 Generate the mark, caption, and description from one result. Independently recompute key values at several control points from the source data.
 Locate the series and condition in the final figure. Read the point or bar end against the ticks. Compare sign, unit, denominator, and rounding with the caption and description. If the scale hides a difference, supply the exact value alongside.
 For a known linear scale, optionally [check measurements](../scripts/check_mark.py) from the skill folder (Python 3.11+, standard library). Example for a mark at 7.

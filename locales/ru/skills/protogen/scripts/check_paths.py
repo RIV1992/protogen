@@ -33,7 +33,7 @@ def labels(data, field):
     return names
 
 
-def check(data):
+def check(data, expected=()):
     fields = {"states", "start", "edges", "require", "forbid"}
     if not isinstance(data, dict) or set(data) != fields:
         raise ValueError("expected exactly: states, start, edges, require, forbid")
@@ -41,7 +41,7 @@ def check(data):
     start = label(data["start"])
     required = labels(data, "require")
     forbidden = labels(data, "forbid")
-    if not required and not forbidden:
+    if not required and not forbidden and not expected:
         raise ValueError("no reachability claim")
     if required & forbidden:
         raise ValueError("the same state is both required and forbidden")
@@ -57,6 +57,16 @@ def check(data):
         if source not in states or target not in states:
             raise ValueError(f"edge {i}: undeclared state")
         graph[source].append((event, target))
+
+    # Expectations come from the source, independently of the drawn edges.
+    checks = []
+    for edge in expected:
+        if not isinstance(edge, (tuple, list)) or len(edge) != 3:
+            raise ValueError("expected transition needs source, event, destination")
+        source, event, target = map(label, edge)
+        if source not in states or target not in states:
+            raise ValueError("expected transition uses an undeclared state")
+        checks.append((source, event, target))
 
     # Visit once, in input order for ties. Never prune an edge because it is forbidden.
     queue = deque([start])
@@ -80,18 +90,36 @@ def check(data):
     missing = sorted(required - parent.keys())
     # Keep one shortest witness. A zero-edge witness differs from no violation.
     example = {"state": hits[0], "path": witness(hits[0])} if hits else None
-    return {"scope": "supplied_graph_only", "start": start, "reachable": list(parent),
-            "missing_required": missing, "reached_forbidden": hits,
-            "counterexample": example, "holds": not (missing or hits)}
+    result = {"scope": "supplied_graph_only", "start": start, "reachable": list(parent),
+              "missing_required": missing, "reached_forbidden": hits,
+              "counterexample": example, "holds": not (missing or hits)}
+    if checks:
+        # A goal reachable via a bypass says nothing about a particular branch.
+        transitions = {tuple(edge) for edge in data["edges"]}
+        failures = []
+        for source, event, target in checks:
+            if source not in parent:
+                reason = "unreachable_source"
+            elif (source, event, target) not in transitions:
+                reason = "missing_transition"
+            else:
+                continue
+            failures.append({"edge": [source, event, target], "reason": reason})
+        result["failed_transitions"] = failures
+        result["holds"] = result["holds"] and not failures
+    return result
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--expect", nargs=3, action="append", default=[],
+                        metavar=("FROM", "EVENT", "TO"),
+                        help="require this exact transition from a reachable state (repeatable)")
     parser.add_argument("graph", type=Path, help="UTF-8 JSON graph")
     args = parser.parse_args()
     try:
         data = json.loads(args.graph.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
-        result = check(data)
+        result = check(data, args.expect)
     except (OSError, ValueError, RecursionError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 2
