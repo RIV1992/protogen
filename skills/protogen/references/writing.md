@@ -21,6 +21,13 @@ This is an editorial target, not a formal ASD-STE100 conformance check.
 Preserve meaning, conditions, and negation when shortening.
 Do not damage quotations, definitions, or formulas to meet the length target.
 
+## Shorten without changing the decision
+
+Start with the shortest form that lets a reader recover the conclusion, its basis and any necessary next step.
+Let the heading ask the question, the label give the condition and the text give the consequence. Drop a row or closing line that only repeats visible content.
+Hide the part to remove and vary one condition. Restore the necessary words if a reader could now take a wrong action or lose the reason.
+Keep exact names, negations, units, exceptions and uncertainty. Repeat necessary context locally when a part is forwarded, read aloud or shown on another screen.
+
 ## Correct observable defects
 
 | Unclear | Clearer |

@@ -50,7 +50,7 @@ Choose by the reader's question. Open the corresponding guide.
 | Show time series or event sequences | [Temporal data](references/time-series.md) |
 | Select a spatial, dynamic, or accessible representation | [Media and accessibility](references/media.md) |
 | Organize critique and revision | [Quality review](references/quality.md) |
-| Clarify instructions and terms | [Technical writing](references/writing.md) |
+| Shorten an explanation or clarify terms | [Technical writing](references/writing.md) |
 | Check the origins of methods and the name | [Sources](references/sources.md) |
 
 For a threshold across a range, check the entire domain as the model guide specifies.
@@ -86,7 +86,7 @@ Do not call an illustration a proof or an empirical test.
 
 1. Identify the objects, relationships, and statuses in the selected representation.
 2. Preserve necessary intermediate steps.
-3. Place details separately if they obstruct the main reading.
+3. Give each label one job. Remove repetition within a visible block. Check each standalone part in isolation. Move distracting details aside.
 4. Use consistent terms and visual encodings across figures.
 5. Label relationships, axes, and measurement units.
 6. Repeat the meaning of color through text, shape, or line type.
