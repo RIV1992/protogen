@@ -2,7 +2,7 @@
 
 **Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.2.0](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.2.1](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
@@ -47,7 +47,7 @@ For each material conclusion, the skill asks for a source and the passage checke
 
 ## What you receive
 
-In **selection-only mode**, you receive a table of insertion points, reader questions, approaches, content, reasons, and missing inputs.
+In **selection-only mode**, you receive a placement plan in the requested format. By default a table lists insertion points, reader questions, approaches, content, reasons, and missing inputs.
 
 In **creation mode**, you receive a representation, caption, limits, and sources. An editable source file is included when the format permits it. Program source includes dependencies and a run command. Print output includes the material static states.
 
@@ -82,12 +82,13 @@ For a detailed iteration, add: "Complete six successive critique cycles. Before 
 
 Choose one package and copy its `protogen` folder into your environment's skill directory. Both versions use the technical name `protogen` and the invocation `$protogen`; install one language version per skill directory. The user's request sets the output language.
 
-The skill can work with Chtets for meaning, Zodchiy for composition, and an available codebase analyzer for substantial code changes. These skills are optional dependencies.
+Each edition works on its own. A renderer or runtime is needed to inspect exports or execute models. Keep the requested output and its source material together when checking revisions.
 
 ## Structure and validation status
 
 Each package contains `SKILL.md`, interface metadata, and **12 references** covering selection, the four scientific approaches, workflows, the three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
 
+- [0.2.1 candidate checks, evidence and release decision](docs/candidate-checks.md).
 - [Research and extension rationale](docs/research-challenge.md).
 - [Initial tasks and verification limits](docs/evaluation.md).
 - [Four extension tasks](docs/evaluation-challenge.md).

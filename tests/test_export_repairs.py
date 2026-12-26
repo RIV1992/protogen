@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -110,6 +111,59 @@ class ExportRepairTests(unittest.TestCase):
             for suffix in ["svg", "pdf"]:
                 relative = Path(language) / f"{figure}.{suffix}"
                 self.assertEqual((recorded / relative).read_bytes(), (self.output / relative).read_bytes())
+
+    def test_initial_condition_in_the_description_matches_the_equation(self):
+        source = json.loads((TRIAL / "inputs/source.json").read_text(encoding="utf-8"))
+        source["M"]["C0"] = 81
+        for language, phrase in [("en", "start at 81 mg/L"), ("ru", "начинаются с 81 мг/л")]:
+            with self.subTest(language=language):
+                _, description = REPAIR.summaries(source, language)["m"]
+                self.assertIn("81 exp(-kt)", description)
+                self.assertIn(phrase, description)
+
+    def test_changed_inputs_block_repair_before_any_output_is_written(self):
+        # The recorded drawing still starts at 80. A version number cannot
+        # justify adding a description of a model that starts at 81.
+        changes = {
+            "inputs/source.json": (b'"C0": 80', b'"C0": 81'),
+            "baseline/en/q.svg": (b"A: 12", b"A: 11"),
+            "baseline/ru/m.pdf": (b"%PDF", b"%XXX"),
+        }
+        for relative, (before, after) in changes.items():
+            with self.subTest(relative=relative), tempfile.TemporaryDirectory() as folder:
+                trial = shutil.copytree(TRIAL, Path(folder) / "trial")
+                path = trial / relative
+                raw = path.read_bytes()
+                self.assertIn(before, raw)
+                path.write_bytes(raw.replace(before, after, 1))
+                output = Path(folder) / "new"
+                with self.assertRaisesRegex(ValueError, relative):
+                    REPAIR.repair_exports(trial, output)
+                self.assertFalse(output.exists())
+
+    def test_repair_refuses_a_link_to_the_baseline_before_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            trial = shutil.copytree(TRIAL, Path(folder) / "trial")
+            output = Path(folder) / "new"
+            output.mkdir()
+            (output / "ru").symlink_to(trial / "baseline/ru", target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "linked destination"):
+                REPAIR.repair_exports(trial, output)
+            self.assertFalse((output / "en").exists())
+            self.assertEqual((TRIAL / "baseline/ru/q.svg").read_bytes(),
+                             (trial / "baseline/ru/q.svg").read_bytes())
+
+    def test_linked_inputs_must_not_be_repaired_in_place(self):
+        with tempfile.TemporaryDirectory() as folder:
+            trial = shutil.copytree(TRIAL, Path(folder) / "trial")
+            baseline = trial / "baseline"
+            baseline.rename(trial / "original")
+            baseline.symlink_to(trial / "original", target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "linked input|immutable baseline"):
+                REPAIR.repair_exports(trial, baseline)
+            self.assertEqual((baseline / "en/m.svg").read_bytes(),
+                             (TRIAL / "baseline/en/m.svg").read_bytes())
+            self.assertFalse((baseline / "manifest.json").exists())
 
     def test_repair_refuses_baseline_destination(self):
         with self.assertRaisesRegex(ValueError, "immutable baseline"):

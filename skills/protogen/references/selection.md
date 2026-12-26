@@ -59,8 +59,8 @@ For a requested teaching example, separately mark illustrative rules and values.
 
 ## Assign placement
 
-Create a table:
-“location → reader's question → approach → content → reason for selection → missing material.”
+For each placement give the location, reader's question, approach, content, reason for selection, and missing material.
+Use a table unless the user requests another format.
 
 For the location, name the section and quote a short text anchor immediately before the insertion point.
 Use a page number only after checking the current document.
@@ -68,7 +68,7 @@ Include sections without visuals and the reasons for those decisions.
 Do not rewrite the source document without a request.
 
 In selection mode, check that the approaches fit and that sufficient grounds exist.
-Finish selection mode after delivering the complete table.
+Finish selection mode after delivering the complete plan.
 
 ## Create the selected visuals
 

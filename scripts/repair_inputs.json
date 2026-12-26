@@ -1,0 +1,11 @@
+{
+  "inputs/source.json": "aa388b8e365d2f40761364fa2e9b04186a37c7ec486fb17900a853555802c732",
+  "baseline/en/m.pdf": "b9729f6be02973044eba402911d54ba6e29df4ef85cc22db324755e8fd885a4d",
+  "baseline/en/m.svg": "4765ba6e5e4cf6eadd14c93f4feebbf09718552aa9cd7d20827df52d8eeb3789",
+  "baseline/en/q.pdf": "79d71edfd6a30147769af6f5c807c6fa908dc9b3a3baff8470ba9099454a33ad",
+  "baseline/en/q.svg": "ba830eb630f45387a470ffd0b69d0fc2235647bba2f42463c426f65e871e5318",
+  "baseline/ru/m.pdf": "f4921ad979ed3b9ae77f13b64a1561a5040606d97a573c186d3f40b3ddde5cc4",
+  "baseline/ru/m.svg": "ac2f9efb934f90c63881069ec26280785bdef2054c2d8c2ce4651d2c05e82f7e",
+  "baseline/ru/q.pdf": "ac22405edbe801cde5e9b5d97ddb0aaae87684374edc669dc8536a25ac953736",
+  "baseline/ru/q.svg": "591da439e6cf7d544979bc44d71e7d3dc56d0c345aa9048ba37256cd633df188"
+}
