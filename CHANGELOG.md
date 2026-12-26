@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- Compare recorded events and actual object IDs against a supplied graph. Report the first divergent step, other mismatches and separate coverage gaps. Preserve the old CLI output without observations.
+- Check straight and segmented connections in rendered inline SVG. Compare standalone PDF text with an ordered list of page anchors and claims specified before layout. Both tools distinguish unsupported inputs from successful checks.
+- Record an unaided interpretation before showing diagnostics. Keep human comprehension, readability and artifact checks separate.
+- Keep the entry points and 12 guides. Validate 18 portable files or 19 platform files in each language. Browser and PDF dependencies are optional.
+
+## 0.3.1 — candidate · 2026-12-26
+
+- Validate the exact portable and platform inventories separately. Accept wrapped plain text in the supported interface format. Check platform icon references and policy structure. Exercise malformed metadata, omissions, unexpected files and profile substitutions.
+- In both languages, distinguish an unresolved attempt from a confirmed outcome. Track both parts of a ratio after reclassification. Compare competing predictions and separate comprehension from preference.
+- Retain the 0.3.0 entry points, 12 guides and two optional tools. These checks do not certify implicit selection, general YAML compatibility or reader comprehension.
+
 ## 0.3.0 — candidate · 2026-12-26
 
 - Trace each documented decision to a next action, stop or return. Check an exact transition from a reachable state with the optional repeatable `--expect FROM EVENT TO` flag. Keep the original JSON format and default output.

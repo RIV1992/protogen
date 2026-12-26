@@ -14,6 +14,7 @@ Show which interactions produce an effect and under which conditions.
 Do not infer causation from correlation, chronology, or joint mention.
 Do not present data transfer as an established physical or social mechanism.
 If causal grounds are absent, show the proposed mechanism as a hypothesis.
+When several explanations fit an observation, identify where their predictions differ. Show what to measure under otherwise equal conditions and which outcome would support each explanation. If the check cannot distinguish them, leave the question open.
 If the material describes handoffs between people or systems, use a [workflow diagram](workflows.md). For an event sequence alone, show the order.
 
 ## Build a formal causal diagram
@@ -62,6 +63,19 @@ Set the number of nodes from the question and readability, not a fixed template.
 - Check that mediators, common causes, and temporal conditions are retained.
 - Check that a hypothesis has not become an established relation.
 - For a formal graph, check consistency between notation and assumptions.
+
+### Check an inline SVG after layout
+
+On a trusted page already open in Playwright, wait for fonts and layout to settle at the target size. Do not load supplied code for this check. List every node by its unique ID (group its label with it) and supply the expected endpoints from the source. With Python's synchronous API, read [the checker](../scripts/check_svg.js) from the skill directory.
+
+```python
+from pathlib import Path
+js = Path("scripts/check_svg.js").read_text(encoding="utf-8")
+result = page.evaluate(js, {"svg": "#map", "nodes": ["a", "b", "c"],
+                            "edges": [{"id": "ab", "from": "a", "to": "b"}]})
+```
+
+For `line` and `polyline` (2–32 points), `pass` covers only the listed routes. Each end must reach its node's screen box within 1 CSS pixel. A segment entering another box expanded by half the computed stroke width gives `fail`. Reproduce the issue at the same size using the edge ID, node and segment number (starting at 1). Reroute and repeat. Missing IDs, unsupported geometry or strokes give `unverified`. Inspect the image in all cases. Boxes can overstate overlap, and the check cannot establish tip placement, visibility or meaning.
 
 ## Deliver
 

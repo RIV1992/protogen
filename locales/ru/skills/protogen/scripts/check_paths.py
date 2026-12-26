@@ -1,4 +1,4 @@
-"""Check reachability in one explicit, finite transition graph. Input is data only."""
+"""Check a finite graph and optionally compare observed runs. Input is data only."""
 
 import argparse
 from collections import deque
@@ -110,16 +110,71 @@ def check(data, expected=()):
     return result
 
 
+def compare_runs(data, runs, cover=()):
+    """Derive edges from successive observations rather than copying the specification."""
+    if not isinstance(runs, list) or not runs:
+        raise ValueError("runs must be a nonempty array")
+    allowed = {}
+    for src, event, dst in data["edges"]:
+        allowed.setdefault((src, event), set()).add(dst)
+    required = set()
+    for edge in cover:
+        if not isinstance(edge, (tuple, list)) or len(edge) != 3:
+            raise ValueError("coverage needs source, event, destination")
+        required.add(tuple(map(label, edge)))
+    ids, seen, gaps, count = set(), set(), [], 0
+    for run in runs:
+        if not isinstance(run, dict) or set(run) != {"id", "start", "steps"}:
+            raise ValueError("each run needs exactly id, start and steps")
+        key, src = label(run["id"]), label(run["start"])
+        if key in ids:
+            raise ValueError("duplicate run id")
+        ids.add(key)
+        steps = run["steps"]
+        if not isinstance(steps, list) or not steps:
+            raise ValueError("each run needs at least one recorded step")
+        if src != data["start"]:
+            gaps.append({"run": key, "step": 0, "observed": src, "allowed": [data["start"]]})
+        for i, step in enumerate(steps, start=1):
+            if not isinstance(step, list) or len(step) != 2:
+                raise ValueError(f"{key} step {i}: expected [event, state after event]")
+            event, dst = map(label, step)
+            edge = (src, event, dst)
+            choices = allowed.get((src, event), set())
+            if dst not in choices:
+                gaps.append({"run": key, "step": i, "observed": list(edge),
+                             "allowed": sorted(choices)})
+            seen.add(edge)
+            count += 1
+            src = dst
+    edges = {tuple(e) for e in data["edges"]}
+    absent = sorted(required - seen)
+    return {"runs": len(ids), "steps": count, "mismatches": gaps,
+            "observed_edges": sorted(seen), "unseen_in_runs": sorted(edges - seen),
+            "missing_coverage": absent, "matches": not (gaps or absent)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--expect", nargs=3, action="append", default=[],
                         metavar=("FROM", "EVENT", "TO"),
                         help="require this exact transition from a reachable state (repeatable)")
+    parser.add_argument("--runs", type=Path, help="independent observations in JSON")
+    parser.add_argument("--cover", nargs=3, action="append", default=[],
+                        metavar=("FROM", "EVENT", "TO"),
+                        help="require an observed transition (repeatable, needs --runs)")
     parser.add_argument("graph", type=Path, help="UTF-8 JSON graph")
     args = parser.parse_args()
     try:
         data = json.loads(args.graph.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
-        result = check(data, args.expect)
+        if args.cover and args.runs is None:
+            raise ValueError("--cover requires --runs")
+        result = check(data, args.expect + args.cover)
+        if args.runs is not None:
+            runs = json.loads(args.runs.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
+            comparison = compare_runs(data, runs, args.cover)
+            result.update(scope="supplied_graph_and_recorded_steps_only", runs=comparison,
+                          graph_holds=result["holds"], holds=result["holds"] and comparison["matches"])
     except (OSError, ValueError, RecursionError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)
         return 2

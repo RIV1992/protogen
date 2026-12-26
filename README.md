@@ -2,7 +2,7 @@
 
 **Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.3.0](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.4.0](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
@@ -84,18 +84,22 @@ Choose one package and copy its `protogen` folder into your environment's skill 
 
 Each edition works on its own. A renderer or runtime is needed to inspect exports or execute models. Keep the requested output and its source material together when checking revisions.
 
-## Checking paths and readings
+## Checking the result
 
-Both editions include two optional Python 3.11+ tools using only the standard library. Simple figures can be checked by hand.
+Choose only the checks needed for the task. Trace simple diagrams by hand. Both editions contain the same tools.
 
-- [Workflows](skills/protogen/references/workflows.md) — check that each required target has a path and no prohibited target is reachable. A diagram might allow a report to be issued before approval. The check covers only the supplied graph. A claim about a run needs separate evidence.
-- [Quantitative data](skills/protogen/references/quantitative.md) — compare an independent reference value with a mark on a known linear scale and exact numeric readings from labels. Read the coordinates and numbers from the finished figure. Check rounding and units separately.
-
-After changing media, verify the meaning of connections and the presence of each material conclusion in the final file. A negative outcome may be missing even if the page count matches.
+- [Workflows](skills/protogen/references/workflows.md) — check reachability and prohibited outcomes. Compare the diagram with independent observations using `--runs`. Require evidence for a specific transition with `--cover`. Check the opened object's ID even when its label looks correct.
+- [Readings](skills/protogen/references/quantitative.md) — compare the reference value, a mark on a known linear scale and its captions. Check rounding and units separately. These first two checks need only Python 3.11+.
+- [SVG](skills/protogen/references/mechanisms.md) — in the browser, compare line and polyline endpoints with the intended boxes and detect intersections with unrelated boxes. Inspect arrowheads, visibility and meaning by eye.
+- [PDF and comprehension](skills/protogen/references/quality.md) — specify phrases and conditions for each page before layout. Check the text layer with PyMuPDF. Inspect rendered pages and record the reader's first answer before revealing hints.
 
 ## Structure and validation status
 
 Each package contains `SKILL.md`, interface metadata, and **12 references** covering selection, the four scientific approaches, workflows, the three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
+
+**0.4.0.** The portable checks enforce a 18-file inventory in each language. For a platform copy with the retained icon and invocation policy, run `python3 scripts/validate.py --platform "$SKILL_DIR"` on the directory that contains `SKILL.md`. This checks a 19-file inventory and the supported subset of YAML. Keep analysis caches outside the distribution. A passing result says nothing about reader comprehension or platform routing.
+
+Preserve the previous package and its platform card. To roll back, restore that complete copy, verify its file digests and repeat one known example. Test implicit selection, cost and human comprehension separately when comparing versions.
 
 - [0.2.1 candidate checks, evidence and release decision](docs/candidate-checks.md).
 - [Research and extension rationale](docs/research-challenge.md).
@@ -118,5 +122,7 @@ python3 scripts/validate.py
 python3 scripts/validate.py --root locales/ru
 python3 -m unittest discover -s tests -v
 ```
+
+Some tests skip when optional dependencies are missing. For full coverage install PyMuPDF, Playwright for Python and Chromium, then repeat the suite. Set `PROTOGEN_CHROMIUM` to an existing browser executable if needed. Inspect the skip count. An `unverified` result leaves the check open.
 
 When a rule changes, update both language versions. Check conditions, negations, limits, and links. Update the version and changelog, then repeat checks affected by the change.

@@ -35,6 +35,7 @@ Use adjacent text when it already conveys the essential content.
 Do not replace a description with "chart of results."
 For an interactive representation, check keyboard access to controls.
 If scenarios can change, select another by keyboard. Compare the result, label, and description with the selected condition. Return to the initial scenario and check the restored data.
+For similar labels record the intended target from an independent source before testing. Compare the ID of the opened object with that target. For a mismatch record the file or screen, control, action and both IDs. Repeat on the corrected version and check a neighboring case.
 Provide visible focus, clear control names, and access to essential states.
 Do not make pointer hover the only way to obtain important information.
 Check the contrast of meaningful marks against the actual background at the target size.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Validate Protogen's portable package with Python's standard library.
+"""Validate a portable or platform copy of Protogen with Python's standard library.
 
 Checks structure and references, not scientific accuracy, visual quality, or STE
-conformance. The metadata parser supports the scalar YAML subset used here.
+conformance. The metadata parser supports only the YAML subset used here.
 """
 
 from __future__ import annotations
@@ -13,10 +13,19 @@ from pathlib import Path
 import re
 import string
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = Path("skills/protogen")
+PORTABLE_FILES = {
+    "SKILL.md", "agents/openai.yaml", "scripts/check_mark.py", "scripts/check_paths.py", "scripts/check_exports.py", "scripts/check_svg.js",
+    *(f"references/{name}.md" for name in (
+        "arguments", "concepts", "mechanisms", "media", "models", "quality",
+        "quantitative", "selection", "sources", "time-series", "workflows", "writing",
+    )),
+}
+ICON = "assets/icon.svg"
 LINK = re.compile(r"!?\[[^\]\n]*\]\(")
 DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*(<[^>\n]+>|\S+)", re.M)
 PRIVATE = re.compile(
@@ -38,16 +47,20 @@ def scalar(value: str) -> str:
         if not value.endswith("'") or len(value) < 2:
             raise ValueError("unclosed quoted metadata value")
         return value[1:-1].replace("''", "'")
-    if value.startswith(("[", "{", "&", "*", "!")):
+    if value.startswith("#"):
+        return ""
+    if value.startswith(("[", "{", "&", "*", "!", "|", ">")):
         raise ValueError("only scalar text metadata is supported")
-    value = value.split(" #", 1)[0].rstrip()
+    value = re.split(r"\s+#", value, maxsplit=1)[0].rstrip()
+    if re.search(r":(?:\s|$)|^[-?](?:\s|$)", value):
+        raise ValueError("nested metadata is not supported")
     if value.lower() in {"null", "~", "true", "false"}:
         raise ValueError("metadata values must be text; quote null and boolean words")
     return value
 
 
 def mapping(lines: list[str]) -> dict[str, str]:
-    """Read a flat YAML mapping, including indented block scalar values."""
+    """Read a flat YAML mapping with block scalars and wrapped plain text."""
     fields: dict[str, str] = {}
     index = 0
     while index < len(lines):
@@ -69,6 +82,19 @@ def mapping(lines: list[str]) -> dict[str, str]:
             fields[key] = (" " if value.startswith(">") else "\n").join(block).strip()
         else:
             fields[key] = scalar(value)
+            if not fields[key] or value.startswith(('"', "'")):
+                continue
+            # Only adjacent indented lines can continue a plain scalar. A comment
+            # ends it. Never fold a nested field or a list into the prompt.
+            while index < len(lines) and lines[index].startswith("  "):
+                tail = lines[index].strip()
+                if not tail or tail.startswith("#") or re.search(r"\s+#", value):
+                    break
+                if tail.startswith(('"', "'")) or "\t" in lines[index]:
+                    raise ValueError(f"unsupported metadata continuation: {tail!r}")
+                fields[key] += " " + scalar(tail)
+                value = tail
+                index += 1
     return fields
 
 
@@ -83,18 +109,59 @@ def frontmatter(text: str) -> dict[str, str]:
     return mapping(lines[1:end])
 
 
-def interface(text: str) -> dict[str, str]:
-    lines = text.splitlines()
-    try:
-        start = lines.index("interface:") + 1
-    except ValueError as error:
-        raise ValueError("agents/openai.yaml needs an interface mapping") from error
-    block = []
-    for line in lines[start:]:
-        if line.strip() and not line.startswith("  "):
-            break
-        block.append(line[2:] if line.startswith("  ") else line)
-    return mapping(block)
+def interface(text: str, *, platform: bool | None = None) -> dict[str, str]:
+    """Read either card. Package validation specifies which form is expected."""
+    sections: dict[str, list[str]] = {}
+    section = None
+    for line in text.splitlines():
+        if line in {"interface:", "policy:"}:
+            section = line[:-1]
+            if section in sections:
+                raise ValueError(f"duplicate metadata section: {section}")
+            sections[section] = []
+        elif section and (not line.strip() or line.startswith("  ")):
+            sections[section].append(line[2:])
+        elif line.strip() and not line.lstrip().startswith("#"):
+            raise ValueError(f"unsupported card line: {line!r}")
+    if "interface" not in sections:
+        raise ValueError("agents/openai.yaml needs an interface mapping")
+    fields = mapping(sections["interface"])
+    allowed = {"display_name", "short_description", "default_prompt"}
+    if platform is None:
+        platform = "policy" in sections
+    if platform:
+        for key in ("icon_small", "icon_large"):
+            if fields.get(key) != ICON:
+                raise ValueError(f"{key} must point to {ICON}")
+            allowed.add(key)
+        validate_policy(sections.get("policy", []))
+    elif "policy" in sections:
+        raise ValueError("policy belongs to the platform card")
+    if extra := fields.keys() - allowed:
+        raise ValueError(f"unexpected interface fields: {sorted(extra)}")
+    return fields
+
+
+def validate_policy(lines: list[str]) -> None:
+    """Check the platform's product list and boolean, independent of product names."""
+    products: set[str] = set()
+    in_products = seen_products = seen_implicit = False
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line == "products:" and not seen_products:
+            in_products = seen_products = True
+        elif in_products and (item := re.fullmatch(r"(?:  )?- ([a-z][a-z0-9_-]*)", line)):
+            if item[1] in products:
+                raise ValueError("duplicate product in policy")
+            products.add(item[1])
+        elif not seen_implicit and re.fullmatch(r"allow_implicit_invocation: (true|false)", line):
+            in_products = False
+            seen_implicit = True
+        else:
+            raise ValueError(f"unsupported policy line: {line!r}")
+    if not products or not seen_implicit:
+        raise ValueError("platform policy needs products and allow_implicit_invocation")
 
 
 def without_fences(text: str) -> str:
@@ -153,21 +220,26 @@ def link_targets(text: str):
         yield target[1:-1] if target.startswith("<") else target
 
 
-def validate(root: Path) -> list[str]:
+def validate(root: Path, *, platform: bool = False) -> list[str]:
+    """Validate a portable project root or the platform skill directory itself."""
     try:
         root = root.resolve()
-        package = (root / SKILL).resolve()
+        package = root if platform else (root / SKILL).resolve()
     except (OSError, RuntimeError) as error:
         return [f"{SKILL}: invalid package directory: {error}"]
     errors: list[str] = []
     if not package.is_relative_to(root):
         return [f"{SKILL}: package directory escapes the validation root"]
+    expected = PORTABLE_FILES | {ICON} if platform else PORTABLE_FILES
+    files: set[str] = set()
 
     def read(relative: str) -> str | None:
         try:
             path = package / relative
             if not path.resolve().is_relative_to(package):
                 raise ValueError("file escapes the installed package")
+            if not path.is_file():
+                raise ValueError("expected a regular file")
             text = path.read_text(encoding="utf-8")
             if not text.strip():
                 raise ValueError("file is empty")
@@ -195,7 +267,7 @@ def validate(root: Path) -> list[str]:
     metadata = read("agents/openai.yaml")
     if metadata is not None:
         try:
-            fields = interface(metadata)
+            fields = interface(metadata, platform=platform)
             if fields.get("display_name") not in {"Protogen", "Протоген"}:
                 errors.append("agents/openai.yaml: display_name must be Protogen or Протоген")
             if not fields.get("short_description", "").strip():
@@ -218,15 +290,24 @@ def validate(root: Path) -> list[str]:
         if path.is_symlink() and path.readlink().is_absolute():
             errors.append(f"{relative}: nonportable absolute symlink")
             continue
+        if path.is_dir() and not path.is_symlink():
+            continue
         if not path.is_file():
+            errors.append(f"{relative}: unexpected package entry")
             continue
-        if path.suffix not in {".md", ".yaml", ".yml", ".json", ".txt", ".py"}:
+        files.add(relative.as_posix())
+        if relative.as_posix() not in expected:
+            errors.append(f"{relative}: unexpected package file")
             continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as error:
-            errors.append(f"{relative}: {error}")
+        text = read(relative.as_posix())
+        if text is None:
             continue
+        if relative.as_posix() == ICON:
+            try:
+                if ElementTree.fromstring(text).tag not in {"svg", "{http://www.w3.org/2000/svg}svg"}:
+                    errors.append(f"{relative}: expected an SVG icon")
+            except ElementTree.ParseError as error:
+                errors.append(f"{relative}: invalid SVG: {error}")
         if re.search(r"\bTODO\b", text):
             errors.append(f"{relative}: unresolved TODO placeholder")
         if PRIVATE.search(text):
@@ -255,14 +336,18 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"{relative}: link escapes installed package: {target}")
             elif not resolved.exists():
                 errors.append(f"{relative}: broken local link: {target}")
+    errors.extend(f"{name}: missing package file" for name in sorted(expected - files))
     return errors
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--root", type=Path, default=ROOT, help="directory containing skills/protogen")
+    source.add_argument("--platform", type=Path, metavar="DIR",
+                        help="platform skill directory containing SKILL.md, its card and icon")
     args = parser.parse_args()
-    errors = validate(args.root)
+    errors = validate(args.platform, platform=True) if args.platform else validate(args.root)
     for error in errors:
         print(f"ERROR: {error}")
     if errors:

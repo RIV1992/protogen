@@ -18,6 +18,7 @@ If the task already needs an argument map, identify the corresponding evidence o
 Check the data dictionary for zero, blank, unknown, and inapplicable entries.
 If a code has no definition, preserve it and ask when its meaning affects the comparison.
 Flag a value outside the stated domain. Resolve it before using it in a calculation.
+If a correction changes the sample, show which records contribute to the numerator and denominator before and after it. Recompute the conclusion on a comparable basis. State which conclusions hold for every admissible value of a missing observation.
 Do not treat repeated measurements of one object as independent objects.
 Do not reconstruct individual observations from a mean and an interval.
 Do not reconstruct a distribution from two bounds without a justified model.

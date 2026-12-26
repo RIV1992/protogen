@@ -3,6 +3,8 @@
 import importlib.util
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -12,6 +14,27 @@ SPEC = importlib.util.spec_from_file_location("protogen_validate", SCRIPT)
 VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 
+PLATFORM_CARD = """interface:
+  display_name: Протоген
+  short_description: Научные модели и рабочие процессы в схемах
+  default_prompt: Используй $protogen, чтобы наглядно объяснить модель или рабочий
+    процесс и показать, что подтверждают источники.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
+"""
+
+
+def cli(*args):
+    return subprocess.run([sys.executable, "-I", "-B", "-S", SCRIPT, *args],
+                          capture_output=True, text=True, encoding="utf-8", timeout=10)
+
 
 class InstalledEditionTests(unittest.TestCase):
     def test_isolated_editions_have_the_same_complete_guide_set(self):
@@ -20,7 +43,7 @@ class InstalledEditionTests(unittest.TestCase):
             "quantitative", "selection", "sources", "time-series", "workflows", "writing",
         }
         guides = {f"references/{name}.md" for name in names}
-        tools = {"scripts/check_mark.py", "scripts/check_paths.py"}
+        tools = {"scripts/check_mark.py", "scripts/check_paths.py", "scripts/check_exports.py", "scripts/check_svg.js"}
         expected = guides | tools | {"SKILL.md", "agents/openai.yaml"}
         for locale, display in [(".", "Protogen"), ("locales/ru", "Протоген")]:
             with self.subTest(locale=locale), tempfile.TemporaryDirectory() as folder:
@@ -36,13 +59,102 @@ class InstalledEditionTests(unittest.TestCase):
                 self.assertEqual(display, VALIDATOR.interface(interface)["display_name"])
 
 
+class DistributionTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.package = shutil.copytree(SCRIPT.parents[1] / "locales/ru/skills/protogen",
+                                       self.root / VALIDATOR.SKILL, symlinks=True)
+        self.card = self.package / "agents/openai.yaml"
+        self.icon = self.package / "assets/icon.svg"
+
+    def install_platform_card(self):
+        self.card.write_text(PLATFORM_CARD, encoding="utf-8")
+        self.icon.parent.mkdir()
+        self.icon.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
+
+    def test_platform_wrap_preserves_each_portable_field(self):
+        portable = VALIDATOR.interface(self.card.read_text(encoding="utf-8"))
+        self.install_platform_card()
+        platform = VALIDATOR.interface(PLATFORM_CARD)
+        self.assertEqual(portable, {k: platform[k] for k in portable})
+        self.assertEqual(platform, VALIDATOR.interface(PLATFORM_CARD.replace("рабочий\n    ", "рабочий ")))
+        result = cli("--platform", self.package)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+
+    def test_profiles_cannot_be_substituted(self):
+        self.assertEqual(1, cli("--platform", self.package).returncode)
+        self.install_platform_card()
+        result = cli("--root", self.root)
+        self.assertEqual(1, result.returncode)
+        self.assertIn("assets/icon.svg: unexpected package file", result.stdout)
+        self.assertIn("agents/openai.yaml", result.stdout)
+
+    def test_manifest_detects_hidden_binary_and_missing_unlinked_files(self):
+        # Also remove the local links so broken-link checks cannot mask omissions.
+        for path, target in [("SKILL.md", "references/models.md"),
+                             ("references/workflows.md", "scripts/check_paths.py")]:
+            source = self.package / path
+            text = source.read_text(encoding="utf-8")
+            source.write_text(text.replace(target, "#anchor"), encoding="utf-8")
+            (self.package / target).unlink()
+        (self.package / "unused.bin").write_bytes(b"\xff")
+        (self.package / "scripts/.extra").write_bytes(b"")
+        for platform in (False, True):
+            with self.subTest(platform=platform):
+                if platform:
+                    self.install_platform_card()
+                result = cli("--platform", self.package) if platform else cli("--root", self.root)
+                self.assertEqual(1, result.returncode, result.stderr)
+                for name in ("unused.bin", "scripts/.extra"):
+                    self.assertIn(f"{name}: unexpected package file", result.stdout)
+                for name in ("references/models.md", "scripts/check_paths.py"):
+                    self.assertIn(f"{name}: missing package file", result.stdout)
+
+    def test_empty_guide_and_empty_script_fail(self):
+        for name in ("references/concepts.md", "scripts/check_mark.py"):
+            (self.package / name).write_bytes(b" \n")
+            self.assertIn(f"{name}: file is empty", VALIDATOR.validate(self.root))
+
+    def test_platform_icon_must_be_present_and_parse_as_svg(self):
+        self.install_platform_card()
+        self.icon.unlink()
+        for content in (None, "", "<not-svg/>", "<svg>"):
+            with self.subTest(content=content):
+                if content is not None:
+                    self.icon.write_text(content, encoding="utf-8")
+                errors = VALIDATOR.validate(self.package, platform=True)
+                self.assertTrue(any("assets/icon.svg:" in e for e in errors), errors)
+
+    def test_platform_rejects_malformed_fields_and_wrong_invocation(self):
+        self.install_platform_card()
+        for old, new in [
+            ("$protogen", "$protogen-preview"),
+            ("$protogen", "# $protogen"),
+            ("$protogen", "$other"),
+            ("    процесс", "    nested: процесс"),
+            ("    процесс", "    - процесс"),
+            ("    процесс", "  default_prompt: процесс"),
+            ("  icon_small: assets/icon.svg", "  icon_small: ../icon.svg"),
+            ("  icon_large: assets/icon.svg", "  icon_large: https://example.org/icon.svg"),
+            ("  icon_large: assets/icon.svg", ""),
+            ("  - api", "  - codex"),
+            ("  - api", "  default_prompt: $protogen"),
+            ("invocation: true", 'invocation: "true"'),
+            ("policy:", "interface:\npolicy:"),
+        ]:
+            with self.subTest(old=old, new=new):
+                self.card.write_text(PLATFORM_CARD.replace(old, new), encoding="utf-8")
+                errors = VALIDATOR.validate(self.package, platform=True)
+                self.assertTrue(any(e.startswith("agents/openai.yaml:") for e in errors), errors)
+
+
 class PackageValidationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.package = self.root / "skills/protogen"
-        (self.package / "agents").mkdir(parents=True)
+        self.package = shutil.copytree(SCRIPT.parents[1] / VALIDATOR.SKILL,
+                                       self.root / VALIDATOR.SKILL, symlinks=True)
         self.core = self.package / "SKILL.md"
         self.core.write_text(
             '---\nname: protogen\ndescription: >-\n  Explain scientific theories.\n'
@@ -61,9 +173,7 @@ class PackageValidationTests(unittest.TestCase):
         self.core.write_text(self.core.read_text(encoding="utf-8") + text, encoding="utf-8")
 
     def test_valid_package_with_internal_reference(self):
-        (self.package / "references").mkdir()
-        (self.package / "references/model.md").write_text("# Model\n", encoding="utf-8")
-        self.append("[Model](references/model.md)\n")
+        self.append("[Model](references/models.md)\n")
         self.assertEqual([], VALIDATOR.validate(self.root))
 
     def test_missing_description(self):
@@ -108,7 +218,6 @@ class PackageValidationTests(unittest.TestCase):
         self.assertIn("broken local link", self.errors())
 
     def test_parentheses_escapes_and_titles_in_local_links(self):
-        (self.package / "references").mkdir()
         (self.package / "references/model(1).md").write_text("# Model\n", encoding="utf-8")
         (self.package / "references/nested((1)).md").write_text("# Model\n", encoding="utf-8")
         (self.package / "references/with space.md").write_text("# Model\n", encoding="utf-8")
@@ -119,7 +228,12 @@ class PackageValidationTests(unittest.TestCase):
             '[Space](<references/with space.md> "Title")\n'
             '[Reference][model]\n[model]: references/model(1).md "Title"\n'
         )
-        self.assertEqual([], VALIDATOR.validate(self.root))
+        # The three synthetic files are outside the manifest. All links resolve.
+        self.assertCountEqual(
+            [f"references/{name}.md: unexpected package file"
+             for name in ("model(1)", "nested((1))", "with space")],
+            VALIDATOR.validate(self.root),
+        )
 
     def test_missing_parenthesized_destination_is_still_checked(self):
         self.append("[Model](references/missing(1).md)\n")
@@ -171,9 +285,12 @@ class PackageValidationTests(unittest.TestCase):
         self.assertIn("loop: invalid package symlink", errors)
 
     def test_relative_internal_symlinks_remain_portable(self):
-        (self.package / "linked.md").symlink_to("SKILL.md")
-        (self.package / "linked_agents").symlink_to("agents", target_is_directory=True)
+        guide = self.package / "references/models.md"
+        guide.unlink()
+        guide.symlink_to("../SKILL.md")
         self.assertEqual([], VALIDATOR.validate(self.root))
+        (self.package / "linked_agents").symlink_to("agents", target_is_directory=True)
+        self.assertEqual(["linked_agents: unexpected package entry"], VALIDATOR.validate(self.root))
 
     def test_absolute_internal_symlink_is_not_portable(self):
         (self.package / "linked.md").symlink_to(self.core)
