@@ -13,6 +13,11 @@ Use this method when readers need to trace work from a triggering event to an ou
 - Follow the work to the outcome that matters to the recipient. Distinguish sending, delivery, and use. If the record ends at dispatch, mark it as the last evidenced event. Label any later steps that the procedure describes.
 - When comparing workflows, use the same starting task and outcome question. Preserve differences in actors, paths, and evidence. Omit an approval step where the material provides no basis for one.
 
+## Share common steps
+
+Show a shared step once before a fork if it happens before the choice. Keep a shared restriction in view of both branches only if its scope is identical.
+Trace each branch separately. For an exception, place the condition and permitted action on that branch. Keep a prohibition that applies to only some outcomes out of the common heading.
+
 ## Check reachability
 
 If a conclusion depends on branches or loops, derive allowed outcomes and prohibitions from the source before reading the diagram.

@@ -2,7 +2,7 @@
 
 **Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.4.0](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.5.0](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
@@ -93,11 +93,17 @@ Choose only the checks needed for the task. Trace simple diagrams by hand. Both 
 - [SVG](skills/protogen/references/mechanisms.md) — in the browser, compare line and polyline endpoints with the intended boxes and detect intersections with unrelated boxes. Inspect arrowheads, visibility and meaning by eye.
 - [PDF and comprehension](skills/protogen/references/quality.md) — specify phrases and conditions for each page before layout. Check the text layer with PyMuPDF. Inspect rendered pages and record the reader's first answer before revealing hints.
 
+## Shortening explanations
+
+Within one visible block, use the label for the condition and the text for its consequence. Move a shared step before a fork only if it precedes both outcomes. Keep conditions, units and exceptions with each part that can travel alone. Test it without a neighboring heading. There is no fixed length target.
+
+[Comparison and data format](docs/reading-comparison.md) · [Writing](skills/protogen/references/writing.md) · [Branches](skills/protogen/references/workflows.md)
+
 ## Structure and validation status
 
 Each package contains `SKILL.md`, interface metadata, and **12 references** covering selection, the four scientific approaches, workflows, the three extensions, review, writing, and sources. Research history and evaluation reports remain outside the installable package.
 
-**0.4.0.** The portable checks enforce a 18-file inventory in each language. For a platform copy with the retained icon and invocation policy, run `python3 scripts/validate.py --platform "$SKILL_DIR"` on the directory that contains `SKILL.md`. This checks a 19-file inventory and the supported subset of YAML. Keep analysis caches outside the distribution. A passing result says nothing about reader comprehension or platform routing.
+**0.5.0.** The portable checks enforce an 18-file inventory in each language. For a platform copy with the retained icon and invocation policy, run `python3 scripts/validate.py --platform "$SKILL_DIR"` on the directory that contains `SKILL.md`. This checks a 19-file inventory and the supported subset of YAML. Keep analysis caches outside the distribution. A passing result says nothing about reader comprehension or platform routing.
 
 Preserve the previous package and its platform card. To roll back, restore that complete copy, verify its file digests and repeat one known example. Test implicit selection, cost and human comprehension separately when comparing versions.
 

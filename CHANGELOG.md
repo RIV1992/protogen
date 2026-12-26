@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-26
+
+- Shorten labels and avoid repeating a conclusion within one visible block. Recheck a changed condition and each independently delivered part.
+- In both editions, share a step only if it precedes the choice. Keep branch-specific restrictions and permitted exceptions local.
+- Add an optional development utility for recounting words, rows and supplied review marks by task and attempt. It keeps missing critical conditions visible. It cannot assess meaning, reader understanding or platform selection.
+- Keep the 12 guides, runtime inventories, invocation metadata and the four existing checker interfaces unchanged.
+
 ## 0.4.0 — 2026-12-26
 
 - Compare recorded events and actual object IDs against a supplied graph. Report the first divergent step, other mismatches and separate coverage gaps. Preserve the old CLI output without observations.
