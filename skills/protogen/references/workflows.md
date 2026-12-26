@@ -5,6 +5,7 @@ Use this method when readers need to trace work from a triggering event to an ou
 ## Trace the handoff
 
 - Identify the trigger and the item that changes. When the version matters, show its initial and revised states.
+- When several items are in progress, show the last confirmed event and the next allowed step for each. Identify which item is waiting. Extend the hold to other items only when the source supports it.
 - Name the actor for each known action. Label each documented branch with its condition. Follow it to the next action, a return to a specific step, or a stop.
 - If the decision needs more evidence, show what is allowed now and what would allow work to resume. Mark any gap in the procedure. Label your own recommendation as a proposal.
 - For a return, show which item needs revision. Draw the loop to a step or actor only when the source identifies the destination. If the source says only “return for revision,” end the branch there and mark the recipient as unspecified. Authorship of a draft alone does not establish who revises it.
