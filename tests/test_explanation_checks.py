@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +20,9 @@ EDITIONS = (ROOT / "skills/protogen", ROOT / "locales/ru/skills/protogen")
 def load(name):
     spec = importlib.util.spec_from_file_location(name, EDITIONS[0] / "scripts" / (name + ".py"))
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    # Tests must leave the installable tree byte-for-byte unchanged.
+    with patch.object(sys, "dont_write_bytecode", True):
+        spec.loader.exec_module(module)
     return module
 
 
