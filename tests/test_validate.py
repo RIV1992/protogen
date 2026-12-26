@@ -20,7 +20,8 @@ class InstalledEditionTests(unittest.TestCase):
             "quantitative", "selection", "sources", "time-series", "workflows", "writing",
         }
         guides = {f"references/{name}.md" for name in names}
-        expected = guides | {"SKILL.md", "agents/openai.yaml"}
+        tools = {"scripts/check_mark.py", "scripts/check_paths.py"}
+        expected = guides | tools | {"SKILL.md", "agents/openai.yaml"}
         for locale, display in [(".", "Protogen"), ("locales/ru", "Протоген")]:
             with self.subTest(locale=locale), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)

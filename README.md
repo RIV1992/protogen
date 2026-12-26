@@ -2,7 +2,7 @@
 
 **Visual explanations of science and workflows**
 
-[Русский](README.ru.md) · Version [0.2.1](VERSION) · [Changelog](CHANGELOG.md)
+[Русский](README.ru.md) · Version [0.3.0](VERSION) · [Changelog](CHANGELOG.md)
 
 Protogen is an AI assistant skill for explaining scientific theories, models, arguments, and operational workflows visually. It identifies the reader's question, selects a representation, and creates the result with a caption, sources, and material limits.
 
@@ -83,6 +83,15 @@ For a detailed iteration, add: "Complete six successive critique cycles. Before 
 Choose one package and copy its `protogen` folder into your environment's skill directory. Both versions use the technical name `protogen` and the invocation `$protogen`; install one language version per skill directory. The user's request sets the output language.
 
 Each edition works on its own. A renderer or runtime is needed to inspect exports or execute models. Keep the requested output and its source material together when checking revisions.
+
+## Checking paths and readings
+
+Both editions include two optional Python 3.11+ tools using only the standard library. Simple figures can be checked by hand.
+
+- [Workflows](skills/protogen/references/workflows.md) — check that each required target has a path and no prohibited target is reachable. A diagram might allow a report to be issued before approval. The check covers only the supplied graph. A claim about a run needs separate evidence.
+- [Quantitative data](skills/protogen/references/quantitative.md) — compare an independent reference value with a mark on a known linear scale and exact numeric readings from labels. Read the coordinates and numbers from the finished figure. Check rounding and units separately.
+
+After changing media, verify the meaning of connections and the presence of each material conclusion in the final file. A negative outcome may be missing even if the page count matches.
 
 ## Structure and validation status
 

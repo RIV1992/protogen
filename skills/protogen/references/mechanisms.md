@@ -58,6 +58,7 @@ Set the number of nodes from the question and readability, not a fixed template.
 
 - Trace the path from the initial condition to the effect being explained.
 - Check the direction of each relation.
+- Trace each material arrow to its tip in the final image. Compare both endpoints with the evidence for the relation. If an unrelated block hides the line or appears to participate, reroute it and check again after styling and scaling.
 - Check that mediators, common causes, and temporal conditions are retained.
 - Check that a hypothesis has not become an established relation.
 - For a formal graph, check consistency between notation and assumptions.

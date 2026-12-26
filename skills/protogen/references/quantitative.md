@@ -1,5 +1,7 @@
 # Quantitative data
 
+[Define the quantity](#define-the-quantity) · [Select a representation](#select-a-representation) · [Preserve scales and transformations](#preserve-scales-and-transformations) · [Show uncertainty](#show-uncertainty) · [Select color](#select-color) · [Check and deliver](#check-and-deliver)
+
 Use this reference for data that explain or test a scientific claim.
 Connect the chart to a specific question and scientific claim.
 If the task already needs an argument map, identify the corresponding evidence on that map.
@@ -52,7 +54,6 @@ For a density estimate, check the effect of smoothing, especially with a small s
 - Show missing values separately from zero.
 - Explain filtering and exclusions. Do not remove inconvenient values to make the figure cleaner.
 
-Check original and transformed values at several control points.
 Do not present averaging or smoothing as new observations.
 
 ## Show uncertainty
@@ -86,6 +87,16 @@ Check whether the palette creates false boundaries or hides differences.
 Do not treat a palette name as proof of suitability.
 
 ## Check and deliver
+
+Generate the mark, caption, and description from one result. Independently recompute key values at several control points from the source data.
+Locate the series and condition in the final figure. Read the point or bar end against the ticks. Compare sign, unit, denominator, and rounding with the caption and description. If the scale hides a difference, supply the exact value alongside.
+For a known linear scale, optionally [check measurements](../scripts/check_mark.py) from the skill folder (Python 3.11+, standard library). Example for a mark at 7.
+
+`python3 -I scripts/check_mark.py --tick 0 20 --tick 10 220 --value 7 --at 160 --tolerance 0.5 --read 7`
+
+Use the first two `--tick` pairs for tick values and positions bracketing `--value`. Add a third tick as a control if available. Measure the position (`--at`). Set `--tolerance` before comparison using measurement precision in those coordinates.
+Supply only exact numbers in the reference units as `--read`. Repeat for multiple readings. Check rounded labels separately. Exit codes are 0 for agreement, 1 for disagreement, and 2 for invalid inputs.
+The script checks only the supplied numbers. Use the actual mapping for a nonlinear or broken axis.
 
 Check denominators, units, scales, order, and agreement with the original values.
 If the conclusion can depend on aggregation or scale, test a justified alternative.

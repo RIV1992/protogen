@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — candidate · 2026-12-26
+
+- Keep both entry points and the 12-guide routing unchanged. Add optional, standalone Python checks only to the workflow and quantitative methods.
+- Find a shortest path to a prohibited state and report missing required targets in a supplied finite graph. Compare independently read positions on a linear scale with reference values and exact numeric labels.
+- Trace arrows in the rendered diagram, check the selected scenario and its restoration, and verify conclusions across standalone exports, including negative outcomes.
+- Test both editions in isolation, compare the traversal against independent enumeration on every three-state directed graph, and separate position and caption errors. These checks do not establish the completeness of an input model, visual clarity, or reader comprehension.
+
 ## 0.2.1 — 2026-12-24
 
 - Clarify in both model guides when a bound settles a threshold question and when to show a counterexample or limit the conclusion to the scenarios checked.

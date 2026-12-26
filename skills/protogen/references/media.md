@@ -34,6 +34,7 @@ For a complex figure, provide a short identification and an accessible detailed 
 Use adjacent text when it already conveys the essential content.
 Do not replace a description with "chart of results."
 For an interactive representation, check keyboard access to controls.
+If scenarios can change, select another by keyboard. Compare the result, label, and description with the selected condition. Return to the initial scenario and check the restored data.
 Provide visible focus, clear control names, and access to essential states.
 Do not make pointer hover the only way to obtain important information.
 Check the contrast of meaningful marks against the actual background at the target size.

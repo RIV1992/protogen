@@ -44,6 +44,14 @@ Do not assign arbitrary credibility scores.
 Select cases that could change the result of this task.
 Do not require every case for each small image.
 
+## Compare standalone versions
+
+When a result spans pages, files, or states, list essential conclusions and conditions from the brief before layout. Include negative outcomes.
+Identify what a reader of each medium must find without the original.
+Open each final file separately. Locate each item and read it together with its labels and qualification. A page count alone misses a duplicate that replaces another page.
+For raster output inspect the image itself. Identify any unavailable part and leave its check open.
+After revision check the changed values across affected outputs and a related example that should stay unchanged.
+
 ## Distinguish checks
 
 Distinguish instruction review from model execution.

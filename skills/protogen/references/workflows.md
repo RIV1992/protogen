@@ -10,6 +10,27 @@ Use this method when readers need to trace work from a triggering event to an ou
 - Follow the work to the outcome that matters to the recipient. Distinguish sending, delivery, and use. If the record ends at dispatch, mark it as the last evidenced event. Label any later steps that the procedure describes.
 - When comparing workflows, use the same starting task and outcome question. Preserve differences in actors, paths, and evidence. Omit an approval step where the material provides no basis for one.
 
+## Check reachability
+
+If a conclusion depends on branches or loops, derive allowed outcomes and prohibitions from the source before reading the diagram.
+Compare them with transitions in the finished diagram. Follow arrows to their tips after scaling, especially near unrelated blocks. Split states when conditions, permissions, or versions affect the available steps.
+Keep mutually exclusive scenarios separate. Leave unknown branches unresolved.
+
+Trace a short path by hand. For an explicit finite graph, optionally run the [path checker](../scripts/check_paths.py) from the skill folder with `python3 -I scripts/check_paths.py graph.json` (Python 3.11+, standard library).
+Example for the rule “before approval, analysis is possible and reporting is prohibited.”
+
+```json
+{"states":["sample","analysis","report"],"start":"sample",
+ "edges":[["sample","measure","analysis"]],
+ "require":["analysis"],"forbid":["report"]}
+```
+
+Record each edge as a source, event, and destination. Supply all five fields. List targets that each need at least one path in `require` and prohibited states in `forbid`.
+Use a known reachable outcome as a control if one is given. Break the claim in a copy, for example by adding a transition to a forbidden state. Check that the violation is detected. Exclude the control edit from the deliverable.
+Exit 0 means the supplied graph meets the specified conditions. Exit 1 reports unreachable targets or a forbidden outcome with a shortest path by edge count. Exit 2 means invalid input.
+Show material counterexamples. An empty witness path points to the initial state.
+Existence of a path does not guarantee completion on every run. For an incomplete graph, report known paths. A missing path does not prove impossibility. Claims about the actual system require separate evidence.
+
 ## Show what was checked
 
 Distinguish a documented procedure, a proposed configuration, and a particular run. When a description is the only source, say that no record of a run is available. State what the available record or observation establishes. Evidence for one step applies to that step. A completed run supports the path taken in that case.
