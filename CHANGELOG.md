@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0 — 2026-12-26
+
+- Compare recorded events and actual object IDs against a supplied graph. Report the first divergent step, other mismatches and separate coverage gaps. Preserve the old CLI output without observations.
+- Check straight and segmented connections in rendered inline SVG. Compare standalone PDF text with an ordered list of page anchors and claims specified before layout. Both tools distinguish unsupported inputs from successful checks.
+- Record an unaided interpretation before showing diagnostics. Keep human comprehension, readability and artifact checks separate.
+- Keep the entry points and 12 guides. Validate 18 portable files or 19 platform files in each language. Browser and PDF dependencies are optional.
+
+## 0.3.1 — candidate · 2026-12-26
+
+- Validate the exact portable and platform inventories separately. Accept wrapped plain text in the supported interface format. Check platform icon references and policy structure. Exercise malformed metadata, omissions, unexpected files and profile substitutions.
+- In both languages, distinguish an unresolved attempt from a confirmed outcome. Track both parts of a ratio after reclassification. Compare competing predictions and separate comprehension from preference.
+- Retain the 0.3.0 entry points, 12 guides and two optional tools. These checks do not certify implicit selection, general YAML compatibility or reader comprehension.
+
+## 0.3.0 — candidate · 2026-12-26
+
+- Trace each documented decision to a next action, stop or return. Check an exact transition from a reachable state with the optional repeatable `--expect FROM EVENT TO` flag. Keep the original JSON format and default output.
+- Explain a changed result beside its inputs. Show the values around a threshold. Check which item each label appears to describe and separate earlier quotations from current state and observable evidence.
+- Test bypasses, unreachable branches, loops and invalid expectations in both packages, including an independent check of 4,608 transitions across all directed graphs on three states.
+
+- Keep both entry points and the 12-guide routing unchanged. Add optional, standalone Python checks only to the workflow and quantitative methods.
+- Find a shortest path to a prohibited state and report missing required targets in a supplied finite graph. Compare independently read positions on a linear scale with reference values and exact numeric labels.
+- Trace arrows in the rendered diagram, check the selected scenario and its restoration, and verify conclusions across standalone exports, including negative outcomes.
+- Test both editions in isolation, compare the traversal against independent enumeration on every three-state directed graph, and separate position and caption errors. These checks do not establish the completeness of an input model, visual clarity, or reader comprehension.
+
 ## 0.2.1 — 2026-12-24
 
 - Clarify in both model guides when a bound settles a threshold question and when to show a counterexample or limit the conclusion to the scenarios checked.
